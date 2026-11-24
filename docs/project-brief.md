@@ -1,0 +1,49 @@
+# Project brief: live multiplayer Daily Dive
+
+## Proposed experience
+
+Build a browser game in which friends join the same room and play a Krillion-style dive together in real time. Everyone sees the same prompt and answer clock. Each player submits privately; after the round, the room sees answers, fixed rarity scores, and a shared standings view. Seven rounds lead to final results. The game should feel like a live version of the solo Daily Dive, with an underwater descent, clear timer, answer reveal, and depth-based score presentation. The target demonstration is a class-wide game with roughly 30 players and a projected host view.
+
+Synchronized rounds are the working assumption for the proposal, pending confirmation of the exact multiplayer interaction. The target user is a small group of friends who want to play more than one shared round without waiting for the next day's prompt. The core value is immediate competition and conversation around surprising valid answers.
+
+The existing [Daily Dive](reference-game.md) is our mechanics and UX reference. Krillion's separate Puffer Party mode is outside project scope.
+
+## Initial scope
+
+| In the first complete demo | Deferred unless time permits |
+| --- | --- |
+| Create a room, join by link/code, and start a game with two or more browser clients; target about 30 for the class demo | Public matchmaking, accounts, persistent profiles |
+| Synchronized prompt preview, answer timer, submission, reveal, and final results | Daily rotation, streaks, archive, paid modes |
+| A small original, source-backed prompt/answer set with aliases and fixed tiers | User-submitted prompt generation and live rarity recalculation |
+| Server-authoritative clock, answer acceptance, scoring, and room state | Large public rooms or production-scale hosting |
+| Responsive underwater UI that closely follows the reference's flow and visual hierarchy | Exact original assets, branding, and every animation |
+
+Build in stages: recreate the solo prompt → answer → score → reveal loop, then add synchronized rooms and the host view. The smallest fallback is a two-player room with three curated prompts and the same complete join → play → reveal → results flow. Preserve a coherent end-to-end demo if the content set or polish takes longer than expected.
+
+An optional stretch goal is a dedicated agent skill that takes a user-submitted prompt, gathers an answer set from cited sources, normalizes aliases, proposes rarity tiers, and flags uncertain cases for human review before publication. The game must not depend on this workflow for its core demo.
+
+## Main risks and how to check them
+
+1. **Answer fairness.** A plausible valid answer may be absent or mapped to the wrong tier. Use prompts with defensible, finite answer sets and record sources, aliases, rejected examples, and tier rationale. Test with expected valid, invalid, misspelled, and ambiguous answers. Make the limitation visible in the final deck.
+2. **Synchronized room state and class scale.** Clients can disagree about the timer, phase, or standings after lag or reconnect. Make the server authoritative; test two browsers through late submission, duplicate submission, timeout, and reconnect, then rehearse with roughly 30 concurrent clients.
+3. **UI fidelity within schedule.** The ocean animation could consume time without proving the multiplayer loop. Build the complete flow first, then add reference-inspired visuals and compare each screen state against observations.
+
+## Demo and evidence plan
+
+From a clean start, host a room from one laptop, project the host view, and invite roughly 30 classmates to join on their devices. Run a prepared seven-prompt game and show the round reveals and final standings. Rehearse on the presentation network and keep a two-client fixture as a backup if live connectivity fails. The fixture should include an alias and a timeout or invalid submission with known expected scores from the team's own answer data, so the check can catch a wrong result. Record the command, input, expected result, and observed result in the repo.
+
+As work proceeds, preserve evidence for two decisions (choice, alternative, agent task/diff, check, response), one debugging story (symptom, cause, fix, check), partner and agent contributions, and a specific limitation. These are required for the final slide deck per the [course guide](../project-guidelines/948_final_project_guide-slides.pdf).
+
+## Decision log
+
+| Date | Status | Decision or question | Reason / evidence |
+| --- | --- | --- | --- |
+| 2026-10-22 | Confirmed | Use solo Daily Dive as the reference; exclude Puffer Party. | User direction. |
+| 2026-10-22 | Working assumption | Use synchronized rounds with private answers, then a shared reveal. | Closely preserves the Daily Dive loop and adds visible live competition; awaiting user choice. |
+| 2026-10-22 | Proposed | Use our own finite answer sets and fixed tiers. | Matches the reference scoring model and supports repeatable checks; avoids relying on a changing external service. |
+| 2026-10-22 | Confirmed direction | Start with the solo game loop, then add multiplayer. Aim for a roughly 30-person class demo with a projected host view. | User feedback. |
+| 2026-10-22 | Stretch goal | Explore user-submitted prompts through an agent-assisted, source-backed answer curation workflow. | User feedback; needs review of answer quality before release. |
+| 2026-10-22 | Optional research tool | Evaluate Reverse Engineer Anything for inspecting public web behavior. | Its documented website and JavaScript analysis capabilities may help; use only if it adds evidence beyond manual inspection. |
+| 2026-10-22 | Open | Exact room size, host controls, treatment of disconnects, and degree of visual/asset reuse. | Resolve during implementation planning; they need not all be fixed in the proposal. |
+
+Update this table when a proposal becomes a decision or when scope changes; record why.
