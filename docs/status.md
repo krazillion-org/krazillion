@@ -1,8 +1,8 @@
 # Current status and handoff
 
-**Latest checkpoint:** Proposal stage. The repository contains the proposal draft, project brief, reference notes and course materials. The roadmap is proposed. There is no application scaffold, selected stack, or runnable game yet.
+**Latest checkpoint:** Solo implementation is planned. The checkout still contains documentation only. The [solo handoff](solo-loop.md) specifies the stack, starting pack, round rules and acceptance transcript.
 
-**Next shared decision:** Walk through one example round together. Use it to settle the synchronized reveal, retry and tie rules before either partner builds behavior around them. Record the outcome in the [decision log](project-brief.md#decision-log).
+**Next action:** Claim the solo build below. Start with the scaffold and the deterministic scoring transcript.
 
 ## Work available now
 
@@ -11,8 +11,7 @@ Claim a row with your name and working branch before starting. Give concurrent t
 | Task | Owner / branch | State and next action | Completion check |
 | --- | --- | --- | --- |
 | Proposal submission | Unclaimed | Draft has team and contact placeholders. Confirm the Canvas deadline and submission status with both partners. | One partner submits the completed PDF and records the date here. |
-| First scoring fixture | Unclaimed | Choose one finite category. Document the source, accepted answers, an alias, tier rationale and expected outcomes. | The other partner can hand-score the example, including invalid input and timeout. |
-| Development scaffold | Unclaimed | Propose the smallest stack that can serve a browser client and later own room timing. Record the choice in the brief and add setup commands to the README when implemented. | The other partner can install, start and test it from a fresh checkout. |
+| Solo playable loop | Unclaimed | Follow the [implementation sequence](solo-loop.md). | Run the documented game from a clean checkout and record the observed score, depth and replay behavior. |
 
 ## Handoff and evidence
 
