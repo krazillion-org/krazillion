@@ -1,6 +1,6 @@
 # Solo playthrough and visual checks
 
-Use the phone recording to review the order of play, input behavior, and scoring feedback. Krazillion presents its three-round solo game as a field log beside a depth chart. The solo plan owns rules and acceptance criteria. Seeking creator permission is outside project scope. [Solo acceptance transcript](solo-loop.md#acceptance-transcript) · [Project decisions](project-brief.md#decision-log)
+Use the phone recording to compare the main menu, order of play, input behavior, and scoring feedback. Krazillion opens on the surface menu and presents the three-round dive as a field log beside a depth chart. The solo plan owns rules and acceptance criteria. [Solo acceptance transcript](solo-loop.md#acceptance-transcript) · [Project decisions](project-brief.md#decision-log)
 
 ## What a fresh agent needs
 
@@ -8,12 +8,25 @@ Read this file and the solo acceptance transcript. The local source is `resource
 
 | Seek to | Visible evidence | Use it for |
 | --- | --- | --- |
-| 0:00 and 0:06 | Start action at the surface, then a descent with a countdown | Ready and opening sequence |
+| 0:00 and 0:06 | Surface menu with Begin Descent, then a descent with a countdown | Compare the menu at 0:00, removing the phone and browser chrome from the comparison. Use 0:06 for the opening sequence. |
 | 0:18 | Answer field, timer and submit control just above the open phone keyboard. Part of the prompt is clipped. | Check that the question and controls remain reachable when available height shrinks. |
 | 0:24–0:29 | Keyboard closes, submitted answer stays visible during descent, depth changes, then tier, points and advance action appear | Order and pacing of a successful reveal. This window includes several events and is only an approximate timing reference. |
 | 0:30 | Settled scoring reveal with depth, score, progress and next action visible | Verify that players can read the gain and continue. |
 | 1:06 and 1:18 | Entered answer followed later by a zero-point reveal | Zero-gain presentation. The cause of the zero is unconfirmed. |
 | 2:46 and 3:14 | Final score overview and a later scrolled answer recap | Results hierarchy and scrolling |
+
+## Matching a screen to the recording
+
+1. Pick one settled frame and crop to the web viewport. For Begin Descent, the command below produces a 402 × 656 reference without the phone status bar, Safari controls, or bottom ad. Capture the local page at the same viewport dimensions and at device pixel ratio 1. Wait for fonts to load before taking the screenshot.
+
+   ```sh
+   ffmpeg -v error -ss 0.15 -i resources/krillion-playthrough.mp4 -frames:v 1 \
+     -vf 'scale=402:-2,crop=402:656:0:62' /tmp/krazillion-menu-reference.png
+   ```
+
+2. Match the largest visual anchors first. For the menu, we compared the title and subtitle, sky-to-water transition, and Begin Descent button position and width. We used viewport-relative positions for the big landmarks, then adjusted typography and spacing against a second capture. The shipped menu uses CSS scenery and the bundled VT323 font.
+3. Fit the available features to that composition. The menu keeps How to Play and Begin Descent, and draws the prompt count and timing from the local game. Features such as Puffer Party and the archive were omitted. The recording is portrait, so the desktop composition was adapted and checked at its own size.
+4. Verify the controls as well as the screenshot. On the production build, open and close How to Play from the keyboard, start the dive, and check that focus lands on the first prompt. Run the acceptance transcript at phone, desktop, and short touch sizes to confirm the visual changes preserve scoring and replay.
 
 ## Verification workflow
 

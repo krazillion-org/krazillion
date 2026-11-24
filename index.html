@@ -3,12 +3,42 @@
   <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="theme-color" content="#182e38">
+    <meta name="theme-color" content="#101827">
     <title>Krazillion · Solo dive</title>
     <link rel="stylesheet" href="/src/style.css">
+    <link rel="stylesheet" href="/src/menu.css">
   </head>
   <body>
-    <main class="dive">
+    <main id="ready" class="surface" aria-labelledby="surface-title">
+        <div class="surface-sky" aria-hidden="true">
+          <span class="surface-sun"></span>
+          <span class="surface-cloud surface-cloud-title"></span>
+          <span class="surface-cloud surface-cloud-high"></span>
+          <span class="surface-cloud surface-cloud-left"></span>
+          <span class="surface-cloud surface-cloud-middle"></span>
+          <span class="surface-cloud surface-cloud-low"></span>
+          <span class="surface-cloud surface-cloud-edge"></span>
+        </div>
+        <div class="surface-content">
+          <header class="surface-heading">
+            <h1 id="surface-title">Krazillion</h1>
+            <p class="surface-subtitle">The Daily Dive</p>
+            <p class="surface-summary"><span id="menu-rounds"></span> prompts ·
+              <span id="answer-duration"></span> each · rarer answers sink deeper</p>
+          </header>
+          <details class="surface-instructions">
+            <summary>How to play</summary>
+            <p>You have <strong id="preview-duration"></strong> to read each prompt, then
+              <strong id="play-duration"></strong> to submit. Try another answer if your first
+              guess doesn’t count. Rarer answers earn more points and take you deeper.</p>
+          </details>
+          <button id="start" class="surface-start" type="button">
+            <span aria-hidden="true"></span>Begin Descent<span aria-hidden="true"></span>
+          </button>
+        </div>
+    </main>
+
+    <main id="dive" class="dive" hidden>
       <header class="dive-header">
         <h1><span class="brand-mark" aria-hidden="true"></span>Krazillion</h1>
         <div class="round-status">
@@ -33,14 +63,6 @@
         </aside>
 
         <div class="game-panel">
-          <section id="ready">
-            <h2>Solo dive</h2>
-            <p>Answer three timed prompts. Less obvious accepted answers take you deeper.</p>
-            <p>You’ll have <strong id="preview-duration"></strong> to read each prompt and
-              <strong id="answer-duration"></strong> to answer. If a guess doesn’t count, try again before time runs out.</p>
-            <button id="start" type="button">Start dive</button>
-          </section>
-
           <section id="round" hidden>
             <div class="round-meta">
               <p id="round-number"></p>

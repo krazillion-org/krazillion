@@ -88,6 +88,7 @@ function renderResults() {
 }
 
 function renderPhase(previousPhase) {
+  byId('dive').hidden = game.phase === 'ready'
   if (screens[previousPhase] !== screens[game.phase]) {
     screens[previousPhase].hidden = true
     screens[game.phase].hidden = false
@@ -160,8 +161,11 @@ function dispatch(action) {
   scheduleTick(now)
 }
 
+byId('menu-rounds').textContent = prompts.length
 byId('preview-duration').textContent = `${PREVIEW_MS / 1_000} seconds`
-byId('answer-duration').textContent = `${ANSWER_MS / 1_000} seconds`
+const answerDuration = `${ANSWER_MS / 1_000} seconds`
+byId('answer-duration').textContent = answerDuration
+byId('play-duration').textContent = answerDuration
 byId('round-progress').append(...progressSteps)
 byId('depth-limit').textContent = metres(maxDepth)
 renderTelemetry()

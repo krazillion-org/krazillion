@@ -48,7 +48,8 @@ As work proceeds, preserve evidence for two decisions (choice, alternative, agen
 | 2026-11-24 | Solo implementation direction | Use a local browser game with a source-backed starter pack, exact aliases, retries until the deadline and immediate solo reveal. | The [solo handoff](solo-loop.md) makes correctness checkable before room design. Multiplayer reveal and tie rules remain open. |
 | 2026-11-24 | Confirmed solo scope | Ship three replayable rounds on a mobile-friendly underwater screen with a short animated depth reveal. | User confirmed both choices for the first playable build. The seven-round target applies to the later class demo. |
 
-| 2026-11-24 | Confirmed scope | Seeking permission from Krillion’s creator for a visually indistinguishable copy is out of scope. | Use the reference recording to verify interaction order, feedback, and timing. See the [visual polish plan](visual-polish.md). |
+| 2026-11-24 | Superseded | Use the reference recording for interaction order, feedback, and timing. | This preceded the team’s permission to match the interface design. |
 | 2026-11-24 | Implemented | Present Krazillion’s solo loop as a field log and depth chart. | The [visual checks](visual-polish.md) use the recording for interaction observations and local screenshots for layout review. |
+| 2026-11-24 | Confirmed menu scope | Use the opening Daily Dive frames as the design reference for the main menu. | Jason reported permission from the Krillion team to match the interface design. The menu serves the playable three-round dive and its instructions. |
 
 Update this table when a proposal becomes a decision or when scope changes; record why.

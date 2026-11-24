@@ -19,6 +19,6 @@ npm ci
 npm run dev
 ```
 
-Open the local URL printed by Vite, normally `http://localhost:5173`. Select **Start dive**. Each round gives you 3 seconds to read and 25 seconds to submit. You can retry until the answer deadline.
+Open the local URL printed by Vite, normally `http://localhost:5173`. Select **Begin Descent**. Each round gives you 3 seconds to read and 25 seconds to submit. You can retry until the answer deadline.
 
 Run `npm test` for the game rules and `npm run build` to produce the static site in `dist/`. The [solo handoff](docs/solo-loop.md#acceptance-transcript) gives a browser walkthrough with expected results.
