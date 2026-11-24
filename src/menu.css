@@ -98,6 +98,7 @@
   color: #135471;
   font-size: clamp(1rem, 5.4vw, 1.65rem);
   letter-spacing: .35em;
+  line-height: 1.5;
   text-indent: .35em;
   text-transform: uppercase;
   text-shadow: 1px 1px #76e1f2;
@@ -135,6 +136,7 @@
   border: 1px solid #415a74;
   color: var(--surface-ink);
   background: #131e30;
+  line-height: 1.5;
 }
 
 .surface-start {

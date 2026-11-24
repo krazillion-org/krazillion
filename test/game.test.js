@@ -80,9 +80,19 @@ test('a one-prompt pack reaches results after one reveal', () => {
   assert.deepEqual(totals(results), { points: 60, depth: 600 })
 })
 
+test('the starter pack awards each of the four rarity tiers', () => {
+  const game = openRound()
+  const answers = ['Mars', 'Venus', 'Uranus', 'Neptune']
+  const scores = answers.map((answer) => {
+    const { tier, points } = updateGame(game, submit(answer), 4_000).results[0]
+    return [tier, points]
+  })
+  assert.deepEqual(scores, [['plankton', 10], ['schooler', 30], ['rare', 60], ['deep-cut', 85]])
+})
+
 test('the shipped data has unique normalized keys and ambiguity is rejected', () => {
   assert.deepEqual(createGame(prompts).rounds.map(({ answers }) => answers.size), [8, 12, 10])
-  const duplicate = { name: 'Venus', aliases: [' ＭＡＲＳ '], tier: 'unusual' }
+  const duplicate = { name: 'Venus', aliases: [' ＭＡＲＳ '], tier: 'schooler' }
   assert.throws(() => createGame([{
     ...prompts[0],
     answers: [...prompts[0].answers, duplicate],

@@ -39,71 +39,96 @@
     </main>
 
     <main id="dive" class="dive" hidden>
-      <header class="dive-header">
-        <h1><span class="brand-mark" aria-hidden="true"></span>Krazillion</h1>
-        <div class="round-status">
-          <span id="progress-label"></span>
-          <div id="round-progress" class="round-progress" aria-hidden="true"></div>
+      <div class="water-scene" aria-hidden="true">
+        <div class="water-surface">
+          <div class="water-sky"><i></i><i></i><i></i><i></i><b></b></div>
+          <div class="waterline"><span class="boat"></span></div>
         </div>
-      </header>
-
-      <div class="dive-layout">
-        <aside class="depth" aria-label="Dive telemetry">
-          <dl class="telemetry">
-            <div><dt>Depth</dt><dd id="depth-value">0 m</dd></div>
-            <div><dt>Score</dt><dd id="score-value">0</dd></div>
-          </dl>
-          <div class="depth-chart" aria-hidden="true">
-            <div class="depth-track">
-              <span class="depth-fill"></span>
-              <span class="depth-marker"></span>
-            </div>
-          </div>
-          <div class="depth-scale" aria-hidden="true"><span>Surface</span><span id="depth-limit"></span></div>
-        </aside>
-
-        <div class="game-panel">
-          <section id="round" hidden>
-            <div class="round-meta">
-              <p id="round-number"></p>
-              <p id="countdown" role="timer"><span id="timer-label"></span> <strong id="seconds"></strong></p>
-            </div>
-            <h2 id="prompt" tabindex="-1"></h2>
-            <p id="preview-message">Read the prompt. Answer entry opens shortly.</p>
-            <form id="answer-form" hidden>
-              <label for="answer">Your answer</label>
-              <div class="answer-controls">
-                <input id="answer" name="answer" type="text" autocomplete="off" autocapitalize="off"
-                  spellcheck="false" enterkeyhint="send" aria-describedby="prompt feedback">
-                <button type="submit">Submit</button>
-              </div>
-              <p id="feedback" class="feedback" role="status" aria-atomic="true"></p>
-            </form>
-          </section>
-
-          <section id="reveal" hidden>
-            <p id="reveal-round" class="round-label"></p>
-            <h2 id="outcome" tabindex="-1"></h2>
-            <p id="outcome-detail" class="outcome-detail"></p>
-            <dl class="metrics">
-              <div><dt>Points</dt><dd id="round-points"></dd></div>
-              <div><dt>Depth gained</dt><dd id="depth-gain"></dd></div>
-              <div><dt>Total depth</dt><dd id="total-depth"></dd></div>
-            </dl>
-            <button id="advance" type="button"></button>
-          </section>
-
-          <section id="results" hidden>
-            <h2 id="results-heading" tabindex="-1">Dive complete</h2>
-            <dl class="metrics">
-              <div><dt>Total points</dt><dd id="final-points"></dd></div>
-              <div><dt>Final depth</dt><dd id="final-depth"></dd></div>
-            </dl>
-            <ol id="result-list" class="result-list"></ol>
-            <button id="replay" type="button">Play again</button>
-          </section>
+        <div class="reef"><i></i><i></i><i></i><i></i><i></i></div>
+        <div class="shoal"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+        <div class="water-specks"></div>
+        <span class="dive-krill"><i></i></span>
+        <div id="depth-ruler" class="depth-ruler">
+          <div id="depth-ticks" class="depth-ticks"></div>
         </div>
       </div>
+      <header class="dive-header">
+        <div class="readout"><span>Depth</span><strong id="depth-value">0 m</strong></div>
+        <div class="round-status">
+          <div id="round-progress" class="round-progress" aria-hidden="true"></div>
+          <span id="progress-label"></span>
+        </div>
+        <div class="readout"><span>Score</span><strong id="score-value">0</strong></div>
+      </header>
+
+      <button id="dive-menu" class="dive-menu" type="button" aria-label="Dive menu"
+        aria-haspopup="dialog"><span aria-hidden="true"></span></button>
+      <dialog id="dive-dialog" aria-labelledby="dive-dialog-title">
+        <h2 id="dive-dialog-title">Dive menu</h2>
+        <form method="dialog">
+          <button class="dive-action" value="resume" autofocus>Resume</button>
+          <button class="dive-action" value="surface">Return to surface</button>
+        </form>
+      </dialog>
+
+      <section id="round" class="round-screen" aria-labelledby="prompt" hidden>
+        <div class="prompt-card">
+          <p id="round-number"></p>
+          <h1 id="prompt" tabindex="-1"></h1>
+          <p class="prompt-hint">▼ rarer answers sink deeper ▼</p>
+        </div>
+        <div class="round-bottom">
+          <p id="countdown" role="timer"><span id="timer-label"></span> <strong id="seconds"></strong></p>
+          <form id="answer-form" hidden>
+            <label class="visually-hidden" for="answer">Your answer</label>
+            <p id="feedback" class="feedback" role="status" aria-atomic="true"></p>
+            <div class="answer-controls">
+              <div class="answer-entry">
+                <input id="answer" name="answer" type="text" autocomplete="off" autocapitalize="off"
+                  spellcheck="false" enterkeyhint="send" placeholder="type one answer…"
+                  aria-describedby="prompt feedback">
+              </div>
+              <button class="dive-action submit" type="submit">Dive</button>
+            </div>
+          </form>
+        </div>
+      </section>
+
+      <section id="reveal" class="reveal-screen" aria-labelledby="outcome-detail" hidden>
+        <div class="reveal-copy">
+          <div class="tier-emblem" aria-hidden="true"></div>
+          <h1 id="outcome-detail" tabindex="-1"></h1>
+          <p id="outcome"></p>
+          <p class="reveal-score"><span>+<span id="round-points"></span> pts</span><span id="reveal-gain">
+            · sink <span id="depth-gain"></span></span></p>
+          <p id="reveal-note" class="reveal-note"></p>
+        </div>
+        <button id="advance" class="dive-action advance" type="button"></button>
+      </section>
+
+      <section id="results" class="results-screen" aria-labelledby="results-heading" hidden>
+        <header class="results-header">
+          <p class="results-brand">Krazillion</p>
+          <h1 id="results-heading" tabindex="-1">Dive complete</h1>
+        </header>
+        <div class="final-readout">
+          <span class="visually-hidden">Total points</span><strong id="final-points"></strong>
+          <span class="visually-hidden">Final depth</span><span id="final-depth"></span>
+        </div>
+        <figure class="score-figure">
+          <canvas id="score-curve" width="720" height="176" aria-hidden="true"></canvas>
+          <figcaption>Points across the dive</figcaption>
+        </figure>
+        <section aria-labelledby="log-heading">
+          <h2 id="log-heading" class="results-rule">Dive log <span>Deeper = rarer</span></h2>
+          <div id="dive-log" class="dive-log" aria-hidden="true"></div>
+        </section>
+        <button id="replay" class="dive-action replay" type="button">Keep diving <span aria-hidden="true">∞</span></button>
+        <section aria-labelledby="catch-heading">
+          <h2 id="catch-heading" class="results-rule">The catch <span>Answers by round</span></h2>
+          <ol id="result-list" class="result-list"></ol>
+        </section>
+      </section>
     </main>
     <script type="module" src="/src/main.js"></script>
   </body>

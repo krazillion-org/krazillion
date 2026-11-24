@@ -1,6 +1,6 @@
 # Current status and handoff
 
-**Latest checkpoint:** The three-round solo dive opens with the recording-inspired surface menu on `solo-loop`, then switches to the field log and depth chart. Follow the [README](../README.md#play-locally) to run it and the [acceptance transcript](solo-loop.md#acceptance-transcript) to reproduce the expected score.
+**Latest checkpoint:** The three-round solo dive on `solo-loop` uses the recording-based layout from Begin Descent through the results recap. Follow the [README](../README.md#play-locally) to run it and the [acceptance transcript](solo-loop.md#acceptance-transcript) to reproduce the expected score.
 
 **Next action:** Agree on the two-browser phase payloads described in the [roadmap](roadmap.md). Check the software keyboard on an iPhone during the next partner playthrough. The [visual checks](visual-polish.md) describe how to reproduce the browser review.
 
@@ -11,8 +11,9 @@ Claim a row with your name and working branch before starting. Give concurrent t
 | Task | Owner / branch | State and next action | Completion check |
 | --- | --- | --- | --- |
 | Proposal submission | Unclaimed | Draft has team and contact placeholders. Confirm the Canvas deadline and submission status with both partners. | One partner submits the completed PDF and records the date here. |
-| Solo visual polish | Jason and Codex / `solo-loop` | Complete in browser. The field log shows round progress, live score, depth, time remaining, and the results recap. | Reviewed phone and desktop screenshots and passed the browser checks below. Physical iPhone keyboard behavior remains for partner verification. |
+| Solo visual polish | Jason and Codex / `solo-loop` | The original field-log presentation was completed and has since been superseded by the gameplay visual polish. | The original browser check is recorded below. |
 | Main menu visual polish | Jason and Codex / `solo-loop` | Complete in browser. The surface menu offers How to Play and Begin Descent for the three-round dive. | Compared equivalent portrait screenshots and verified the full run at phone, desktop, and short viewport sizes. |
+| Gameplay visual polish | Jason and Codex / `solo-loop` | Complete in browser. Prompt, answer, reveal, and results follow the recording’s composition with original scenery. | Compared cropped gameplay and results frames. The full browser fixture passed at four sizes. Physical iPhone keyboard behavior remains for partner verification. |
 | Two-browser game | Unclaimed | Agree on what each client receives in each phase and reuse the solo rules on the server. | Two clients finish the same three rounds and see matching standings. Verify visibility of answers, late submissions and duplicate submissions. |
 
 ## Handoff and evidence
@@ -38,3 +39,13 @@ Keep dated evidence below as work lands. For a decision, link the brief entry, t
 
 - Compared the opening frame cropped to the 402 × 656 web viewport with an equivalent Chromium screenshot. Matched the sky-to-water transition, title treatment and Begin Descent placement using CSS scenery and the bundled VT323 font. The available recording is portrait. The desktop layout adapts the same composition.
 - Playwright checked the production build at 390 × 844, 1280 × 800 and 320 × 310. How to Play opened and closed by keyboard, Begin Descent focused the first prompt, and every run finished at **70 points and 700 m** before replay reset the totals. All six rule tests and the production build passed. The phone views used emulated viewports.
+
+### 2026-11-24 · Gameplay and results
+
+- Compared the cropped 402 × 656 portrait frames with equivalent Chromium captures. Matched the readouts, stepped prompt card, bottom answer controls, depth ruler, tier reveal, and results hierarchy. The recap charts plot the current run’s cumulative points and per-round depth gains. See the [reference timestamps and capture workflow](visual-polish.md).
+- Playwright exercised the production build at 402 × 656, 390 × 844, 1280 × 800, and 320 × 310 with reduced motion. The fixture finished at **70 points and 700 m** at every size. Checks covered keyboard navigation, answer selection across timer ticks, retries, aliases, the urgent timer, timeout, chart data, replay, and returning to the surface. All six rule tests and the production build passed. The recording provides no desktop reference, and the native iPhone keyboard remains unverified.
+
+### 2026-11-24 · Gameplay refinements
+
+- Replaced the diver light with original pixel-style krill art and rewrote the three prompts as direct “Name…” requests. The tier labels are Plankton, Schooler, Rare, and Deep Cut. Neptune supplies the Deep Cut path at 85 points. The [starter pack](solo-loop.md#content-to-ship) lists the full mapping.
+- All seven rule tests and the production build passed. The four browser sizes still finished the fixture at **70 points and 700 m**. Browser checks confirmed the dial and bar both changed between whole-second updates and exercised the Schooler and Deep Cut reveals.

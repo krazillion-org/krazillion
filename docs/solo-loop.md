@@ -6,13 +6,13 @@ Ship a locally playable browser game. A player starts a dive, answers a sequence
 
 Krillion’s FAQ describes curated answer sets, author-assigned rarity, and cases where matching an alias produces a surprising result. Its archive is public-facing, but the archive page I could verify did not supply a reusable official dataset. A player’s November 23 report gives a concrete example of getting credit for a film answer and also describes missing vampire answers. A historical pick proves that one input worked on one date. It cannot tell our validator which other inputs to accept. Use these observations to motivate explicit aliases and a retry. Bundle the following independent fixture so a fresh checkout needs no content service. [Official FAQ](https://krillion.io/faq) · [Official archive](https://krillion.io/archive) · [November 23 player reports](https://www.reddit.com/r/Krillion/comments/1y39o2r/daily_dive_november_23_2026/)
 
-Use this fixed order and these exact point values. Each row contains its complete canonical set. The three tiers are Common (10), Unusual (30) and Rare (60). These are provisional game-design weights chosen to make the reveals visibly different. The sources establish membership. The weights can be tuned after a partner playthrough.
+Use this fixed order and these exact point values. Each row contains its complete canonical set. The four tiers are Plankton (10), Schooler (30), Rare (60) and Deep Cut (85). The sources establish membership. The tier assignments are curated for this project.
 
-| Round and display prompt | Common | Unusual | Rare | Additional accepted forms |
-| --- | --- | --- | --- | --- |
-| 1. Which of the eight planets in our solar system will you log? | Earth, Mars, Jupiter | Mercury, Venus, Saturn | Uranus, Neptune | None needed. [NASA](https://science.nasa.gov/solar-system/planets/) |
-| 2. Which of Earth’s five named oceans will you chart? | Atlantic, Pacific | Indian, Arctic | Southern | Every name with “ Ocean” appended. “Antarctic” and “Antarctic Ocean” both map to Southern. [NOAA](https://oceanservice.noaa.gov/facts/howmanyoceans.html) |
-| 3. Pick one of North America’s five Great Lakes for your log. | Superior, Michigan | Erie, Ontario | Huron | Every name with “Lake ” prepended. [NOAA Great Lakes laboratory](https://apps.glerl.noaa.gov/coastwatch/webdata/statistic/physical.html) |
+| Round and display prompt | Plankton | Schooler | Rare | Deep Cut | Additional accepted forms |
+| --- | --- | --- | --- | --- | --- |
+| 1. Name a planet in our solar system | Earth, Mars, Jupiter | Mercury, Venus, Saturn | Uranus | Neptune | None needed. [NASA](https://science.nasa.gov/solar-system/planets/) |
+| 2. Name one of Earth’s five oceans | Atlantic, Pacific | Indian, Arctic | Southern | | Every name with “ Ocean” appended. “Antarctic” and “Antarctic Ocean” both map to Southern. [NOAA](https://oceanservice.noaa.gov/facts/howmanyoceans.html) |
+| 3. Name one of the five Great Lakes | Superior, Michigan | Erie, Ontario | Huron | | Every name with “Lake ” prepended. [NOAA Great Lakes laboratory](https://apps.glerl.noaa.gov/coastwatch/webdata/statistic/physical.html) |
 
 Keep the source URL and canonical name, aliases and tier in each prompt’s local data. Store points once per tier. Normalize both input and lookup keys using Unicode NFKC, trim, collapse whitespace, and lowercase. Match whole keys within the current prompt. A data test must catch two canonical entries claiming the same normalized key. Preserve the player’s input for feedback, render it as text, and display the canonical spelling on success.
 
@@ -26,7 +26,7 @@ Keep the source URL and canonical name, aliases and tier in each prompt’s loca
 | Reveal | Show accepted name or timeout, tier when applicable, points, depth gained, and cumulative depth. One point equals 10 metres. | Player selects Next round or, after the last round, View results. |
 | Results | Show total points and depth plus each round’s prompt, outcome and points. | Play again restarts the same pack with fresh state. Reload returns to Ready. |
 
-Compute both deadlines from the time the preview started. Pass a monotonic timestamp into the rules on every action. Reconcile elapsed deadlines before accepting input, including on tab return. At precisely the deadline, timeout wins. Commit each round result once. Derive totals from completed results and the displayed seconds from the deadline, rounded up. Keep a single UI timer and cancel it when leaving timed phases. A delayed callback must never act on a previous round.
+Compute both deadlines from the time the preview started. Pass a monotonic timestamp into the rules on every action. Reconcile elapsed deadlines before accepting input, including on tab return. At precisely the deadline, timeout wins. Commit each round result once. Derive totals from completed results and the displayed seconds from the deadline, rounded up. Draw the answer dial and bar each animation frame using the same deadline. Cancel the scheduled tick and stop drawing progress as the game leaves the timed phases.
 
 Build a single responsive page with a persistent depth readout and an original underwater color treatment. On each scoring reveal, animate the depth marker briefly to its new depth. Show the new depth immediately when reduced motion is enabled. Keep the Next button usable during the animation. Give keyboard users visible focus and move focus once when phases change. Announce acceptance, validation feedback and timeout through text. Keep countdown ticks out of the live announcement region. Make the input usable with a phone keyboard open.
 
