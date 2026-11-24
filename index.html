@@ -3,68 +3,84 @@
   <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="theme-color" content="#081b2d">
+    <meta name="theme-color" content="#182e38">
     <title>Krazillion · Solo dive</title>
     <link rel="stylesheet" href="/src/style.css">
   </head>
   <body>
     <main class="dive">
       <header class="dive-header">
-        <h1>Krazillion</h1>
-        <section class="depth" aria-label="Current depth">
-          <p>Depth <strong id="depth-value">0 m</strong></p>
-          <div class="depth-track" aria-hidden="true"><span id="depth-marker"></span></div>
-        </section>
+        <h1><span class="brand-mark" aria-hidden="true"></span>Krazillion</h1>
+        <div class="round-status">
+          <span id="progress-label"></span>
+          <div id="round-progress" class="round-progress" aria-hidden="true"></div>
+        </div>
       </header>
 
-      <div class="game-panel">
-        <section id="ready">
-          <h2>Solo dive</h2>
-          <p>Answer three timed prompts. Less obvious accepted answers take you deeper.</p>
-          <p>You’ll have <strong id="preview-duration"></strong> to read each prompt and
-            <strong id="answer-duration"></strong> to answer. If a guess doesn’t count, try again before time runs out.</p>
-          <button id="start" type="button">Start dive</button>
-        </section>
-
-        <section id="round" hidden>
-          <div class="round-meta">
-            <p id="round-number"></p>
-            <p id="countdown" role="timer"><span id="timer-label"></span> <strong id="seconds"></strong></p>
-          </div>
-          <h2 id="prompt" tabindex="-1"></h2>
-          <p id="preview-message">Read the prompt. Answer entry opens shortly.</p>
-          <form id="answer-form" hidden>
-            <label for="answer">Your answer</label>
-            <div class="answer-controls">
-              <input id="answer" name="answer" type="text" autocomplete="off" autocapitalize="off"
-                spellcheck="false" enterkeyhint="send" aria-describedby="prompt feedback">
-              <button type="submit">Submit answer</button>
+      <div class="dive-layout">
+        <aside class="depth" aria-label="Dive telemetry">
+          <dl class="telemetry">
+            <div><dt>Depth</dt><dd id="depth-value">0 m</dd></div>
+            <div><dt>Score</dt><dd id="score-value">0</dd></div>
+          </dl>
+          <div class="depth-chart" aria-hidden="true">
+            <div class="depth-track">
+              <span class="depth-fill"></span>
+              <span class="depth-marker"></span>
             </div>
-            <p id="feedback" class="feedback" role="status" aria-atomic="true"></p>
-          </form>
-        </section>
+          </div>
+          <div class="depth-scale" aria-hidden="true"><span>Surface</span><span id="depth-limit"></span></div>
+        </aside>
 
-        <section id="reveal" hidden>
-          <p id="reveal-round" class="round-label"></p>
-          <h2 id="outcome" tabindex="-1"></h2>
-          <p id="outcome-detail"></p>
-          <dl class="metrics">
-            <div><dt>Points</dt><dd id="round-points"></dd></div>
-            <div><dt>Depth gained</dt><dd id="depth-gain"></dd></div>
-            <div><dt>Total depth</dt><dd id="total-depth"></dd></div>
-          </dl>
-          <button id="advance" type="button"></button>
-        </section>
+        <div class="game-panel">
+          <section id="ready">
+            <h2>Solo dive</h2>
+            <p>Answer three timed prompts. Less obvious accepted answers take you deeper.</p>
+            <p>You’ll have <strong id="preview-duration"></strong> to read each prompt and
+              <strong id="answer-duration"></strong> to answer. If a guess doesn’t count, try again before time runs out.</p>
+            <button id="start" type="button">Start dive</button>
+          </section>
 
-        <section id="results" hidden>
-          <h2 id="results-heading" tabindex="-1">Dive complete</h2>
-          <dl class="metrics">
-            <div><dt>Total points</dt><dd id="final-points"></dd></div>
-            <div><dt>Final depth</dt><dd id="final-depth"></dd></div>
-          </dl>
-          <ol id="result-list" class="result-list"></ol>
-          <button id="replay" type="button">Play again</button>
-        </section>
+          <section id="round" hidden>
+            <div class="round-meta">
+              <p id="round-number"></p>
+              <p id="countdown" role="timer"><span id="timer-label"></span> <strong id="seconds"></strong></p>
+            </div>
+            <h2 id="prompt" tabindex="-1"></h2>
+            <p id="preview-message">Read the prompt. Answer entry opens shortly.</p>
+            <form id="answer-form" hidden>
+              <label for="answer">Your answer</label>
+              <div class="answer-controls">
+                <input id="answer" name="answer" type="text" autocomplete="off" autocapitalize="off"
+                  spellcheck="false" enterkeyhint="send" aria-describedby="prompt feedback">
+                <button type="submit">Submit</button>
+              </div>
+              <p id="feedback" class="feedback" role="status" aria-atomic="true"></p>
+            </form>
+          </section>
+
+          <section id="reveal" hidden>
+            <p id="reveal-round" class="round-label"></p>
+            <h2 id="outcome" tabindex="-1"></h2>
+            <p id="outcome-detail" class="outcome-detail"></p>
+            <dl class="metrics">
+              <div><dt>Points</dt><dd id="round-points"></dd></div>
+              <div><dt>Depth gained</dt><dd id="depth-gain"></dd></div>
+              <div><dt>Total depth</dt><dd id="total-depth"></dd></div>
+            </dl>
+            <button id="advance" type="button"></button>
+          </section>
+
+          <section id="results" hidden>
+            <h2 id="results-heading" tabindex="-1">Dive complete</h2>
+            <dl class="metrics">
+              <div><dt>Total points</dt><dd id="final-points"></dd></div>
+              <div><dt>Final depth</dt><dd id="final-depth"></dd></div>
+            </dl>
+            <ol id="result-list" class="result-list"></ol>
+            <button id="replay" type="button">Play again</button>
+          </section>
+        </div>
       </div>
     </main>
     <script type="module" src="/src/main.js"></script>

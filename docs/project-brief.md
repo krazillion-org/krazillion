@@ -16,7 +16,7 @@ The existing [Daily Dive](reference-game.md) is our mechanics and UX reference. 
 | Synchronized prompt preview, answer timer, submission, reveal, and final results | Daily rotation, streaks, archive, paid modes |
 | A small original, source-backed prompt/answer set with aliases and fixed tiers | User-submitted prompt generation and live rarity recalculation |
 | Server-authoritative clock, answer acceptance, scoring, and room state | Large public rooms or production-scale hosting |
-| Responsive underwater UI that closely follows the reference's flow and visual hierarchy | Exact original assets, branding, and every animation |
+| Responsive underwater UI with a clear prompt, deadline, reveal and score recap | Additional scenes and animations |
 
 Build in stages: recreate the solo prompt → answer → score → reveal loop, then add synchronized rooms and the host view. The smallest fallback is a two-player room with three curated prompts and the same complete join → play → reveal → results flow. Preserve a coherent end-to-end demo if the content set or polish takes longer than expected.
 
@@ -26,7 +26,7 @@ An optional stretch goal is a dedicated agent skill that takes a user-submitted 
 
 1. **Answer fairness.** A plausible valid answer may be absent or mapped to the wrong tier. Use prompts with defensible, finite answer sets and record sources, aliases, rejected examples, and tier rationale. Test with expected valid, invalid, misspelled, and ambiguous answers. Make the limitation visible in the final deck.
 2. **Synchronized room state and class scale.** Clients can disagree about the timer, phase, or standings after lag or reconnect. Make the server authoritative; test two browsers through late submission, duplicate submission, timeout, and reconnect, then rehearse with roughly 30 concurrent clients.
-3. **UI fidelity within schedule.** The ocean animation could consume time without proving the multiplayer loop. Build the complete flow first, then add reference-inspired visuals and compare each screen state against observations.
+3. **UI polish within schedule.** The ocean animation could consume time without proving the multiplayer loop. Build the complete flow first, then verify prompt legibility, controls and scoring feedback across viewport sizes.
 
 ## Demo and evidence plan
 
@@ -49,5 +49,6 @@ As work proceeds, preserve evidence for two decisions (choice, alternative, agen
 | 2026-11-24 | Confirmed solo scope | Ship three replayable rounds on a mobile-friendly underwater screen with a short animated depth reveal. | User confirmed both choices for the first playable build. The seven-round target applies to the later class demo. |
 
 | 2026-11-24 | Confirmed scope | Seeking permission from Krillion’s creator for a visually indistinguishable copy is out of scope. | Use the reference recording to verify interaction order, feedback, and timing. See the [visual polish plan](visual-polish.md). |
+| 2026-11-24 | Implemented | Present Krazillion’s solo loop as a field log and depth chart. | The [visual checks](visual-polish.md) use the recording for interaction observations and local screenshots for layout review. |
 
 Update this table when a proposal becomes a decision or when scope changes; record why.
