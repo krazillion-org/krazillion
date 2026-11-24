@@ -11,7 +11,7 @@ Claim a row with your name and working branch before starting. Give concurrent t
 | Task | Owner / branch | State and next action | Completion check |
 | --- | --- | --- | --- |
 | Proposal submission | Unclaimed | Draft has team and contact placeholders. Confirm the Canvas deadline and submission status with both partners. | One partner submits the completed PDF and records the date here. |
-| Solo visual polish | Unclaimed | Follow the [plan](visual-polish.md). Use a reference recording to verify the observed interaction details when available. | Review Krazillion screenshots and run the local keyboard, responsive layout, reveal motion and replay checks. |
+| Solo visual polish | Unclaimed | Follow the [plan](visual-polish.md). Jason will share the path to a reference recording when available. Use it to verify interaction order, feedback, and timing. | Review Krazillion screenshots and run the local keyboard, responsive layout, reveal motion and replay checks. |
 | Two-browser game | Unclaimed | Agree on what each client receives in each phase and reuse the solo rules on the server. | Two clients finish the same three rounds and see matching standings. Verify visibility of answers, late submissions and duplicate submissions. |
 
 ## Handoff and evidence

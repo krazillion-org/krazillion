@@ -4,6 +4,8 @@ Make Krazillion feel like a dive through the same interaction rhythm as Krillion
 
 The public homepage and archive currently expose the navigation and a loading message to the web reader. The FAQ and [prior reference notes](reference-game.md) provide a starting point for the play sequence. Treat the exact appearance, mobile keyboard behavior and animation timing as unverified until observed in a capture. [Krillion homepage](https://krillion.io/) · [Archive](https://krillion.io/archive) · [FAQ](https://krillion.io/faq)
 
+Seeking permission for a visually indistinguishable copy is out of scope. The reference recording is for studying the interaction sequence, feedback, and motion timing.
+
 ## Implementation order
 
 1. **Record the reference behavior.** For each available phase, write down what appears first, where the eye goes, what activates the next phase, what keeps focus, and what moves. Mark each observation with the capture date, device or viewport and timestamp. Distinguish what the footage shows from design choices we make. A recording can inform this step while the first Krazillion pass proceeds from the existing notes.
