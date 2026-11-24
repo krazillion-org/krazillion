@@ -1,0 +1,17 @@
+{
+  "name": "kraziliion",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": "24.x"
+  },
+  "scripts": {
+    "dev": "vite",
+    "test": "node --test",
+    "build": "vite build"
+  },
+  "devDependencies": {
+    "vite": "^8.3.8"
+  }
+}

@@ -1,0 +1,219 @@
+:root {
+  color-scheme: dark;
+  font-family: system-ui, sans-serif;
+  color: #eaf8fb;
+  background: #081b2d;
+  --surface: #10283b;
+  --muted: #b1cbd8;
+  --accent: #78ead8;
+  --line: #365466;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background:
+    radial-gradient(ellipse at 50% 0%, #246474 0%, transparent 56rem),
+    linear-gradient(#102f44, #050e1c);
+}
+
+.dive {
+  width: min(100% - 2rem, 44rem);
+  margin-inline: auto;
+  padding-block: clamp(1rem, 5vw, 4rem);
+}
+
+.dive-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: .75rem 1.5rem;
+  margin-block-end: 1rem;
+}
+
+h1 {
+  margin: 0;
+  font-size: clamp(1.25rem, 5vw, 1.65rem);
+  letter-spacing: -.03em;
+}
+
+.depth { width: clamp(7.5rem, 35vw, 12rem); }
+
+.depth p {
+  display: flex;
+  justify-content: space-between;
+  color: var(--muted);
+  margin: 0 0 .55rem;
+  font-size: .875rem;
+}
+
+.depth strong { color: var(--accent); }
+
+.depth-track {
+  position: relative;
+  height: .25rem;
+  margin-inline: .35rem;
+  border-radius: 1rem;
+  background: var(--line);
+}
+
+#depth-marker {
+  position: absolute;
+  top: 50%;
+  left: var(--depth, 0%);
+  width: .72rem;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: var(--accent);
+  box-shadow: 0 0 .75rem #78ead87a;
+  transform: translate(-50%, -50%);
+}
+
+#depth-marker.scoring { transition: left 420ms ease-out; }
+
+.game-panel {
+  padding: clamp(1.15rem, 5vw, 2.5rem);
+  border: 1px solid var(--line);
+  border-radius: 1.35rem;
+  background: var(--surface);
+  box-shadow: 0 1rem 3rem #04101e70;
+}
+
+h2 {
+  max-width: 26ch;
+  margin: 0;
+  font-size: clamp(1.6rem, 5vw, 2.6rem);
+  line-height: 1.14;
+  letter-spacing: -.035em;
+}
+
+p { line-height: 1.55; }
+.game-panel p { color: var(--muted); }
+
+button, input { font: inherit; }
+
+button {
+  min-height: 2.75rem;
+  padding: .7rem 1.15rem;
+  border: 1px solid transparent;
+  border-radius: .65rem;
+  color: #09252c;
+  background: var(--accent);
+  font-weight: 750;
+  cursor: pointer;
+}
+
+button:hover { background: #a2f5e7; }
+
+:focus-visible {
+  outline: 2px solid #f1feff;
+  outline-offset: 4px;
+}
+
+.round-meta {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: .3rem 1rem;
+  margin-block-end: 1rem;
+}
+
+.round-meta p, .round-label {
+  margin: 0;
+  font-size: .875rem;
+  font-weight: 650;
+}
+
+.round-label { margin-block-end: .65rem; }
+
+#countdown strong {
+  color: var(--accent);
+  display: inline-block;
+  min-width: 3ch;
+  text-align: end;
+}
+
+#countdown strong, .depth strong, dd { font-variant-numeric: tabular-nums; }
+
+form { margin-block-start: 1.15rem; }
+
+label {
+  display: block;
+  margin-block-end: .45rem;
+  font-weight: 650;
+}
+
+.answer-controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .65rem;
+}
+
+input {
+  flex: 1 1 12rem;
+  min-width: 0;
+  max-width: 100%;
+  min-height: 2.75rem;
+  padding: .65rem .8rem;
+  border: 1px solid #698997;
+  border-radius: .65rem;
+  color: inherit;
+  background: #081c2c;
+}
+
+input[aria-invalid="true"] { border-color: #ffd19e; }
+
+.game-panel .feedback {
+  color: #ffd19e;
+  margin: .7rem 0 0;
+  overflow-wrap: anywhere;
+}
+
+.feedback:empty { margin: 0; }
+
+.metrics {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .85rem;
+  margin: 1.25rem 0;
+}
+
+.metrics > div {
+  flex: 1 1 6rem;
+  padding: .7rem;
+  border: 1px solid var(--line);
+  border-radius: .65rem;
+}
+
+dt {
+  color: var(--muted);
+  font-size: .85rem;
+}
+
+dd {
+  margin: .2rem 0 0;
+  font-size: 1.22rem;
+  font-weight: 750;
+}
+
+.result-list {
+  padding-inline-start: 1.45rem;
+  margin-block: 1rem 1.5rem;
+}
+
+.result-list li {
+  padding: .65rem .25rem;
+  border-block-start: 1px solid var(--line);
+}
+
+.result-list li::marker { color: var(--accent); }
+.result-list p { margin: 0; }
+.result-list p:first-child { color: #eaf8fb; }
+.result-list p + p { font-size: .9rem; }
+
+@media (prefers-reduced-motion: reduce) {
+  #depth-marker.scoring { transition: none; }
+}
