@@ -1,6 +1,6 @@
 # Solo game implementation handoff
 
-Ship a locally playable browser game. A player starts a dive, answers a sequence of timed prompts, sees how far each answer takes them, reviews their run, and can immediately play again. Build the three-round fixture below first. A complete run through the actual UI is the milestone.
+Ship a locally playable browser game. A player starts a dive, answers a sequence of timed prompts, sees how far each answer takes them, reviews their run, and can immediately play again. Ship exactly three rounds using the fixed pack below. A complete run through the actual UI is the milestone.
 
 ## Content to ship
 
@@ -28,7 +28,7 @@ Keep the source URL and canonical name, aliases and tier in each prompt’s loca
 
 Compute both deadlines from the time the preview started. Pass a monotonic timestamp into the rules on every action. Reconcile elapsed deadlines before accepting input, including on tab return. At precisely the deadline, timeout wins. Commit each round result once. Derive totals from completed results and the displayed seconds from the deadline, rounded up. Keep a single UI timer and cancel it when leaving timed phases. A delayed callback must never act on a previous round.
 
-Build a single responsive page with a persistent depth readout and an original underwater color treatment. For the default presentation, let a depth marker descend briefly on reveal and respect reduced-motion settings. Keep the Next button usable during the animation. Give keyboard users visible focus and move focus once when phases change. Announce acceptance, validation feedback and timeout through text. Keep countdown ticks out of the live announcement region. Make the input usable with a phone keyboard open.
+Build a single responsive page with a persistent depth readout and an original underwater color treatment. On each scoring reveal, animate the depth marker briefly to its new depth. Show the new depth immediately when reduced motion is enabled. Keep the Next button usable during the animation. Give keyboard users visible focus and move focus once when phases change. Announce acceptance, validation feedback and timeout through text. Keep countdown ticks out of the live announcement region. Make the input usable with a phone keyboard open.
 
 ## Build order for the implementing agent
 

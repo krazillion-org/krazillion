@@ -1,6 +1,6 @@
 # Current status and handoff
 
-**Latest checkpoint:** Solo implementation is planned. The checkout still contains documentation only. The [solo handoff](solo-loop.md) specifies the stack, starting pack, round rules and acceptance transcript.
+**Latest checkpoint:** Solo scope is confirmed and ready for implementation: three replayable rounds on a mobile-friendly underwater screen with a short animated depth reveal. The checkout still contains documentation only. The [solo handoff](solo-loop.md) specifies the stack, starting pack, round rules and acceptance transcript.
 
 **Next action:** Claim the solo build below. Start with the scaffold and the deterministic scoring transcript.
 

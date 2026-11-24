@@ -46,5 +46,6 @@ As work proceeds, preserve evidence for two decisions (choice, alternative, agen
 | 2026-10-22 | Optional research tool | Evaluate Reverse Engineer Anything for inspecting public web behavior. | Its documented website and JavaScript analysis capabilities may help; use only if it adds evidence beyond manual inspection. |
 | 2026-10-22 | Open | Exact room size, host controls, treatment of disconnects, and degree of visual/asset reuse. | Resolve during implementation planning; they need not all be fixed in the proposal. |
 | 2026-11-24 | Solo implementation direction | Use a local browser game with a source-backed starter pack, exact aliases, retries until the deadline and immediate solo reveal. | The [solo handoff](solo-loop.md) makes correctness checkable before room design. Multiplayer reveal and tie rules remain open. |
+| 2026-11-24 | Confirmed solo scope | Ship three replayable rounds on a mobile-friendly underwater screen with a short animated depth reveal. | User confirmed both choices for the first playable build. The seven-round target applies to the later class demo. |
 
 Update this table when a proposal becomes a decision or when scope changes; record why.
