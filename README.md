@@ -1,4 +1,4 @@
-# Kraziliion
+# Krazillion
 
 A course project exploring a live, multiplayer version of Krillion's Daily Dive. A three-round solo dive is playable locally.
 

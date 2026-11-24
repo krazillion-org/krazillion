@@ -1,4 +1,4 @@
-# Working on Kraziliion
+# Working on Krazillion
 
 Start each session with the [current handoff](docs/status.md), the relevant stage of the [roadmap](docs/roadmap.md), and the [brief and decision log](docs/project-brief.md). Check the current branch, working tree and recent commits before choosing work. If the handoff and checkout disagree, identify which branch each describes and correct the entry you can verify.
 

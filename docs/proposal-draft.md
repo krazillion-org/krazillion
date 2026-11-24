@@ -1,4 +1,4 @@
-# Initial proposal draft — Kraziliion
+# Initial proposal draft — Krazillion
 
 **Team:** [Name, UT EID] and [Name, UT EID]  
 **Contact:** [email]  
