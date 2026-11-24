@@ -1,0 +1,8 @@
+# Working on Kraziliion
+
+Start each session with the [current handoff](docs/status.md), the relevant stage of the [roadmap](docs/roadmap.md), and the [brief and decision log](docs/project-brief.md). Check the current branch, working tree and recent commits before choosing work. If the handoff and checkout disagree, identify which branch each describes and correct the entry you can verify.
+
+- Claim one bounded task in the status table with the partner responsible and the working branch. Coordinate overlapping files or rule changes with the other owner. Share the claim through the partners’ normal Git workflow so the other checkout can see it.
+- Treat project docs as editable working files. Change the roadmap when the order or checks change, the brief when scope or rules change, and the status page when ownership, progress or blockers change. Update the proposal if a decision affects the submission.
+- Agents may improve project-local setup, scripts, tests, tooling and these instructions when a concrete development problem warrants it. Make the smallest relevant change, document any changed commands or prerequisites in the README, and run the affected workflow. Record why it helped and the result in the handoff. Bring changes that require a partner to migrate work, change the game rules, or install user-wide tools to the partners first.
+- Leave enough context for someone starting with just the repo. Record the next action and check result with the change. If a check could not run, say what blocked it. Keep durable facts, decisions and evidence in version control. Keep credentials, chat transcripts and machine-specific scratch outside it.
