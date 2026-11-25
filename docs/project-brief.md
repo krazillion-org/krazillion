@@ -2,11 +2,29 @@
 
 ## Proposed experience
 
-Build a browser game in which friends join the same room and play a Krillion-style dive together in real time. Everyone sees the same prompt and answer clock. Each player submits privately; after the round, the room sees answers, fixed rarity scores, and a shared standings view. Seven rounds lead to final results. The game should feel like a live version of the solo Daily Dive, with an underwater descent, clear timer, answer reveal, and depth-based score presentation. The target demonstration is a class-wide game with roughly 30 players and a projected host view.
+Build a browser game in which friends join the same room and play a Krillion-style dive together in real time. Everyone sees the same prompt and answer clock. Each scored submission updates the player's depth on their phone and on the shared host display immediately. The host controls the pace between rounds. The target demonstration is a seven-round class game with roughly 30 players and a projected host view.
 
-Synchronized rounds are the working assumption for the proposal, pending confirmation of the exact multiplayer interaction. The target user is a small group of friends who want to play more than one shared round without waiting for the next day's prompt. The core value is immediate competition and conversation around surprising valid answers.
+The target user is a small group of friends who want to play more than one shared round without waiting for the next day's prompt. The core value is immediate competition and conversation around surprising valid answers.
 
-The existing [Daily Dive](reference-game.md) is our mechanics and UX reference. Krillion's separate Puffer Party mode is outside project scope.
+The existing [Daily Dive](reference-game.md) is the solo baseline and the visual reference for new multiplayer screens. Krillion's separate Puffer Party mode is outside project scope.
+
+## Multiplayer design priority
+
+Use the walkthrough below as the product reference for multiplayer. Review the complete flow with Jason before moving into implementation.
+
+Multiplayer can depart substantially from solo Daily Dive where the host and player flows require it. Use Krillion's underwater palette, pixel typography, and panel treatments as cues for new components. Use original layouts and interactions when they make the experience clearer. Further visual matching, animation polish, and native iPhone keyboard verification are lower priority.
+
+### Host and player walkthrough
+
+| Moment | Host | Players |
+| --- | --- | --- |
+| Lobby | Creates the room, displays the roster, and chooses when to start. The host device is dedicated to running the game. | Join on their devices and choose a name and icon. The person hosting can join from a separate phone. |
+| Preview and entry | Displays a short read-only prompt preview, then the shared answer clock. | See the same preview, then type during the shared countdown. |
+| Submission | Moves the player's creature to its updated depth immediately. Answer text stays hidden on the chart while anyone can still answer. | An unaccepted guess gets private feedback and unlimited retries while time remains. The first accepted answer locks and immediately shows the player's own updated depth. Predetermined rarity gives identical answers identical gains. |
+| Round close | Reveals answers beside the creatures when the timer expires or everyone locks in, whichever comes first. Holds the chart until the host advances. | At the buzzer, the current draft of every unlocked player is submitted automatically. An accepted draft scores normally. An invalid or empty draft earns zero. Phones show each player's own depth. |
+| Game ends | Shows a top-three podium with full standings available. Equal depths share a place and the next rank skips the occupied positions. Everyone tied for third appears on the podium. | Each phone shows its player's final rank and depth. |
+
+For example, if two players submit the same accepted answer, both immediately earn the same depth gain. A third player can keep guessing until they lock in or the clock expires. Only then does the host chart label the creatures with their answers.
 
 ## Initial scope
 
@@ -47,10 +65,10 @@ As work proceeds, preserve evidence for two decisions (choice, alternative, agen
 | 2026-10-22 | Open | Exact room size, host controls, treatment of disconnects, and degree of visual/asset reuse. | Resolve during implementation planning; they need not all be fixed in the proposal. |
 | 2026-11-24 | Solo implementation direction | Use a local browser game with a source-backed starter pack, exact aliases, retries until the deadline and immediate solo reveal. | The [solo handoff](solo-loop.md) makes correctness checkable before room design. Multiplayer reveal and tie rules remain open. |
 | 2026-11-24 | Confirmed solo scope | Ship three replayable rounds on a mobile-friendly underwater screen with a short animated depth reveal. | User confirmed both choices for the first playable build. The seven-round target applies to the later class demo. |
-
 | 2026-11-24 | Superseded | Use the reference recording for interaction order, feedback, and timing. | This preceded the team’s permission to match the interface design. |
 | 2026-11-24 | Superseded | Present Krazillion’s solo loop as a field log and depth chart. | The gameplay pass carried the recording-based interface from the surface menu through the recap. |
 | 2026-11-24 | Confirmed menu scope | Use the opening Daily Dive frames as the design reference for the main menu. | Jason reported permission from the Krillion team to match the interface design. The menu serves the playable three-round dive and its instructions. |
 | 2026-11-24 | Implemented | Extend the recording-based layout to prompts, answer entry, reveals, and results. | The [visual checks](visual-polish.md) use comparable portrait frames. Results charts summarize the current three-round run using its own score and depth data. |
+| 2026-11-25 | Confirmed direction | Agree on host and player flows before implementing multiplayer. Use Krillion's aesthetics as a reference with creative latitude for new components. | Jason prioritized multiplayer behavior over further visual matching, animation, and iPhone keyboard verification. |
 
 Update this table when a proposal becomes a decision or when scope changes; record why.

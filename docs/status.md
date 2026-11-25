@@ -2,7 +2,7 @@
 
 **Latest checkpoint:** The three-round solo dive on `solo-loop` uses the recording-based layout from Begin Descent through the results recap. Follow the [README](../README.md#play-locally) to run it and the [acceptance transcript](solo-loop.md#acceptance-transcript) to reproduce the expected score.
 
-**Next action:** Agree on the two-browser phase payloads described in the [roadmap](roadmap.md). Check the software keyboard on an iPhone during the next partner playthrough. The [visual checks](visual-polish.md) describe how to reproduce the browser review.
+**Next action:** Review the consolidated [host and player walkthrough](project-brief.md#host-and-player-walkthrough) with Jason before starting the multiplayer build. It incorporates his decisions on retries, answer locking, live depth, automatic submission, shared reveals, and podium ties.
 
 ## Work available now
 
@@ -14,7 +14,8 @@ Claim a row with your name and working branch before starting. Give concurrent t
 | Solo visual polish | Jason and Codex / `solo-loop` | The original field-log presentation was completed and has since been superseded by the gameplay visual polish. | The original browser check is recorded below. |
 | Main menu visual polish | Jason and Codex / `solo-loop` | Complete in browser. The surface menu offers How to Play and Begin Descent for the three-round dive. | Compared equivalent portrait screenshots and verified the full run at phone, desktop, and short viewport sizes. |
 | Gameplay visual polish | Jason and Codex / `solo-loop` | Complete in browser. Prompt, answer, reveal, and results follow the recording’s composition with original scenery. | Compared cropped gameplay and results frames. The full browser fixture passed at four sizes. Physical iPhone keyboard behavior remains for partner verification. |
-| Two-browser game | Unclaimed | Agree on what each client receives in each phase and reuse the solo rules on the server. | Two clients finish the same three rounds and see matching standings. Verify visibility of answers, late submissions and duplicate submissions. |
+| Multiplayer flow definition | Jason and Codex / `solo-loop` | Round and ranking decisions recorded. Full walkthrough ready for final read-through. | Jason confirms the written flow covers both roles and the decisions needed to implement the first room. |
+| Two-browser game | Unclaimed | After flow sign-off, define what clients receive in each phase and identify which solo rules to reuse on the server. | Two clients finish the same three rounds and see matching standings. Verify answer visibility and the agreed handling of late and duplicate submissions. |
 
 ## Handoff and evidence
 
@@ -49,3 +50,7 @@ Keep dated evidence below as work lands. For a decision, link the brief entry, t
 
 - Replaced the diver light with original pixel-style krill art and rewrote the three prompts as direct “Name…” requests. The tier labels are Plankton, Schooler, Rare, and Deep Cut. Neptune supplies the Deep Cut path at 85 points. The [starter pack](solo-loop.md#content-to-ship) lists the full mapping.
 - All seven rule tests and the production build passed. The four browser sizes still finished the fixture at **70 points and 700 m**. Browser checks confirmed the dial and bar both changed between whole-second updates and exercised the Schooler and Deep Cut reveals.
+
+### 2026-11-25 · Multiplayer design priority
+
+- Jason shifted the focus to defining multiplayer. The solo build at `90fdf9d` remains the visual baseline. New screens should feel like Krillion, with room for original layouts and interactions that serve the multiplayer flow. Native iPhone keyboard verification is deferred. [Project brief](project-brief.md#multiplayer-design-priority)
