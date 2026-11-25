@@ -2,7 +2,7 @@
 
 **Latest checkpoint:** The three-round solo dive on `solo-loop` uses the recording-based layout from Begin Descent through the results recap. Follow the [README](../README.md#play-locally) to run it and the [acceptance transcript](solo-loop.md#acceptance-transcript) to reproduce the expected score.
 
-**Next action:** Review the consolidated [host and player walkthrough](project-brief.md#host-and-player-walkthrough) with Jason before starting the multiplayer build. It incorporates his decisions on retries, answer locking, live depth, automatic submission, shared reveals, and podium ties.
+**Next action:** Start stage 1 of the [multiplayer implementation plan](multiplayer-implementation.md). Extract the shared answer lookup and run the solo regression tests before adding room state.
 
 ## Work available now
 
@@ -14,8 +14,9 @@ Claim a row with your name and working branch before starting. Give concurrent t
 | Solo visual polish | Jason and Codex / `solo-loop` | The original field-log presentation was completed and has since been superseded by the gameplay visual polish. | The original browser check is recorded below. |
 | Main menu visual polish | Jason and Codex / `solo-loop` | Complete in browser. The surface menu offers How to Play and Begin Descent for the three-round dive. | Compared equivalent portrait screenshots and verified the full run at phone, desktop, and short viewport sizes. |
 | Gameplay visual polish | Jason and Codex / `solo-loop` | Complete in browser. Prompt, answer, reveal, and results follow the recording’s composition with original scenery. | Compared cropped gameplay and results frames. The full browser fixture passed at four sizes. Physical iPhone keyboard behavior remains for partner verification. |
-| Multiplayer flow definition | Jason and Codex / `solo-loop` | Round and ranking decisions recorded. Full walkthrough ready for final read-through. | Jason confirms the written flow covers both roles and the decisions needed to implement the first room. |
-| Two-browser game | Unclaimed | After flow sign-off, define what clients receive in each phase and identify which solo rules to reuse on the server. | Two clients finish the same three rounds and see matching standings. Verify answer visibility and the agreed handling of late and duplicate submissions. |
+| Multiplayer flow definition | Jason and Codex / `solo-loop` | The [walkthrough](project-brief.md#host-and-player-walkthrough) supplies the rules for implementation planning. | Covers both roles, answer visibility, buzzer handling, reveal and final ranks. |
+| Multiplayer implementation plan | Jason and Codex / `solo-loop` | Six stages documented. The browser proof uses one host and two independent players on one laptop. | Checked fixture scores against the current scorer and pack. Ada earns 10 + 60 + 60 points (1,300 m). Bo earns 30 + 0 + 60 (900 m). Room and browser checks are specified for implementation. |
+| First multiplayer room | Unclaimed | Begin with the shared lookup, then implement and test the room rules. | Complete stages 1–5 of the plan and inspect the browser report. |
 
 ## Handoff and evidence
 
