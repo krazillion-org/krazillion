@@ -10,6 +10,7 @@ const mode = params.has('host') ? 'host' : 'join'
 const urlCode = (params.get('join') ?? '').trim().toUpperCase()
 const SEAT_KEY = 'krazillion-seat'
 const REPLACED = 4000
+const DENSE_AFTER = 12 // more divers than this switch the host chart to narrow lanes
 
 const byId = (id) => document.getElementById(id)
 const roomEl = byId('room')
@@ -271,13 +272,18 @@ function renderChart() {
   const scale = Math.max(1_000, Math.ceil(deepest / 500) * 500)
   const chart = byId('chart')
   chart.dataset.scale = `${scale.toLocaleString()} m`
+  // Class-sized rooms get narrow lanes with vertical names and answer labels;
+  // tier colours (explained by the legend) stand in for the points text.
+  const dense = view.players.length > DENSE_AFTER
+  chart.classList.toggle('dense', dense)
+  byId('tier-legend').hidden = !(dense && view.phase === 'reveal')
   const rows = view.players.map((player) => {
     const row = chartRow(player)
     row.item.style.setProperty('--depth', player.depth / scale)
     row.item.classList.toggle('locked', player.locked)
     row.item.classList.toggle('offline', !player.connected)
     row.icon.textContent = player.icon
-    row.name.textContent = `${player.name} · ${player.depth.toLocaleString()} m`
+    row.name.textContent = dense ? player.name : `${player.name} · ${player.depth.toLocaleString()} m`
     row.lock.textContent = view.phase === 'answer' && player.locked ? '✓' : ''
     row.item.setAttribute('aria-label', `${player.name}, ${player.depth} metres${player.locked ? ', locked in' : ''}`)
     const label = view.phase === 'reveal' ? outcomeLabel(player.answer) : null

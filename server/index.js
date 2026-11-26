@@ -19,7 +19,7 @@ import { fileURLToPath } from 'node:url'
 import sirv from 'sirv'
 import { WebSocketServer } from 'ws'
 import { creatures } from '../src/creatures.js'
-import { prompts } from '../src/prompts.js'
+import { packs } from '../src/packs.js'
 import {
   addPlayer, advance, createRoom, depthOf, draft, nextDeadline, reconcile, standings, start, submit,
 } from './room.js'
@@ -98,7 +98,7 @@ function playerView(entry, playerId) {
   return { ...roundView(room), role: 'player', you }
 }
 
-export function createAppServer({ pack = prompts, previewMs, answerMs, distDir } = {}) {
+export function createAppServer({ pack = packs.fixture, previewMs, answerMs, distDir } = {}) {
   const rooms = new Map()
   const dist = distDir ?? fileURLToPath(new URL('../dist', import.meta.url))
   const serveStatic = existsSync(dist) ? sirv(dist, { etag: true }) : null
@@ -274,9 +274,17 @@ export function createAppServer({ pack = prompts, previewMs, answerMs, distDir }
 }
 
 if (process.argv[1] === fileURLToPath(import.meta.url)) {
-  const app = createAppServer()
+  // `node server/index.js --pack classroom` picks a pack; the default is the
+  // three-round fixture. PORT=0 picks a free port.
+  const flag = process.argv.indexOf('--pack')
+  const packName = flag === -1 ? 'fixture' : process.argv[flag + 1]
+  if (!Object.hasOwn(packs, packName)) {
+    console.error(`Unknown pack "${packName}". Choose one of: ${Object.keys(packs).join(', ')}.`)
+    process.exit(1)
+  }
+  const app = createAppServer({ pack: packs[packName] })
   const port = await app.listen(Number(process.env.PORT ?? 3000))
-  console.log(`Krazillion is running at http://localhost:${port}`)
+  console.log(`Krazillion is running at http://localhost:${port} with the ${packName} pack (${packs[packName].length} prompts)`)
   // Phones join through the host page's link, so open it with an address they can reach.
   const lan = Object.values(networkInterfaces()).flat()
     .filter((address) => address?.family === 'IPv4' && !address.internal)

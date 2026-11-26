@@ -365,6 +365,32 @@ input::placeholder { color: #91a3bd; opacity: .7; }
 
 .host-controls { display: flex; align-items: center; justify-content: space-between; gap: 16px; font-size: 20px; }
 
+/* Dense chart for class-sized rooms: every lane fits on screen. */
+.chart.dense { --track: clamp(220px, 44svh, 560px); gap: 1px; padding-inline: 52px 4px; }
+.chart.dense .lane { min-width: 0; }
+.chart.dense .diver .creature { font-size: clamp(20px, 2.2vw, 32px); }
+.chart.dense .diver-answer {
+  min-width: 0;
+  margin-top: 2px;
+  padding: 4px 1px;
+  writing-mode: vertical-rl;
+  border-width: 1px 1px 1px 3px;
+}
+.chart.dense .diver-answer strong { font-size: 15px; white-space: nowrap; color: var(--tier); }
+.chart.dense .diver-answer small { display: none; }
+.chart.dense .lane-name {
+  height: 7.5rem;
+  margin-inline: auto;
+  writing-mode: vertical-rl;
+  rotate: 180deg;
+  text-align: start;
+  font-size: 15px;
+}
+
+.tier-legend { display: flex; flex-wrap: wrap; gap: 6px 16px; font-size: 16px; }
+.tier-legend li { color: var(--tier); }
+.tier-legend li::before { content: "■ "; }
+
 /* Player controls sit near the thumb, below the prompt. */
 .player-round { display: flex; flex: 1; flex-direction: column; gap: 12px; }
 .readouts { display: grid; grid-template-columns: 1fr 1fr; gap: 9px; }

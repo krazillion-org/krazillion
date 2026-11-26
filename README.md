@@ -33,6 +33,14 @@ npm run build && npm start
 
 It listens on port 3000 by default. Set `PORT` to use another port. At startup it prints a `Host for phones at http://<network address>:3000/room.html?host` line. Open that address on the laptop that will show the host screen, so the join link and code it displays work on phones connected to the same network. A host page opened on `localhost` shows a warning, because phones can't reach that address. Players use **Join room** on the surface menu, or open the join link. Rooms live in memory, so restarting the server ends them. The message format is documented at the top of `server/index.js`.
 
+For the seven-prompt class demo, run the classroom pack instead. It keeps the three fixture prompts and adds four more (see `src/packs.js`):
+
+```sh
+npm run build && npm run start:classroom
+```
+
+`npm start -- --pack classroom` does the same thing. Without `--pack`, the server uses the three-round fixture pack.
+
 For UI work you can keep `npm start` running and use `npm run dev` in a second terminal. Vite forwards the `/room` socket to port 3000.
 
 ## Tests
@@ -51,3 +59,4 @@ For UI work you can keep `npm start` running and use `npm run dev` in a second t
   ```
 
   The report has labelled screenshots of the live host chart, both phones at that moment, the buzzer reveal and the final standings, plus a table of expected and observed totals for each round. To use an installed Google Chrome instead of downloading Chromium, set `PLAYWRIGHT_CHANNEL=chrome`. Reports and traces go to the ignored `playwright-report/` and `test-results/` folders.
+- `npm run test:classroom` rehearses the class demo at normal timings in under a minute. It starts the real server with the classroom pack, connects one host and 30 scripted players over WebSockets, and plays all seven prompts. One round closes at the buzzer, one player disconnects across that deadline, and the host reloads during a reveal. The script prints each player's expected and observed rank and depth, and exits with a failure on any mismatch.
