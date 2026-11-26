@@ -8,11 +8,12 @@
   },
   "scripts": {
     "dev": "vite",
-    "test": "node --test",
+    "test": "node --test test/*.test.js",
     "build": "vite build",
     "start": "node server/index.js"
   },
   "devDependencies": {
+    "@playwright/test": "^1.65.1",
     "vite": "^8.3.8"
   },
   "dependencies": {

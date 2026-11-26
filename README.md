@@ -23,12 +23,25 @@ Open the local URL printed by Vite, normally `http://localhost:5173`. Select **B
 
 Run `npm test` for the game rules and `npm run build` to produce the static site in `dist/`. The [solo handoff](docs/solo-loop.md#acceptance-transcript) gives a browser walkthrough with expected results.
 
-## Run the multiplayer server
+## Play a multiplayer room
 
-The room server serves the built site and runs rooms over a WebSocket at `/room`. It does not watch for changes, so rebuild after editing anything in `src/`:
+The room server serves the built site and runs rooms over a WebSocket at `/room`. It does not watch for changes, so rebuild after editing anything in `src/` or the HTML pages:
 
 ```sh
 npm run build && npm start
 ```
 
-It listens on port 3000 by default. Set `PORT` to use another port. Rooms live in memory, so restarting the server ends them. There are no host or player screens yet (stage 4 of the [multiplayer plan](docs/multiplayer-implementation.md)). For now, `npm test` exercises the room protocol with real socket clients. The message format is documented at the top of `server/index.js`.
+It listens on port 3000 by default. Set `PORT` to use another port. At startup it prints a `Host for phones at http://<network address>:3000/room.html?host` line. Open that address on the laptop that will show the host screen, so the join link and code it displays work on phones connected to the same network. A host page opened on `localhost` shows a warning, because phones can't reach that address. Players use **Join room** on the surface menu, or open the join link. Rooms live in memory, so restarting the server ends them. The message format is documented at the top of `server/index.js`.
+
+For UI work you can keep `npm start` running and use `npm run dev` in a second terminal. Vite forwards the `/room` socket to port 3000.
+
+## Tests
+
+- `npm test` runs the Node tests in `test/`: the solo rules, the room rules, and the room protocol against a real server.
+- Browser tests in `e2e/` use Playwright against the built site and a server the test starts on port 4173. One-time setup is `npx playwright install chromium`, which downloads Playwright's Chromium. Then run:
+
+  ```sh
+  npm run build && npx playwright test
+  ```
+
+  To use an installed Google Chrome instead of downloading Chromium, set `PLAYWRIGHT_CHANNEL=chrome`. The HTML report is written to `playwright-report/`; open it with `npx playwright show-report`.

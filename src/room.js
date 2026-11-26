@@ -1,0 +1,458 @@
+// Host and player screens for a multiplayer room. The server owns all game
+// state; this page renders the latest role-scoped snapshot, animates the
+// clock locally, and sends commands. See server/index.js for the protocol.
+
+import { creatures } from './creatures.js'
+import { tiers } from './prompts.js'
+
+const params = new URLSearchParams(location.search)
+const mode = params.has('host') ? 'host' : 'join'
+const urlCode = (params.get('join') ?? '').trim().toUpperCase()
+const SEAT_KEY = 'krazillion-seat'
+const REPLACED = 4000
+
+const byId = (id) => document.getElementById(id)
+const roomEl = byId('room')
+const screens = {
+  connecting: byId('screen-connecting'),
+  error: byId('screen-error'),
+  join: byId('screen-join'),
+  lobby: byId('screen-lobby'),
+  round: byId('screen-round'),
+  results: byId('screen-results'),
+}
+const answerForm = byId('answer-form')
+const answerInput = byId('answer')
+const answerSubmit = byId('answer-submit')
+const answerFeedback = byId('answer-feedback')
+const joinForm = byId('join-form')
+const joinFeedback = byId('join-feedback')
+const connection = byId('connection')
+
+let socket = null
+let seat = loadSeat()
+let view = null
+let clockOffset = 0 // server clock minus local performance.now()
+let retries = 0
+let reconnecting = false
+let pendingJoin = null
+let lastSubmitted = ''
+let shownScreen = null
+let shownRound = null // `${phase}:${round}` last rendered, for focus and draft restore
+let frame = null
+const chartRows = new Map()
+
+function loadSeat() {
+  try {
+    const stored = JSON.parse(sessionStorage.getItem(SEAT_KEY))
+    if (!stored?.token || !stored?.code) return null
+    if (mode === 'host' && stored.role !== 'host') return null
+    if (mode === 'join' && (stored.role !== 'player' || (urlCode && urlCode !== stored.code))) return null
+    return stored
+  } catch {
+    return null
+  }
+}
+
+function saveSeat(next) {
+  seat = next
+  try {
+    if (next) sessionStorage.setItem(SEAT_KEY, JSON.stringify(next))
+    else sessionStorage.removeItem(SEAT_KEY)
+  } catch {
+    // Without storage a reload starts a fresh seat; the game still works.
+  }
+}
+
+// ---------- connection ----------
+
+function send(message) {
+  if (socket?.readyState === WebSocket.OPEN) socket.send(JSON.stringify(message))
+}
+
+function connect() {
+  const protocol = location.protocol === 'https:' ? 'wss' : 'ws'
+  socket = new WebSocket(`${protocol}://${location.host}/room`)
+  socket.addEventListener('open', () => {
+    retries = 0
+    if (seat) send({ type: 'resume', code: seat.code, token: seat.token })
+    else if (mode === 'host') send({ type: 'create' })
+    else if (pendingJoin) send({ type: 'join', ...pendingJoin })
+    else showScreen('join')
+  })
+  socket.addEventListener('message', (event) => receive(JSON.parse(event.data)))
+  socket.addEventListener('close', (event) => {
+    if (event.code === REPLACED) {
+      showError('This seat was opened in another tab. Keep playing there.')
+      return
+    }
+    reconnecting = true
+    setConnection('Connection lost. Reconnecting…')
+    const delay = Math.min(500 * 2 ** retries, 5_000)
+    retries += 1
+    setTimeout(connect, delay)
+  })
+}
+
+function setConnection(text) {
+  connection.textContent = text
+  connection.hidden = !text
+  answerSubmit.disabled = Boolean(text)
+}
+
+function receive(message) {
+  if (message.type === 'welcome') {
+    saveSeat({ code: message.code, token: message.token, role: message.role })
+    pendingJoin = null
+    setConnection('')
+  } else if (message.type === 'snapshot') {
+    clockOffset = message.serverNow - performance.now()
+    view = message
+    render()
+    if (reconnecting) syncDraftAfterReconnect()
+    reconnecting = false
+  } else if (message.type === 'feedback') {
+    showAnswerFeedback(message)
+  } else if (message.type === 'error') {
+    handleError(message)
+  }
+}
+
+const joinErrors = {
+  'no-such-room': 'No room has that code. Check it with the host.',
+  closed: 'That dive has already started.',
+  'name-required': 'Enter a name.',
+  'name-too-long': 'Use a name of 24 characters or fewer.',
+  'icon-required': 'Pick a creature.',
+}
+
+function handleError({ error, command }) {
+  if (command === 'resume') {
+    saveSeat(null)
+    if (mode === 'host') {
+      showError('That room has ended. The server may have restarted.', '/room.html?host', 'Host a new room')
+    } else {
+      showScreen('join')
+      joinFeedback.textContent = 'That room has ended. Join another one.'
+    }
+  } else if (command === 'join') {
+    pendingJoin = null
+    joinFeedback.textContent = joinErrors[error] ?? 'Could not join that room.'
+  }
+  // Stale or repeated round commands are expected around deadlines; the next
+  // snapshot shows the true state.
+}
+
+// A socket drop leaves the input mounted. Resend whatever was typed meanwhile.
+function syncDraftAfterReconnect() {
+  if (view?.role === 'player' && view.phase === 'answer' && !view.you.locked) {
+    send({ type: 'draft', round: view.round, text: answerInput.value })
+  }
+}
+
+// ---------- rendering ----------
+
+function showScreen(name) {
+  for (const [key, element] of Object.entries(screens)) element.hidden = key !== name
+  if (name === 'join' && shownScreen !== 'join') byId(urlCode ? 'join-name' : 'join-code').focus()
+  shownScreen = name
+}
+
+function showError(text, href = '/', label = 'Back to the surface') {
+  cancelClock()
+  showScreen('error')
+  byId('error-text').textContent = text
+  const link = screens.error.querySelector('a')
+  link.href = href
+  link.textContent = label
+  byId('error-text').focus()
+}
+
+function render() {
+  roomEl.dataset.role = view.role
+  roomEl.dataset.phase = view.phase
+  const screen = view.phase === 'lobby' ? 'lobby' : view.phase === 'results' ? 'results' : 'round'
+  showScreen(screen)
+  if (screen === 'lobby') renderLobby()
+  if (screen === 'round') renderRound()
+  if (screen === 'results') renderResults()
+
+  const key = `${view.phase}:${view.round}`
+  if (key !== shownRound) {
+    shownRound = key
+    moveFocus()
+  }
+  if (['preview', 'answer'].includes(view.phase)) startClock()
+  else cancelClock()
+}
+
+function moveFocus() {
+  if (view.phase === 'answer' && view.role === 'player' && !view.you.locked) answerInput.focus()
+  else if (view.phase === 'preview') byId('prompt').focus()
+  else if (view.phase === 'results') byId('results-heading').focus()
+  else if (view.phase === 'reveal' && view.role === 'host') byId('advance').focus()
+}
+
+function renderLobby() {
+  if (view.role === 'host') {
+    const link = `${location.origin}/room.html?join=${view.code}`
+    byId('room-code').textContent = view.code
+    byId('join-url').textContent = `${location.host}/room.html`
+    byId('join-link').textContent = link
+    byId('join-link').href = link
+    byId('local-warning').hidden = !['localhost', '127.0.0.1', '[::1]'].includes(location.hostname)
+    const count = view.players.length
+    byId('roster-count').textContent = `(${count})`
+    byId('roster-empty').hidden = count > 0
+    byId('roster').replaceChildren(...view.players.map((player) => {
+      const item = document.createElement('li')
+      const icon = document.createElement('span')
+      icon.className = 'creature'
+      icon.setAttribute('aria-hidden', 'true')
+      icon.textContent = player.icon
+      const name = document.createElement('span')
+      name.textContent = player.name
+      item.append(icon, ' ', name)
+      item.classList.toggle('offline', !player.connected)
+      return item
+    }))
+    const start = byId('start')
+    start.disabled = count < 2
+    start.textContent = count < 2 ? `Waiting for divers (${count}/2)` : `Start the dive (${count})`
+  } else {
+    byId('player-room-code').textContent = view.code
+    byId('you-icon').textContent = view.you.icon
+    byId('you-name').textContent = view.you.name
+  }
+}
+
+function renderRound() {
+  byId('round-label').textContent = `Prompt ${view.round + 1} of ${view.roundCount}`
+  byId('prompt').textContent = view.prompt
+  byId('clock').hidden = view.phase === 'reveal'
+  byId('clock-label').textContent = view.phase === 'preview' ? 'Get ready' : 'Time left'
+  if (view.role === 'host') renderChart()
+  else renderPlayerRound()
+}
+
+function outcomeLabel(answer) {
+  if (!answer) return null
+  if (answer.outcome === 'accepted') {
+    return { text: answer.name, detail: `${tiers[answer.tier].label} +${answer.points}`, tier: answer.tier }
+  }
+  if (answer.outcome === 'invalid') return { text: `“${answer.text}”`, detail: 'not on the list', tier: 'miss' }
+  return { text: 'No answer', detail: '+0', tier: 'miss' }
+}
+
+function chartRow(player) {
+  let row = chartRows.get(player.id)
+  if (row) return row
+  const item = document.createElement('li')
+  item.className = 'lane'
+  item.innerHTML = `<div class="track"><div class="diver"><span class="creature" aria-hidden="true"></span>
+    <span class="diver-answer"><strong></strong> <small></small></span></div></div>
+    <p class="lane-name"><span class="lane-text"></span> <span class="lane-lock"></span></p>`
+  row = {
+    item,
+    diver: item.querySelector('.diver'),
+    icon: item.querySelector('.creature'),
+    answer: item.querySelector('.diver-answer'),
+    answerText: item.querySelector('.diver-answer strong'),
+    answerDetail: item.querySelector('.diver-answer small'),
+    name: item.querySelector('.lane-text'),
+    lock: item.querySelector('.lane-lock'),
+  }
+  chartRows.set(player.id, row)
+  return row
+}
+
+function renderChart() {
+  const deepest = Math.max(0, ...view.players.map(({ depth }) => depth))
+  const scale = Math.max(1_000, Math.ceil(deepest / 500) * 500)
+  const chart = byId('chart')
+  chart.dataset.scale = `${scale.toLocaleString()} m`
+  const rows = view.players.map((player) => {
+    const row = chartRow(player)
+    row.item.style.setProperty('--depth', player.depth / scale)
+    row.item.classList.toggle('locked', player.locked)
+    row.item.classList.toggle('offline', !player.connected)
+    row.icon.textContent = player.icon
+    row.name.textContent = `${player.name} · ${player.depth.toLocaleString()} m`
+    row.lock.textContent = view.phase === 'answer' && player.locked ? '✓' : ''
+    row.item.setAttribute('aria-label', `${player.name}, ${player.depth} metres${player.locked ? ', locked in' : ''}`)
+    const label = view.phase === 'reveal' ? outcomeLabel(player.answer) : null
+    row.answer.hidden = !label
+    if (label) {
+      row.answerText.textContent = label.text
+      row.answerDetail.textContent = label.detail
+      row.answer.dataset.tier = label.tier
+    }
+    return row.item
+  })
+  chart.replaceChildren(...rows)
+
+  const locked = view.players.filter((player) => player.locked).length
+  const status = {
+    preview: 'Divers are reading the prompt.',
+    answer: `${locked} of ${view.players.length} locked in`,
+    reveal: 'Answers revealed.',
+  }
+  byId('host-status').textContent = status[view.phase]
+  const advance = byId('advance')
+  advance.hidden = view.phase !== 'reveal'
+  advance.textContent = view.round + 1 === view.roundCount ? 'Show results' : 'Next prompt'
+}
+
+function renderPlayerRound() {
+  const { you } = view
+  byId('player-depth').textContent = `${you.depth.toLocaleString()} m`
+  byId('player-points').textContent = you.points
+  const answering = view.phase === 'answer' && !you.locked
+  const enteringRound = shownRound !== `${view.phase}:${view.round}`
+  answerForm.hidden = !answering
+  if (answering && enteringRound) {
+    // Restore the saved draft on entry or reload; never overwrite while typing.
+    answerInput.value = you.draft
+    answerFeedback.textContent = ''
+    answerInput.removeAttribute('aria-invalid')
+  }
+
+  const outcome = byId('player-outcome')
+  const result = you.result ? outcomeLabel(resultAsAnswer(you.result)) : null
+  outcome.hidden = !result
+  if (result) {
+    byId('outcome-title').textContent = view.phase === 'answer' ? `Locked in: ${result.text}` : result.text
+    const wait = view.phase === 'answer' ? 'Waiting for the others…' : 'Waiting for the host…'
+    byId('outcome-detail').textContent = `${result.detail} · now at ${you.depth.toLocaleString()} m. ${wait}`
+    outcome.dataset.tier = result.tier
+  }
+}
+
+// Player results carry the raw input; reuse the host's labelling.
+const resultAsAnswer = (result) => (result.outcome === 'invalid' ? { ...result, text: result.input } : result)
+
+function showAnswerFeedback(message) {
+  if (message.accepted) return
+  answerInput.setAttribute('aria-invalid', 'true')
+  answerFeedback.textContent = message.reason === 'blank'
+    ? 'Type an answer first.'
+    : `“${lastSubmitted.trim()}” isn’t on the list. Try another.`
+  answerInput.focus()
+  answerInput.select()
+}
+
+const ordinal = (n) => {
+  const suffix = { one: 'st', two: 'nd', few: 'rd', other: 'th' }[new Intl.PluralRules('en', { type: 'ordinal' }).select(n)]
+  return `${n}${suffix}`
+}
+
+function standingItem(entry, withRank = true) {
+  const item = document.createElement('li')
+  item.dataset.rank = entry.rank
+  const rank = document.createElement('span')
+  rank.className = 'standing-rank'
+  rank.textContent = ordinal(entry.rank)
+  const icon = document.createElement('span')
+  icon.className = 'creature'
+  icon.setAttribute('aria-hidden', 'true')
+  icon.textContent = entry.icon
+  const name = document.createElement('span')
+  name.className = 'standing-name'
+  name.textContent = entry.name
+  const depth = document.createElement('span')
+  depth.className = 'standing-depth'
+  depth.textContent = `${entry.depth.toLocaleString()} m`
+  item.append(...(withRank ? [rank] : []), icon, name, depth)
+  return item
+}
+
+function renderResults() {
+  if (view.role === 'host') {
+    byId('podium').replaceChildren(...view.standings.filter(({ podium }) => podium).map((entry) => standingItem(entry)))
+    byId('standings').replaceChildren(...view.standings.map((entry) => standingItem(entry)))
+  } else {
+    byId('final-rank').textContent = `${ordinal(view.you.rank)} place`
+    byId('final-depth').textContent = `${view.you.depth.toLocaleString()} m`
+  }
+}
+
+// ---------- clock ----------
+
+function startClock() {
+  if (frame === null) frame = requestAnimationFrame(drawClock)
+}
+
+function cancelClock() {
+  if (frame !== null) cancelAnimationFrame(frame)
+  frame = null
+}
+
+function drawClock() {
+  frame = null
+  if (!view || !['preview', 'answer'].includes(view.phase)) return
+  const serverNow = performance.now() + clockOffset
+  const deadline = view.phase === 'preview' ? view.previewDeadline : view.answerDeadline
+  const remaining = Math.max(0, deadline - serverNow)
+  byId('clock-seconds').textContent = Math.ceil(remaining / 1_000)
+  const answerWindow = view.answerDeadline - view.previewDeadline
+  const fraction = view.phase === 'answer' ? remaining / answerWindow : 1
+  byId('clock-fill').style.width = `${fraction * 100}%`
+  roomEl.classList.toggle('urgent', view.phase === 'answer' && remaining <= 5_000)
+  frame = requestAnimationFrame(drawClock)
+}
+
+// ---------- input ----------
+
+function buildCreaturePicker() {
+  const start = Math.floor(Math.random() * creatures.length)
+  byId('creature-picker').replaceChildren(...creatures.map((creature, index) => {
+    const label = document.createElement('label')
+    const input = document.createElement('input')
+    input.type = 'radio'
+    input.name = 'icon'
+    input.value = creature
+    input.checked = index === start
+    const face = document.createElement('span')
+    face.textContent = creature
+    label.append(input, face)
+    return label
+  }))
+}
+
+joinForm.addEventListener('submit', (event) => {
+  event.preventDefault()
+  const data = new FormData(joinForm)
+  const code = String(data.get('code')).trim().toUpperCase()
+  const name = String(data.get('name')).trim()
+  if (code.length !== 6) return void (joinFeedback.textContent = 'Room codes have six letters.')
+  if (!name) return void (joinFeedback.textContent = joinErrors['name-required'])
+  joinFeedback.textContent = ''
+  pendingJoin = { code, name, icon: data.get('icon') }
+  if (socket?.readyState === WebSocket.OPEN) send({ type: 'join', ...pendingJoin })
+})
+
+byId('join-code').addEventListener('input', (event) => {
+  event.target.value = event.target.value.toUpperCase().replace(/[^A-Z]/g, '')
+})
+
+answerInput.addEventListener('input', () => {
+  answerInput.removeAttribute('aria-invalid')
+  answerFeedback.textContent = ''
+  if (view?.phase === 'answer') send({ type: 'draft', round: view.round, text: answerInput.value })
+})
+
+answerForm.addEventListener('submit', (event) => {
+  event.preventDefault()
+  if (answerSubmit.disabled || view?.phase !== 'answer') return
+  lastSubmitted = answerInput.value
+  send({ type: 'submit', round: view.round, text: answerInput.value })
+})
+
+byId('start').addEventListener('click', () => send({ type: 'start' }))
+byId('advance').addEventListener('click', () => send({ type: 'advance', round: view.round }))
+
+document.title = mode === 'host' ? 'Krazillion · Host' : 'Krazillion · Join'
+byId('join-code').value = urlCode
+buildCreaturePicker()
+byId('connecting-text').textContent = mode === 'host' ? 'Opening a room…' : 'Connecting…'
+connect()

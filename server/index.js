@@ -14,6 +14,7 @@
 import { randomBytes, randomUUID } from 'node:crypto'
 import { existsSync } from 'node:fs'
 import { createServer } from 'node:http'
+import { networkInterfaces } from 'node:os'
 import { fileURLToPath } from 'node:url'
 import sirv from 'sirv'
 import { WebSocketServer } from 'ws'
@@ -276,4 +277,8 @@ if (process.argv[1] === fileURLToPath(import.meta.url)) {
   const app = createAppServer()
   const port = await app.listen(Number(process.env.PORT ?? 3000))
   console.log(`Krazillion is running at http://localhost:${port}`)
+  // Phones join through the host page's link, so open it with an address they can reach.
+  const lan = Object.values(networkInterfaces()).flat()
+    .filter((address) => address?.family === 'IPv4' && !address.internal)
+  for (const { address } of lan) console.log(`Host for phones at http://${address}:${port}/room.html?host`)
 }

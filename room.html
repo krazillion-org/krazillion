@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#101827">
+    <title>Krazillion · Room</title>
+    <link rel="stylesheet" href="/src/room.css">
+  </head>
+  <body>
+    <div class="water" aria-hidden="true"></div>
+    <p id="connection" class="connection" role="status" hidden></p>
+
+    <main id="room" class="room" data-role="" data-phase="connecting">
+      <section id="screen-connecting" class="screen centered" aria-live="polite">
+        <p class="eyebrow">Krazillion</p>
+        <h1 id="connecting-text">Connecting…</h1>
+      </section>
+
+      <section id="screen-error" class="screen centered" hidden>
+        <p class="eyebrow">Krazillion</p>
+        <h1 id="error-text" tabindex="-1"></h1>
+        <a class="action" href="/">Back to the surface</a>
+      </section>
+
+      <section id="screen-join" class="screen centered" aria-labelledby="join-heading" hidden>
+        <p class="eyebrow">Krazillion</p>
+        <h1 id="join-heading">Join a room</h1>
+        <form id="join-form" class="panel join-form" novalidate>
+          <label for="join-code">Room code</label>
+          <input id="join-code" name="code" class="code-input" required maxlength="6" autocomplete="off"
+            autocapitalize="characters" spellcheck="false" inputmode="text" placeholder="ABCDEF">
+          <label for="join-name">Your name</label>
+          <input id="join-name" name="name" required maxlength="24" autocomplete="nickname" placeholder="Ada">
+          <fieldset>
+            <legend>Your creature</legend>
+            <div id="creature-picker" class="creature-picker"></div>
+          </fieldset>
+          <p id="join-feedback" class="feedback" role="alert"></p>
+          <button class="action primary" type="submit">Dive in</button>
+        </form>
+        <a class="back-link" href="/">Back to the surface</a>
+      </section>
+
+      <section id="screen-lobby" class="screen" hidden>
+        <div class="host-only lobby-code panel">
+          <p class="eyebrow">Join at <span id="join-url"></span></p>
+          <h1 id="lobby-heading"><span class="visually-hidden">Room code </span><span id="room-code"></span></h1>
+          <p class="muted">or open <a id="join-link" href=""></a></p>
+          <p id="local-warning" class="warning" hidden>Phones can’t reach this address. Open the host page
+            using the network address that <code>npm start</code> prints.</p>
+        </div>
+        <div class="player-only you-card panel">
+          <p class="eyebrow">You’re in room <span id="player-room-code"></span></p>
+          <p class="you-line"><span id="you-icon" class="creature" aria-hidden="true"></span> <strong id="you-name"></strong></p>
+          <p class="muted">Waiting for the host to start the dive.</p>
+        </div>
+        <div class="host-only roster-panel panel">
+          <h2>Divers <span id="roster-count"></span></h2>
+          <ul id="roster" class="roster"></ul>
+          <p id="roster-empty" class="muted">Players appear here as they join.</p>
+          <button id="start" class="action primary" type="button" disabled>Start the dive</button>
+        </div>
+      </section>
+
+      <section id="screen-round" class="screen round" aria-labelledby="prompt" hidden>
+        <header class="round-header">
+          <p id="round-label" class="eyebrow"></p>
+          <h1 id="prompt" tabindex="-1"></h1>
+          <p id="clock" class="clock" role="timer"><span id="clock-label"></span> <strong id="clock-seconds"></strong></p>
+          <div class="clock-bar" aria-hidden="true"><span id="clock-fill"></span></div>
+        </header>
+
+        <div class="host-only chart-wrap">
+          <ol id="chart" class="chart" aria-label="Depth chart"></ol>
+          <div class="host-controls">
+            <p id="host-status" class="muted" role="status"></p>
+            <button id="advance" class="action primary" type="button" hidden></button>
+          </div>
+        </div>
+
+        <div class="player-only player-round">
+          <div class="readouts">
+            <p class="readout"><span>Depth</span><strong id="player-depth">0 m</strong></p>
+            <p class="readout"><span>Score</span><strong id="player-points">0</strong></p>
+          </div>
+          <form id="answer-form" class="answer-form" hidden>
+            <p id="answer-feedback" class="feedback" role="status" aria-atomic="true"></p>
+            <label class="visually-hidden" for="answer">Your answer</label>
+            <div class="answer-controls">
+              <input id="answer" name="answer" type="text" autocomplete="off" autocapitalize="off"
+                spellcheck="false" enterkeyhint="send" placeholder="type one answer…" maxlength="200">
+              <button id="answer-submit" class="action submit" type="submit">Dive</button>
+            </div>
+          </form>
+          <div id="player-outcome" class="panel outcome" role="status" hidden>
+            <p id="outcome-title" class="outcome-title"></p>
+            <p id="outcome-detail" class="muted"></p>
+          </div>
+        </div>
+      </section>
+
+      <section id="screen-results" class="screen" aria-labelledby="results-heading" hidden>
+        <header class="results-header">
+          <p class="eyebrow">Krazillion</p>
+          <h1 id="results-heading" tabindex="-1">Dive complete</h1>
+        </header>
+        <div class="host-only">
+          <ol id="podium" class="podium" aria-label="Podium"></ol>
+          <details class="panel standings-panel" open>
+            <summary>Full standings</summary>
+            <ol id="standings" class="standings"></ol>
+          </details>
+        </div>
+        <div class="player-only panel final-card">
+          <p class="eyebrow">Your finish</p>
+          <p id="final-rank" class="final-rank"></p>
+          <p id="final-depth" class="final-depth"></p>
+        </div>
+        <a class="action" href="/">Back to the surface</a>
+      </section>
+    </main>
+    <script type="module" src="/src/room.js"></script>
+  </body>
+</html>
