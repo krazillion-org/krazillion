@@ -16,7 +16,7 @@ Claim a row with your name and working branch before starting. Give concurrent t
 | Gameplay visual polish | Jason and Codex / `solo-loop` | Complete in browser. Prompt, answer, reveal, and results follow the recording’s composition with original scenery. | Compared cropped gameplay and results frames. The full browser fixture passed at four sizes. Physical iPhone keyboard behavior remains for partner verification. |
 | Multiplayer flow definition | Jason and Codex / `solo-loop` | The [walkthrough](project-brief.md#host-and-player-walkthrough) supplies the rules for implementation planning. | Covers both roles, answer visibility, buzzer handling, reveal and final ranks. |
 | Multiplayer implementation plan | Jason and Codex / `solo-loop` | Six stages documented. The browser proof uses one host and two independent players on one laptop. | Checked fixture scores against the current scorer and pack. Ada earns 10 + 60 + 60 points (1,300 m). Bo earns 30 + 0 + 60 (900 m). Room and browser checks are specified for implementation. |
-| First multiplayer room | Unclaimed | Begin with the shared lookup, then implement and test the room rules. | Complete stages 1–5 of the plan and inspect the browser report. |
+| First multiplayer room | Milan and Claude / `multiplayer-room` | Stage 1 done: `buildAnswerIndex`, `gradeAnswer` and `depthForPoints` in `src/game.js` are shared by solo and the coming room. Next: stage 2 room rules in `server/room.js` and `test/room.test.js`. | Complete stages 1–5 of the plan and inspect the browser report. |
 
 ## Handoff and evidence
 
@@ -55,3 +55,8 @@ Keep dated evidence below as work lands. For a decision, link the brief entry, t
 ### 2026-11-25 · Multiplayer design priority
 
 - Jason shifted the focus to defining multiplayer. The solo build at `90fdf9d` remains the visual baseline. New screens should feel like Krillion, with room for original layouts and interactions that serve the multiplayer flow. Native iPhone keyboard verification is deferred. [Project brief](project-brief.md#multiplayer-design-priority)
+
+### 2026-11-26 · Multiplayer stage 1: shared answer lookup
+
+- Milan and Claude, on `multiplayer-room` (branched from `main` at `ee827d6`). `src/game.js` now exports `buildAnswerIndex(prompt)` (normalized name/alias map, which still rejects ambiguous keys), `gradeAnswer(index, input)` (canonical name, tier and points, or a `blank`/`unknown` rejection) and `depthForPoints(points)`. The solo controller calls these functions, and its phase transitions are unchanged: an unsubmitted solo draft still times out for zero. The room will grade buzzer drafts with `gradeAnswer`.
+- Gate: `npm test` passed all 8 tests: the original 7, including the 70-point solo run, plus a new shared-lookup test. That test grades Mars as 10, Antarctic Ocean as canonical Southern for 60, and Pluto as unaccepted, and also checks a blank input, an answer that belongs to a different prompt, and 1,300 m for 130 points. `npm run build` succeeded. Both ran on Node 22.13.1 rather than the documented Node 24. No browser playthrough was run because the solo UI code is unchanged.

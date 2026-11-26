@@ -8,23 +8,38 @@ export function normalizeAnswer(value) {
   return value.normalize('NFKC').trim().replace(/\s+/gu, ' ').toLowerCase()
 }
 
+export function depthForPoints(points) {
+  return points * METRES_PER_POINT
+}
+
+// Map every normalized name and alias of one prompt to its canonical answer.
+// Shared by the solo game and the room server.
+export function buildAnswerIndex(prompt) {
+  const index = new Map()
+  for (const answer of prompt.answers) {
+    for (const form of [answer.name, ...answer.aliases]) {
+      const key = normalizeAnswer(form)
+      if (index.has(key) && index.get(key) !== answer) {
+        throw new Error(`Ambiguous answer "${form}" for "${prompt.text}"`)
+      }
+      index.set(key, answer)
+    }
+  }
+  return index
+}
+
+// Grade raw input against one prompt's index. Accepted answers carry the
+// canonical name, tier and preset points; rejections say why.
+export function gradeAnswer(index, input) {
+  const key = normalizeAnswer(input)
+  const answer = index.get(key)
+  if (!answer) return { accepted: false, reason: key ? 'unknown' : 'blank' }
+  return { accepted: true, name: answer.name, tier: answer.tier, points: tiers[answer.tier].points }
+}
+
 export function createGame(pack) {
   if (pack.length === 0) throw new Error('A game needs at least one prompt.')
-
-  const rounds = pack.map((prompt) => {
-    const answers = new Map()
-    for (const answer of prompt.answers) {
-      for (const form of [answer.name, ...answer.aliases]) {
-        const key = normalizeAnswer(form)
-        if (answers.has(key) && answers.get(key) !== answer) {
-          throw new Error(`Ambiguous answer "${form}" for "${prompt.text}"`)
-        }
-        answers.set(key, answer)
-      }
-    }
-    return { ...prompt, answers }
-  })
-
+  const rounds = pack.map((prompt) => ({ ...prompt, answers: buildAnswerIndex(prompt) }))
   return { rounds, phase: 'ready', roundIndex: -1, results: [] }
 }
 
@@ -67,18 +82,12 @@ export function updateGame(game, action, now) {
       : beginRound(game, nextIndex, now)
   }
   if (action.type === 'submit' && previousPhase === 'answer' && game.phase === 'answer') {
-    const key = normalizeAnswer(action.input)
-    const answer = game.rounds[game.roundIndex].answers.get(key)
-    if (!answer) {
-      return { ...game, feedback: { reason: key ? 'unknown' : 'blank', input: action.input } }
+    const grade = gradeAnswer(game.rounds[game.roundIndex].answers, action.input)
+    if (!grade.accepted) {
+      return { ...game, feedback: { reason: grade.reason, input: action.input } }
     }
-    return reveal(game, {
-      outcome: 'accepted',
-      input: action.input,
-      name: answer.name,
-      tier: answer.tier,
-      points: tiers[answer.tier].points,
-    })
+    const { name, tier, points } = grade
+    return reveal(game, { outcome: 'accepted', input: action.input, name, tier, points })
   }
   return game
 }
@@ -91,5 +100,5 @@ export function phaseDeadline(game) {
 
 export function totals(game) {
   const points = game.results.reduce((sum, result) => sum + result.points, 0)
-  return { points, depth: points * METRES_PER_POINT }
+  return { points, depth: depthForPoints(points) }
 }
