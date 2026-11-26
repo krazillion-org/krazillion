@@ -6,7 +6,7 @@ Build a browser game in which friends join the same room and play a Krillion-sty
 
 The target user is a small group of friends who want to play more than one shared round without waiting for the next day's prompt. The core value is immediate competition and conversation around surprising valid answers.
 
-The existing [Daily Dive](reference-game.md) is the solo baseline and the visual reference for new multiplayer screens. Krillion's separate Puffer Party mode is outside project scope.
+The existing [Daily Dive](reference/reference-game.md) is the solo baseline and the visual reference for new multiplayer screens. Krillion's separate Puffer Party mode is outside project scope.
 
 ## Multiplayer design priority
 
@@ -63,12 +63,12 @@ As work proceeds, preserve evidence for two decisions (choice, alternative, agen
 | 2026-10-22 | Stretch goal | Explore user-submitted prompts through an agent-assisted, source-backed answer curation workflow. | User feedback; needs review of answer quality before release. |
 | 2026-10-22 | Optional research tool | Evaluate Reverse Engineer Anything for inspecting public web behavior. | Its documented website and JavaScript analysis capabilities may help; use only if it adds evidence beyond manual inspection. |
 | 2026-10-22 | Open | Exact room size, host controls, treatment of disconnects, and degree of visual/asset reuse. | Resolve during implementation planning; they need not all be fixed in the proposal. |
-| 2026-11-24 | Solo implementation direction | Use a local browser game with a source-backed starter pack, exact aliases, retries until the deadline and immediate solo reveal. | The [solo handoff](solo-loop.md) makes correctness checkable before room design. Multiplayer reveal and tie rules remain open. |
+| 2026-11-24 | Solo implementation direction | Use a local browser game with a source-backed starter pack, exact aliases, retries until the deadline and immediate solo reveal. | The [solo handoff](plans/solo-loop.md) makes correctness checkable before room design. Multiplayer reveal and tie rules remain open. |
 | 2026-11-24 | Confirmed solo scope | Ship three replayable rounds on a mobile-friendly underwater screen with a short animated depth reveal. | User confirmed both choices for the first playable build. The seven-round target applies to the later class demo. |
 | 2026-11-24 | Superseded | Use the reference recording for interaction order, feedback, and timing. | This preceded the team’s permission to match the interface design. |
 | 2026-11-24 | Superseded | Present Krazillion’s solo loop as a field log and depth chart. | The gameplay pass carried the recording-based interface from the surface menu through the recap. |
 | 2026-11-24 | Confirmed menu scope | Use the opening Daily Dive frames as the design reference for the main menu. | Jason reported permission from the Krillion team to match the interface design. The menu serves the playable three-round dive and its instructions. |
-| 2026-11-24 | Implemented | Extend the recording-based layout to prompts, answer entry, reveals, and results. | The [visual checks](visual-polish.md) use comparable portrait frames. Results charts summarize the current three-round run using its own score and depth data. |
+| 2026-11-24 | Implemented | Extend the recording-based layout to prompts, answer entry, reveals, and results. | The [visual checks](plans/visual-polish.md) use comparable portrait frames. Results charts summarize the current three-round run using its own score and depth data. |
 | 2026-11-25 | Confirmed direction | Agree on host and player flows before implementing multiplayer. Use Krillion's aesthetics as a reference with creative latitude for new components. | Jason prioritized multiplayer behavior over further visual matching, animation, and iPhone keyboard verification. |
 | 2026-11-26 | Proposed, needs team approval | Classroom pack: keep the three fixture prompts and add continents, chess pieces, noble gases, and US states bordering Canada, in that order. | Milan and Claude drafted these in `src/packs.js`, and each source names the complete set. Judgement calls for the team to confirm: the tier assignments, and the aliases Oceania and Australia/Oceania → Australia, Horse → Knight, and Castle → Rook. Oganesson (Deep Cut) is listed as a noble gas only "in some cases" by its source. Ohio and Pennsylvania (Deep Cuts) border Canada only through Lake Erie. Plurals and postal codes are not accepted. |
 
