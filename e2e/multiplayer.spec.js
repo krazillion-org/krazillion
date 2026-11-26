@@ -1,7 +1,7 @@
 // The one-laptop proof: one host and two isolated phones play the three-round
 // fixture through the real UI, sockets and clock at normal durations. The HTML
 // report carries labelled screenshots and an expected-versus-observed table.
-// Fixture: docs/multiplayer-implementation.md, stage 5.
+// Fixture: docs/plans/multiplayer-implementation.md, stage 5.
 
 import { expect, test } from '@playwright/test'
 

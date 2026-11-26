@@ -1,0 +1,24 @@
+# Project docs
+
+Read in this order: the [status page](status.md) for what's true now and who owns what, the newest [handoff](handoffs/) for context, then the relevant stage of the [roadmap](roadmap.md) and the [brief and decision log](project-brief.md).
+
+| Where | What it holds | How it changes |
+| --- | --- | --- |
+| [`status.md`](status.md) | Latest checkpoint, next action, task table, link to the newest handoff | Live. Keep it short: current state only. |
+| [`roadmap.md`](roadmap.md) | Build order and the completion check for each stage | Live. Edit when the order or checks change. |
+| [`project-brief.md`](project-brief.md) | Scope, host and player walkthrough, risks, decision log | Live. Edit when scope or rules change, and log why. |
+| [`handoffs/`](handoffs/) | Notes from one partner to the next, named `YYYY-MM-DD-to-<name>.md` | Frozen once shared. Write a new one rather than editing an old one. |
+| [`plans/`](plans/) | One implementation spec per piece of work, each starting with a status line | Mark it Done when it lands. Start a new plan for new work. |
+| [`evidence/`](evidence/) | Dated check results, decisions and debugging stories, one file per workstream | Add new entries at the end. Start a new file for a new workstream. |
+| [`reference/`](reference/) | Research on the reference game | Update with new research dates. |
+| [`course/`](course/) | Course submissions. `proposal-draft.md` is the submitted check-in. | Preserve submitted versions. |
+
+## Current files
+
+- Handoffs: [to Milan, 2026-11-25](handoffs/2026-11-25-to-milan.md) · [to Jason, 2026-11-26](handoffs/2026-11-26-to-jason.md) (newest)
+- Plans: [solo loop](plans/solo-loop.md) (done) · [visual polish](plans/visual-polish.md) (done) · [multiplayer implementation](plans/multiplayer-implementation.md) (done)
+- Evidence: [solo game](evidence/solo.md) · [multiplayer](evidence/multiplayer.md)
+- Reference: [Krillion Daily Dive notes](reference/reference-game.md)
+- Course: [initial proposal](course/proposal-draft.md)
+
+When you add a handoff or plan, also list it here and link the newest handoff from the status page.

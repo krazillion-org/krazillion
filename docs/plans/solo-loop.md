@@ -1,5 +1,7 @@
 # Solo game implementation handoff
 
+**Status: Done.** The three-round solo dive shipped on 2026-11-24. Results are in [solo evidence](../evidence/solo.md).
+
 Ship a locally playable browser game. A player starts a dive, answers a sequence of timed prompts, sees how far each answer takes them, reviews their run, and can immediately play again. Ship exactly three rounds using the fixed pack below. A complete run through the actual UI is the milestone.
 
 ## Content to ship

@@ -1,6 +1,8 @@
 # Solo playthrough and visual checks
 
-Use the phone recording to compare the main menu, gameplay, and results. Krazillion opens on the surface menu and presents the three rounds over a full-screen underwater scene. The solo plan owns rules and acceptance criteria. [Solo acceptance transcript](solo-loop.md#acceptance-transcript) · [Project decisions](project-brief.md#decision-log)
+**Status: Done.** The menu, gameplay and results passes shipped on 2026-11-24. Results are in [solo evidence](../evidence/solo.md). Use this as a reference workflow for future screenshot comparisons.
+
+Use the phone recording to compare the main menu, gameplay, and results. Krazillion opens on the surface menu and presents the three rounds over a full-screen underwater scene. The solo plan owns rules and acceptance criteria. [Solo acceptance transcript](solo-loop.md#acceptance-transcript) · [Project decisions](../project-brief.md#decision-log)
 
 ## What a fresh agent needs
 
@@ -49,4 +51,4 @@ For the gameplay pass, compare the settled answer and reveal at 0:12, 0:30, 0:46
 
 ## Context budget and handoff
 
-For each iteration give the agent the phase, the local screenshot or short motion strip, and one sentence describing the issue. Add a recording timestamp if it helps explain an interaction. Record the issue, change and check result in the handoff so a fresh agent can resume with that phase. [Current handoff](status.md)
+For each iteration give the agent the phase, the local screenshot or short motion strip, and one sentence describing the issue. Add a recording timestamp if it helps explain an interaction. Record the issue, change and check result in the handoff so a fresh agent can resume with that phase. [Current handoff](../status.md)

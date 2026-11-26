@@ -1,8 +1,10 @@
 # Build and prove the first multiplayer dive
 
+**Status: Done.** All six stages were merged into `main` on 2026-11-26 ([PR #1](https://github.com/jasonoh11/krazillion/pull/1)). Results are in [multiplayer evidence](../evidence/multiplayer.md). The next work is roadmap stage 5; see [the status page](../status.md).
+
 Build a three-prompt room that one person can demonstrate on a laptop. One desktop browser session hosts. Two isolated phone-sized sessions join through the public UI. All three connect to the same local server. The first milestone ends when a repeatable test can show the host's live chart, both private screens, the shared reveal, and the correct final standings.
 
-Use the [host and player walkthrough](project-brief.md#host-and-player-walkthrough) for product behavior. Work through the stages in order. At each gate, record the command and observed result in [the handoff](status.md) so another implementer can pick up the next stage. Commands introduced below are deliverables for their stages.
+Use the [host and player walkthrough](../project-brief.md#host-and-player-walkthrough) for product behavior. Work through the stages in order. At each gate, record the command and observed result in [the handoff](../status.md) so another implementer can pick up the next stage. Commands introduced below are deliverables for their stages.
 
 ## Implementation choices
 
