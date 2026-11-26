@@ -1,8 +1,8 @@
 # Current status and handoff
 
-**Latest checkpoint:** The three-round solo dive on `solo-loop` uses the recording-based layout from Begin Descent through the results recap. Follow the [README](../README.md#play-locally) to run it and the [acceptance transcript](solo-loop.md#acceptance-transcript) to reproduce the expected score.
+**Latest checkpoint:** Live multiplayer is merged into `main` ([PR #1](https://github.com/jasonoh11/krazillion/pull/1), `b860b4f`). A host and phones can play three-prompt or seven-prompt rooms in the browser, and `npm run test:multiplayer` and `npm run test:classroom` prove the two-player fixture and a 30-player rehearsal. Start with [Jason’s handoff](jason-handoff.md) for the current state, checks and priorities.
 
-**Next action:** Start stage 1 of the [multiplayer implementation plan](multiplayer-implementation.md). Extract the shared answer lookup and run the solo regression tests before adding room state.
+**Next action:** Approve or change the four proposed classroom prompts (priority 1 in the handoff), then play on real phones and rehearse on the presentation network (roadmap stage 5).
 
 ## Work available now
 
@@ -16,7 +16,11 @@ Claim a row with your name and working branch before starting. Give concurrent t
 | Gameplay visual polish | Jason and Codex / `solo-loop` | Complete in browser. Prompt, answer, reveal, and results follow the recording’s composition with original scenery. | Compared cropped gameplay and results frames. The full browser fixture passed at four sizes. Physical iPhone keyboard behavior remains for partner verification. |
 | Multiplayer flow definition | Jason and Codex / `solo-loop` | The [walkthrough](project-brief.md#host-and-player-walkthrough) supplies the rules for implementation planning. | Covers both roles, answer visibility, buzzer handling, reveal and final ranks. |
 | Multiplayer implementation plan | Jason and Codex / `solo-loop` | Six stages documented. The browser proof uses one host and two independent players on one laptop. | Checked fixture scores against the current scorer and pack. Ada earns 10 + 60 + 60 points (1,300 m). Bo earns 30 + 0 + 60 (900 m). Room and browser checks are specified for implementation. |
-| First multiplayer room | Milan and Claude / `multiplayer-room` | Stages 1–6 done in code. `npm run start:classroom` runs the seven-prompt pack, and `npm run test:classroom` passes with 30 scripted players. Blocker: the team must approve the four proposed classroom prompts (see the brief's decision log). Next: review and merge into `main`, then rehearse on real phones and the presentation network (roadmap stage 5). | Complete stages 1–5 of the plan and inspect the browser report. |
+| First multiplayer room | Milan and Claude / merged in `b860b4f` | Done. Stages 1–6 of the plan are merged into `main` via PR #1. Milan paused development on 2026-11-26. | Met: stages 1–5 browser proof (1,300 m / 900 m) and stage 6 rehearsal (30 players, 7 rounds). Evidence below. |
+| Approve classroom prompts | Unclaimed (needs Jason and Milan) | Four proposed prompts in `src/packs.js`. Confirm or change the tiers and aliases listed in the [decision log](project-brief.md#decision-log). If tiers change, also update the hand-written points in `scripts/classroom-rehearsal.js`. | Decision log row marked Confirmed, and `npm test` and `npm run test:classroom` pass. |
+| Real-phone playtest | Unclaimed | Not started. Follow priority 2 in [Jason’s handoff](jason-handoff.md): keyboards, app switching, reload, duplicate creatures, chart readability. | Device models and results recorded below. |
+| Presentation-network rehearsal | Unclaimed | Not started. Check first that phones can reach the laptop on the classroom Wi-Fi, and choose a fallback network if not. | Roadmap stage 5: client count, procedure, expected and observed results, and limitations recorded. Both partners have run the two-player fallback. |
+| Final slide deck | Unclaimed | Not started. The evidence for contributions, decisions, debugging stories and limitations is collected in the handoff (priority 5) and below. | The deck covers every item the course guide asks for. |
 
 ## Handoff and evidence
 
