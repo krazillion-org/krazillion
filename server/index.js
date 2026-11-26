@@ -1,0 +1,279 @@
+// One Node process serves the built site from dist/ and runs every room over a
+// WebSocket at /room. Rooms live in memory; a restart ends them.
+//
+// Client → server (JSON):
+//   fresh connection: { type: 'create' } | { type: 'join', code, name, icon } | { type: 'resume', code, token }
+//   host:             { type: 'start' } | { type: 'advance', round }
+//   player:           { type: 'draft', round, text } | { type: 'submit', round, text }
+// Server → client:
+//   { type: 'welcome', role, code, token }  once per bound connection
+//   { type: 'snapshot', ... }               role-scoped state, see hostView / playerView
+//   { type: 'feedback', round, accepted, reason?, name?, tier?, points? }  sender only
+//   { type: 'error', error, command }       sender only
+
+import { randomBytes, randomUUID } from 'node:crypto'
+import { existsSync } from 'node:fs'
+import { createServer } from 'node:http'
+import { fileURLToPath } from 'node:url'
+import sirv from 'sirv'
+import { WebSocketServer } from 'ws'
+import { creatures } from '../src/creatures.js'
+import { prompts } from '../src/prompts.js'
+import {
+  addPlayer, advance, createRoom, depthOf, draft, nextDeadline, reconcile, standings, start, submit,
+} from './room.js'
+
+const CODE_LETTERS = 'ABCDEFGHJKLMNPQRSTUVWXYZ' // no I or O, which read like 1 and 0
+const MAX_NAME = 24
+const MAX_TEXT = 200
+const REPLACED = 4000 // close code sent to a connection taken over by resume
+
+const now = () => performance.now()
+const token = () => randomBytes(18).toString('base64url')
+
+function roundView(room) {
+  const view = {
+    code: room.code,
+    phase: room.phase,
+    round: room.round,
+    roundCount: room.rounds.length,
+    serverNow: now(),
+  }
+  if (['preview', 'answer', 'reveal'].includes(room.phase)) view.prompt = room.rounds[room.round].text
+  if (['preview', 'answer'].includes(room.phase)) {
+    view.previewDeadline = room.previewDeadline
+    view.answerDeadline = room.answerDeadline
+  }
+  return view
+}
+
+// What the host chart may show about one round result. Answer text appears
+// only after the round closes.
+function revealedAnswer(result) {
+  if (!result) return null
+  if (result.outcome === 'accepted') {
+    return { outcome: 'accepted', name: result.name, tier: result.tier, points: result.points }
+  }
+  if (result.outcome === 'invalid') return { outcome: 'invalid', text: result.input, points: 0 }
+  return { outcome: 'blank', points: 0 }
+}
+
+function hostView(entry) {
+  const { room } = entry
+  const closed = room.phase === 'reveal'
+  const players = [...room.players.values()].map((player) => {
+    const row = {
+      id: player.id,
+      name: player.name,
+      icon: player.icon,
+      depth: depthOf(player),
+      locked: player.locked,
+      connected: Boolean(entry.seats.get(player.id)?.socket),
+    }
+    if (closed) row.answer = revealedAnswer(player.results[room.round])
+    return row
+  })
+  const view = { ...roundView(room), role: 'host', players }
+  if (room.phase === 'results') view.standings = standings(room)
+  return view
+}
+
+function playerView(entry, playerId) {
+  const { room } = entry
+  const player = room.players.get(playerId)
+  const you = {
+    id: player.id,
+    name: player.name,
+    icon: player.icon,
+    draft: player.draft,
+    locked: player.locked,
+    points: player.points,
+    depth: depthOf(player),
+  }
+  if (room.round >= 0 && player.results[room.round]) you.result = player.results[room.round]
+  if (room.phase === 'results') {
+    you.rank = standings(room).find(({ id }) => id === playerId).rank
+  }
+  return { ...roundView(room), role: 'player', you }
+}
+
+export function createAppServer({ pack = prompts, previewMs, answerMs, distDir } = {}) {
+  const rooms = new Map()
+  const dist = distDir ?? fileURLToPath(new URL('../dist', import.meta.url))
+  const serveStatic = existsSync(dist) ? sirv(dist, { etag: true }) : null
+
+  const http = createServer((req, res) => {
+    if (serveStatic) return serveStatic(req, res, () => { res.statusCode = 404; res.end('Not found') })
+    res.statusCode = 503
+    res.end('Run `npm run build` before `npm start` so there is a site to serve.')
+  })
+  const wss = new WebSocketServer({ server: http, path: '/room', maxPayload: 4 * 1024 })
+
+  function newCode() {
+    let code
+    do {
+      code = Array.from(randomBytes(6), (byte) => CODE_LETTERS[byte % CODE_LETTERS.length]).join('')
+    } while (rooms.has(code))
+    return code
+  }
+
+  const send = (socket, message) => {
+    if (socket && socket.readyState === socket.OPEN) socket.send(JSON.stringify(message))
+  }
+
+  function broadcast(entry) {
+    send(entry.host.socket, { type: 'snapshot', ...hostView(entry) })
+    for (const [playerId, seat] of entry.seats) {
+      send(seat.socket, { type: 'snapshot', ...playerView(entry, playerId) })
+    }
+  }
+
+  // Keep exactly one wake-up per room, aimed at its next deadline.
+  function schedule(entry) {
+    clearTimeout(entry.timer)
+    entry.timer = null
+    const deadline = nextDeadline(entry.room)
+    if (deadline === null) return
+    entry.timer = setTimeout(() => {
+      entry.timer = null
+      if (reconcile(entry.room, now())) broadcast(entry)
+      schedule(entry)
+    }, Math.max(0, deadline - now()))
+  }
+
+  // Attach a socket to a seat, closing any connection it replaces.
+  function bind(seat, socket) {
+    if (seat.socket && seat.socket !== socket) seat.socket.close(REPLACED, 'Replaced by a newer connection')
+    seat.socket = socket
+  }
+
+  function welcome(socket, entry, role, seat) {
+    send(socket, { type: 'welcome', role, code: entry.room.code, token: seat.token })
+    broadcast(entry)
+  }
+
+  function bindFresh(socket, message, session) {
+    if (message.type === 'create') {
+      const code = newCode()
+      const entry = {
+        room: createRoom({ code, pack, previewMs, answerMs }),
+        host: { token: token(), socket: null },
+        seats: new Map(),
+        timer: null,
+      }
+      rooms.set(code, entry)
+      bind(entry.host, socket)
+      Object.assign(session, { entry, role: 'host' })
+      return welcome(socket, entry, 'host', entry.host)
+    }
+
+    if (!['join', 'resume'].includes(message.type)) return { error: 'not-joined' }
+    const code = String(message.code ?? '').trim().toUpperCase()
+    const entry = rooms.get(code)
+    if (!entry) return { error: 'no-such-room' }
+
+    if (message.type === 'join') {
+      const name = String(message.name ?? '').trim()
+      if (name.length > MAX_NAME) return { error: 'name-too-long' }
+      if (!creatures.includes(message.icon)) return { error: 'icon-required' }
+      const playerId = randomUUID()
+      const added = addPlayer(entry.room, { id: playerId, name, icon: message.icon })
+      if (!added.ok) return added
+      const seat = { token: token(), socket: null }
+      entry.seats.set(playerId, seat)
+      bind(seat, socket)
+      Object.assign(session, { entry, role: 'player', playerId })
+      return welcome(socket, entry, 'player', seat)
+    }
+
+    if (typeof message.token !== 'string') return { error: 'bad-token' }
+    if (message.token === entry.host.token) {
+      bind(entry.host, socket)
+      Object.assign(session, { entry, role: 'host' })
+      return welcome(socket, entry, 'host', entry.host)
+    }
+    for (const [playerId, seat] of entry.seats) {
+      if (seat.token !== message.token) continue
+      bind(seat, socket)
+      Object.assign(session, { entry, role: 'player', playerId })
+      return welcome(socket, entry, 'player', seat)
+    }
+    return { error: 'bad-token' }
+  }
+
+  function command(socket, message, session) {
+    const { entry, role, playerId } = session
+    const { room } = entry
+    const phaseBefore = room.phase
+    const at = now()
+
+    if (['create', 'join', 'resume'].includes(message.type)) return { error: 'already-joined' }
+    const hostOnly = ['start', 'advance'].includes(message.type)
+    const playerOnly = ['draft', 'submit'].includes(message.type)
+    if (!hostOnly && !playerOnly) return { error: 'unknown-command' }
+    if ((hostOnly && role !== 'host') || (playerOnly && role !== 'player')) return { error: 'forbidden' }
+
+    const text = String(message.text ?? '').slice(0, MAX_TEXT)
+    let outcome
+    if (message.type === 'start') outcome = start(room, at)
+    if (message.type === 'advance') outcome = advance(room, message.round, at)
+    if (message.type === 'draft') outcome = draft(room, playerId, message.round, text, at)
+    if (message.type === 'submit') outcome = submit(room, playerId, message.round, text, at)
+
+    if (outcome.grade) {
+      const { accepted, reason, name, tier, points } = outcome.grade
+      send(socket, { type: 'feedback', round: message.round, accepted, reason, name, tier, points })
+    }
+    // Keystrokes and rejected guesses stay private. They broadcast only if the
+    // command tripped an elapsed deadline first.
+    const quiet = message.type === 'draft' || (message.type === 'submit' && !outcome.grade?.accepted)
+    if (room.phase !== phaseBefore || (outcome.ok && !quiet)) broadcast(entry)
+    schedule(entry)
+    return outcome.ok ? null : outcome
+  }
+
+  wss.on('connection', (socket) => {
+    const session = {}
+    socket.on('message', (data) => {
+      let message
+      try {
+        message = JSON.parse(data)
+      } catch {
+        return send(socket, { type: 'error', error: 'bad-message' })
+      }
+      if (!message || typeof message.type !== 'string') {
+        return send(socket, { type: 'error', error: 'bad-message' })
+      }
+      const failure = session.entry ? command(socket, message, session) : bindFresh(socket, message, session)
+      if (failure?.error) send(socket, { type: 'error', error: failure.error, command: message.type })
+    })
+    socket.on('close', () => {
+      const { entry, role, playerId } = session
+      if (!entry) return
+      const seat = role === 'host' ? entry.host : entry.seats.get(playerId)
+      if (seat.socket !== socket) return // already replaced by a resume
+      seat.socket = null
+      if (role === 'player') send(entry.host.socket, { type: 'snapshot', ...hostView(entry) })
+    })
+  })
+
+  return {
+    http,
+    rooms,
+    listen(port = 0, host) {
+      return new Promise((resolve) => http.listen(port, host, () => resolve(http.address().port)))
+    },
+    close() {
+      for (const entry of rooms.values()) clearTimeout(entry.timer)
+      for (const client of wss.clients) client.terminate()
+      wss.close()
+      return new Promise((resolve) => http.close(() => resolve()))
+    },
+  }
+}
+
+if (process.argv[1] === fileURLToPath(import.meta.url)) {
+  const app = createAppServer()
+  const port = await app.listen(Number(process.env.PORT ?? 3000))
+  console.log(`Krazillion is running at http://localhost:${port}`)
+}

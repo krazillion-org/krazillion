@@ -22,3 +22,13 @@ npm run dev
 Open the local URL printed by Vite, normally `http://localhost:5173`. Select **Begin Descent**. Each round gives you 3 seconds to read and 25 seconds to submit. You can retry until the answer deadline.
 
 Run `npm test` for the game rules and `npm run build` to produce the static site in `dist/`. The [solo handoff](docs/solo-loop.md#acceptance-transcript) gives a browser walkthrough with expected results.
+
+## Run the multiplayer server
+
+The room server serves the built site and runs rooms over a WebSocket at `/room`. It does not watch for changes, so rebuild after editing anything in `src/`:
+
+```sh
+npm run build && npm start
+```
+
+It listens on port 3000 by default. Set `PORT` to use another port. Rooms live in memory, so restarting the server ends them. There are no host or player screens yet (stage 4 of the [multiplayer plan](docs/multiplayer-implementation.md)). For now, `npm test` exercises the room protocol with real socket clients. The message format is documented at the top of `server/index.js`.
