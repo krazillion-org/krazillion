@@ -281,12 +281,11 @@ function renderChart() {
     row.lock.textContent = view.phase === 'answer' && player.locked ? '✓' : ''
     row.item.setAttribute('aria-label', `${player.name}, ${player.depth} metres${player.locked ? ', locked in' : ''}`)
     const label = view.phase === 'reveal' ? outcomeLabel(player.answer) : null
+    // Clear old labels too, so no earlier answer lingers in the DOM during play.
     row.answer.hidden = !label
-    if (label) {
-      row.answerText.textContent = label.text
-      row.answerDetail.textContent = label.detail
-      row.answer.dataset.tier = label.tier
-    }
+    row.answerText.textContent = label?.text ?? ''
+    row.answerDetail.textContent = label?.detail ?? ''
+    row.answer.dataset.tier = label?.tier ?? ''
     return row.item
   })
   chart.replaceChildren(...rows)

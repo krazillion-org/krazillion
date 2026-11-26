@@ -38,10 +38,16 @@ For UI work you can keep `npm start` running and use `npm run dev` in a second t
 ## Tests
 
 - `npm test` runs the Node tests in `test/`: the solo rules, the room rules, and the room protocol against a real server.
-- Browser tests in `e2e/` use Playwright against the built site and a server the test starts on port 4173. One-time setup is `npx playwright install chromium`, which downloads Playwright's Chromium. Then run:
+- Browser tests in `e2e/` use Playwright against the built site and a server the test starts on port 4173. One-time setup after `npm ci` is `npx playwright install chromium`, which downloads Playwright's Chromium. Then run:
 
   ```sh
-  npm run build && npx playwright test
+  npm run test:multiplayer
   ```
 
-  To use an installed Google Chrome instead of downloading Chromium, set `PLAYWRIGHT_CHANNEL=chrome`. The HTML report is written to `playwright-report/`; open it with `npx playwright show-report`.
+  This builds the site and runs both browser tests. The lobby check takes about 5 s. The one-laptop proof, `e2e/multiplayer.spec.js`, plays the three-round Ada/Bo fixture at normal timings in about 40 s. It uses one 1280 × 800 host and two separate 390 × 844 phones, and expects final depths of 1,300 m and 900 m. Open the evidence with:
+
+  ```sh
+  npx playwright show-report
+  ```
+
+  The report has labelled screenshots of the live host chart, both phones at that moment, the buzzer reveal and the final standings, plus a table of expected and observed totals for each round. To use an installed Google Chrome instead of downloading Chromium, set `PLAYWRIGHT_CHANNEL=chrome`. Reports and traces go to the ignored `playwright-report/` and `test-results/` folders.
