@@ -8,10 +8,19 @@
   },
   "scripts": {
     "dev": "vite",
-    "test": "node --test",
-    "build": "vite build"
+    "test": "node --test test/*.test.js",
+    "build": "vite build",
+    "start": "node server/index.js",
+    "test:multiplayer": "npm run build && playwright test",
+    "start:classroom": "node server/index.js --pack classroom",
+    "test:classroom": "node scripts/classroom-rehearsal.js"
   },
   "devDependencies": {
+    "@playwright/test": "^1.65.1",
     "vite": "^8.3.8"
+  },
+  "dependencies": {
+    "sirv": "^3.0.2",
+    "ws": "^8.23.0"
   }
 }

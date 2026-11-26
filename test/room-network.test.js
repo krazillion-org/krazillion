@@ -1,0 +1,225 @@
+import assert from 'node:assert/strict'
+import { once } from 'node:events'
+import test from 'node:test'
+import { setTimeout as sleep } from 'node:timers/promises'
+import WebSocket from 'ws'
+import { createAppServer } from '../server/index.js'
+
+// Short preview so tests do not wait 3 s. Answer windows are long enough that
+// rounds here close by lock-in unless a test is specifically about the buzzer.
+async function startServer(options = {}) {
+  const app = createAppServer({ previewMs: 50, answerMs: 5_000, ...options })
+  const port = await app.listen(0, '127.0.0.1')
+  return { app, port }
+}
+
+// A WebSocket client that records every message it receives, in order.
+async function connect(port) {
+  const socket = new WebSocket(`ws://127.0.0.1:${port}/room`)
+  const client = {
+    socket,
+    log: [],
+    cursor: 0,
+    waiters: [],
+    send: (message) => socket.send(JSON.stringify(message)),
+    // Resolve with the next message after the cursor that matches.
+    next(match, label = 'message', timeout = 2_000) {
+      return new Promise((resolve, reject) => {
+        const waiter = { match, resolve }
+        waiter.timer = setTimeout(() => {
+          client.waiters = client.waiters.filter((other) => other !== waiter)
+          reject(new Error(`Timed out waiting for ${label}. Received: ${JSON.stringify(client.log.slice(client.cursor))}`))
+        }, timeout)
+        client.waiters.push(waiter)
+        client.drain()
+      })
+    },
+    drain() {
+      for (const waiter of [...client.waiters]) {
+        const index = client.log.findIndex((message, i) => i >= client.cursor && waiter.match(message))
+        if (index === -1) continue
+        client.cursor = index + 1
+        clearTimeout(waiter.timer)
+        client.waiters = client.waiters.filter((other) => other !== waiter)
+        waiter.resolve(client.log[index])
+      }
+    },
+  }
+  socket.on('message', (data) => {
+    client.log.push(JSON.parse(data))
+    client.drain()
+  })
+  await once(socket, 'open')
+  return client
+}
+
+const snapshot = (match = () => true) => (message) => message.type === 'snapshot' && match(message)
+const ofType = (type) => (message) => message.type === type
+const byName = (view, name) => view.players.find((player) => player.name === name)
+
+async function createRoom(port) {
+  const host = await connect(port)
+  host.send({ type: 'create' })
+  const { code, token } = await host.next(ofType('welcome'), 'host welcome')
+  return { host, code, token }
+}
+
+async function join(port, code, name, icon) {
+  const player = await connect(port)
+  player.send({ type: 'join', code, name, icon })
+  const welcome = await player.next(ofType('welcome'), `${name} welcome`)
+  return Object.assign(player, { token: welcome.token })
+}
+
+test('the server keeps answers private until the reveal and lets seats resume', async (t) => {
+  const { app, port } = await startServer()
+  t.after(() => app.close())
+
+  const { host, code, token: hostToken } = await createRoom(port)
+  assert.match(code, /^[A-Z]{6}$/)
+  const ada = await join(port, code.toLowerCase(), 'Ada', '🐙') // codes are case-insensitive
+  const bo = await join(port, code, 'Bo', '🐠')
+  const lobby = await host.next(snapshot((view) => view.players.length === 2), 'two-player lobby')
+  assert.deepEqual(lobby.players.map(({ name, icon }) => [name, icon]), [['Ada', '🐙'], ['Bo', '🐠']])
+
+  // Only the host can run the game.
+  ada.send({ type: 'start' })
+  assert.deepEqual(await ada.next(ofType('error')), { type: 'error', error: 'forbidden', command: 'start' })
+  host.send({ type: 'start' })
+  await Promise.all([host, ada, bo].map((client) =>
+    client.next(snapshot((view) => view.phase === 'answer' && view.round === 0), 'answer entry')))
+
+  // Round 1: Ada retries privately, then locks Mars while Bo is still typing.
+  bo.send({ type: 'draft', round: 0, text: 'Ven' })
+  ada.send({ type: 'submit', round: 0, text: 'Pluto' })
+  assert.deepEqual(await ada.next(ofType('feedback')), { type: 'feedback', round: 0, accepted: false, reason: 'unknown' })
+  ada.send({ type: 'submit', round: 0, text: 'Mars' })
+  assert.equal((await ada.next(ofType('feedback'))).accepted, true)
+  const live = await host.next(snapshot((view) => byName(view, 'Ada').depth === 100), 'Ada at 100 m')
+  assert.equal(live.phase, 'answer')
+  assert.deepEqual([byName(live, 'Ada').locked, byName(live, 'Bo').locked], [true, false])
+  assert.ok(live.players.every((player) => !('answer' in player)))
+  assert.doesNotMatch(JSON.stringify(host.log), /Mars|Pluto|Ven/, 'host sees no answer text while answers are open')
+  const adaView = await ada.next(snapshot((view) => view.you.locked), 'Ada locked')
+  assert.equal(adaView.you.depth, 100)
+  await sleep(50)
+  assert.doesNotMatch(JSON.stringify(bo.log), /Mars|Pluto|Ada|"players"/, 'Bo sees neither Ada’s answer nor her totals')
+  assert.ok(bo.log.filter(ofType('snapshot')).every((view) => view.you.depth === 0))
+
+  // Admissions are closed and players cannot advance.
+  const late = await connect(port)
+  late.send({ type: 'join', code, name: 'Cy', icon: '🦀' })
+  assert.deepEqual(await late.next(ofType('error')), { type: 'error', error: 'closed', command: 'join' })
+  late.socket.close()
+
+  bo.send({ type: 'submit', round: 0, text: 'Venus' })
+  const reveal = await host.next(snapshot((view) => view.phase === 'reveal'), 'round 1 reveal')
+  assert.deepEqual(reveal.players.map(({ name, depth, answer }) => [name, depth, answer.name]),
+    [['Ada', 100, 'Mars'], ['Bo', 300, 'Venus']])
+  ada.send({ type: 'advance', round: 0 })
+  assert.equal((await ada.next(ofType('error'))).error, 'forbidden')
+
+  // Round 2: Bo's phone reloads mid-answer and reclaims the same seat.
+  host.send({ type: 'advance', round: 0 })
+  const entry = await bo.next(snapshot((view) => view.phase === 'answer' && view.round === 1), 'round 2 entry')
+  bo.send({ type: 'submit', round: 1, text: 'Atl' }) // a rejected submit still saves the draft
+  assert.equal((await bo.next(ofType('feedback'))).accepted, false)
+  const reloaded = await connect(port)
+  reloaded.send({ type: 'resume', code, token: bo.token })
+  const [closed] = await once(bo.socket, 'close')
+  assert.equal(closed, 4000, 'the old connection is replaced')
+  const resumed = await reloaded.next(snapshot(), 'Bo resumed')
+  assert.deepEqual([resumed.you.name, resumed.you.draft, resumed.you.depth, resumed.answerDeadline],
+    ['Bo', 'Atl', 300, entry.answerDeadline])
+
+  // The host reloads too, then the round closes and the new host tab advances it.
+  host.socket.close()
+  const host2 = await connect(port)
+  host2.send({ type: 'resume', code, token: hostToken })
+  await host2.next(snapshot((view) => view.role === 'host'), 'host resumed')
+  ada.send({ type: 'submit', round: 1, text: 'Antarctic Ocean' })
+  reloaded.send({ type: 'submit', round: 1, text: 'Pacific' })
+  const reveal2 = await host2.next(snapshot((view) => view.phase === 'reveal'), 'round 2 reveal')
+  assert.deepEqual(reveal2.players.map(({ depth, answer }) => [depth, answer.name]), [[700, 'Southern'], [400, 'Pacific']])
+
+  host2.send({ type: 'advance', round: 1 })
+  await reloaded.next(snapshot((view) => view.phase === 'answer' && view.round === 2), 'round 3 entry')
+  ada.send({ type: 'submit', round: 2, text: 'Huron' })
+  reloaded.send({ type: 'submit', round: 2, text: 'Lake Huron' })
+  await host2.next(snapshot((view) => view.phase === 'reveal'), 'round 3 reveal')
+  host2.send({ type: 'advance', round: 2 })
+  const results = await host2.next(snapshot((view) => view.phase === 'results'), 'results')
+  assert.deepEqual(results.standings.map(({ name, depth, rank, podium }) => [name, depth, rank, podium]),
+    [['Ada', 1_300, 1, true], ['Bo', 1_000, 2, true]])
+  const [adaFinal, boFinal] = await Promise.all([ada, reloaded].map((client) =>
+    client.next(snapshot((view) => view.phase === 'results'), 'player results')))
+  assert.deepEqual([adaFinal.you.rank, adaFinal.you.depth, boFinal.you.rank, boFinal.you.depth], [1, 1_300, 2, 1_000])
+
+  for (const client of [ada, reloaded, host2]) client.socket.close()
+})
+
+test('the buzzer closes a round on its own and reveals drafts to the host only', async (t) => {
+  const { app, port } = await startServer({ answerMs: 300 })
+  t.after(() => app.close())
+  const { host, code } = await createRoom(port)
+  const ada = await join(port, code, 'Ada', '🐙')
+  const bo = await join(port, code, 'Bo', '🐠')
+  const cy = await join(port, code, 'Cy', '🦀')
+  host.send({ type: 'start' })
+  await Promise.all([ada, bo, cy].map((client) => client.next(snapshot((view) => view.phase === 'answer'))))
+  ada.send({ type: 'draft', round: 0, text: 'Saturn' })
+  bo.send({ type: 'draft', round: 0, text: 'Atlantis' })
+  cy.socket.close() // a disconnected seat stays in the round with an empty draft
+
+  const reveal = await host.next(snapshot((view) => view.phase === 'reveal'), 'buzzer reveal')
+  assert.deepEqual(reveal.players.map(({ name, depth, answer, connected }) => [name, depth, answer, connected]), [
+    ['Ada', 300, { outcome: 'accepted', name: 'Saturn', tier: 'schooler', points: 30 }, true],
+    ['Bo', 0, { outcome: 'invalid', text: 'Atlantis', points: 0 }, true],
+    ['Cy', 0, { outcome: 'blank', points: 0 }, false],
+  ])
+  const boView = await bo.next(snapshot((view) => view.phase === 'reveal'))
+  assert.deepEqual(boView.you.result, { outcome: 'invalid', via: 'buzzer', input: 'Atlantis', points: 0 })
+  assert.doesNotMatch(JSON.stringify(bo.log), /Saturn|Ada/)
+  for (const client of [host, ada, bo]) client.socket.close()
+})
+
+test('an early close cancels the pending buzzer', async (t) => {
+  const { app, port } = await startServer({ answerMs: 300 })
+  t.after(() => app.close())
+  const { host, code } = await createRoom(port)
+  const ada = await join(port, code, 'Ada', '🐙')
+  const bo = await join(port, code, 'Bo', '🐠')
+  host.send({ type: 'start' })
+  await Promise.all([ada, bo].map((client) => client.next(snapshot((view) => view.phase === 'answer'))))
+  ada.send({ type: 'submit', round: 0, text: 'Mars' })
+  bo.send({ type: 'submit', round: 0, text: 'Earth' })
+  await host.next(snapshot((view) => view.phase === 'reveal'))
+  assert.equal(app.rooms.get(code).timer, null)
+  const seen = host.log.length
+  await sleep(400) // past the original deadline
+  assert.equal(host.log.length, seen, 'no further broadcast after the original deadline')
+  for (const client of [host, ada, bo]) client.socket.close()
+})
+
+test('bad requests get errors and do not bind a seat', async (t) => {
+  const { app, port } = await startServer()
+  t.after(() => app.close())
+  const client = await connect(port)
+  const expectError = async (message, error) => {
+    client.send(message)
+    assert.equal((await client.next(ofType('error'), error)).error, error)
+  }
+  client.socket.send('not json')
+  assert.equal((await client.next(ofType('error'))).error, 'bad-message')
+  await expectError({ type: 'draft', round: 0, text: 'Mars' }, 'not-joined')
+  await expectError({ type: 'join', code: 'ZZZZZZ', name: 'Ada', icon: '🐙' }, 'no-such-room')
+  const { host, code } = await createRoom(port)
+  await expectError({ type: 'join', code, name: 'Ada', icon: '🍕' }, 'icon-required')
+  await expectError({ type: 'join', code, name: 'A'.repeat(25), icon: '🐙' }, 'name-too-long')
+  await expectError({ type: 'resume', code, token: 'guess' }, 'bad-token')
+  host.send({ type: 'start' })
+  assert.equal((await host.next(ofType('error'))).error, 'not-enough-players')
+  host.send({ type: 'join', code, name: 'Host', icon: '🐙' })
+  assert.equal((await host.next(ofType('error'))).error, 'already-joined')
+  for (const other of [client, host]) other.socket.close()
+})

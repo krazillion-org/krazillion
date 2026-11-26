@@ -1,6 +1,9 @@
 import assert from 'node:assert/strict'
 import test from 'node:test'
-import { ANSWER_MS, PREVIEW_MS, createGame, totals, updateGame } from '../src/game.js'
+import {
+  ANSWER_MS, PREVIEW_MS, buildAnswerIndex, createGame, depthForPoints, gradeAnswer, totals,
+  updateGame,
+} from '../src/game.js'
 import { prompts } from '../src/prompts.js'
 
 const tick = { type: 'tick' }
@@ -97,4 +100,16 @@ test('the shipped data has unique normalized keys and ambiguity is rejected', ()
     ...prompts[0],
     answers: [...prompts[0].answers, duplicate],
   }]), /Ambiguous answer/)
+})
+
+test('the shared lookup grades answers outside the solo phase machine', () => {
+  const [planets, oceans] = prompts.map(buildAnswerIndex)
+  assert.deepEqual(gradeAnswer(planets, 'Mars'),
+    { accepted: true, name: 'Mars', tier: 'plankton', points: 10 })
+  assert.deepEqual(gradeAnswer(oceans, '  anTaRcTic   OCEAN  '),
+    { accepted: true, name: 'Southern', tier: 'rare', points: 60 })
+  assert.deepEqual(gradeAnswer(planets, 'Pluto'), { accepted: false, reason: 'unknown' })
+  assert.deepEqual(gradeAnswer(planets, ' '), { accepted: false, reason: 'blank' })
+  assert.deepEqual(gradeAnswer(oceans, 'Mars'), { accepted: false, reason: 'unknown' })
+  assert.equal(depthForPoints(10 + 60 + 60), 1_300)
 })

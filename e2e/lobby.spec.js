@@ -1,0 +1,61 @@
+import { expect, test } from '@playwright/test'
+
+const PHONE = { viewport: { width: 390, height: 844 }, hasTouch: true }
+const HOST = { viewport: { width: 1280, height: 800 } }
+const FIRST_PROMPT = 'Name a planet in our solar system'
+
+async function joinRoom(page, { code, name, creature }) {
+  if (code) await page.getByRole('textbox', { name: 'Room code' }).fill(code)
+  await page.getByLabel('Your name').fill(name)
+  await page.getByRole('radio', { name: creature }).check()
+  await page.getByRole('button', { name: 'Dive in' }).click()
+  await expect(page.getByText('Waiting for the host to start the dive.')).toBeVisible()
+}
+
+test('a host and two phones meet in the lobby and see the same first prompt', async ({ browser }) => {
+  const contexts = await Promise.all([HOST, PHONE, PHONE].map((options) => browser.newContext(options)))
+  const [host, ada, bo] = await Promise.all(contexts.map((context) => context.newPage()))
+
+  // The host opens a room from the surface menu.
+  await host.goto('/')
+  await host.getByRole('link', { name: 'Host room' }).click()
+  const codeText = host.locator('#room-code')
+  await expect(codeText).toHaveText(/^[A-Z]{6}$/)
+  const code = await codeText.textContent()
+  await expect(host.getByRole('button', { name: /Waiting for divers \(0\/2\)/ })).toBeDisabled()
+
+  // Ada types the code from the menu's Join room screen.
+  await ada.goto('/')
+  await ada.getByRole('link', { name: 'Join room' }).click()
+  await joinRoom(ada, { code, name: 'Ada', creature: '🐙' })
+
+  // Bo follows the host's join link, which prefills the code.
+  const link = await host.locator('#join-link').getAttribute('href')
+  expect(link).toContain(`/room.html?join=${code}`)
+  await bo.goto(link)
+  await expect(bo.getByRole('textbox', { name: 'Room code' })).toHaveValue(code)
+  await joinRoom(bo, { name: 'Bo', creature: '🐠' })
+
+  const roster = host.locator('#roster')
+  await expect(roster.getByRole('listitem')).toHaveText(['🐙 Ada', '🐠 Bo'])
+  for (const phone of [ada, bo]) await expect(phone.locator('#player-room-code')).toHaveText(code)
+
+  // Starting shows the same read-only preview everywhere.
+  await host.getByRole('button', { name: 'Start the dive (2)' }).click()
+  for (const page of [host, ada, bo]) {
+    await expect(page.getByRole('heading', { level: 1, name: FIRST_PROMPT })).toBeVisible()
+    await expect(page.getByText('Prompt 1 of 3')).toBeVisible()
+    await expect(page.getByLabel('Your answer')).toBeHidden()
+  }
+
+  // When entry opens only the phones get an answer field.
+  for (const phone of [ada, bo]) {
+    await expect(phone.getByLabel('Your answer')).toBeVisible({ timeout: 6_000 })
+    await expect(phone.getByLabel('Your answer')).toBeFocused()
+  }
+  await expect(host.getByText('0 of 2 locked in')).toBeVisible()
+  await expect(host.getByLabel('Your answer')).toBeHidden()
+  await expect(host.getByRole('list', { name: 'Depth chart' }).getByRole('listitem')).toHaveCount(2)
+
+  await Promise.all(contexts.map((context) => context.close()))
+})
