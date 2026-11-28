@@ -218,6 +218,8 @@ input::placeholder { color: #91a3bd; opacity: .7; }
 }
 .creature-picker input:checked + span { border-color: var(--cyan); background: #173149; box-shadow: 0 0 10px #46d7f055; }
 .creature-picker input:focus-visible + span { outline: 2px solid #ffe395; outline-offset: 2px; }
+.creature-picker input:disabled { cursor: not-allowed; }
+.creature-picker input:disabled + span { opacity: .28; filter: grayscale(1); border-style: dashed; }
 
 .back-link { align-self: center; font-size: 18px; }
 
@@ -259,7 +261,8 @@ input::placeholder { color: #91a3bd; opacity: .7; }
 }
 .roster li { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .roster .offline { opacity: .45; }
-.roster-panel .action { margin-top: auto; }
+.lobby-actions { display: grid; gap: 10px; margin-top: auto; }
+.you-card .action { justify-self: center; margin-top: 6px; }
 
 .you-card { display: grid; gap: 10px; text-align: center; padding: 28px 18px; }
 .you-line { font-size: 30px; }

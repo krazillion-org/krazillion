@@ -3,10 +3,13 @@
 //
 // Client → server (JSON):
 //   fresh connection: { type: 'create' } | { type: 'join', code, name, icon } | { type: 'resume', code, token }
-//   host:             { type: 'start' } | { type: 'advance', round }
-//   player:           { type: 'draft', round, text } | { type: 'submit', round, text }
+//                     | { type: 'peek', code }   (look up a room without joining it)
+//   host:             { type: 'start' } | { type: 'advance', round } | { type: 'close' }   (lobby or results)
+//   player:           { type: 'draft', round, text } | { type: 'submit', round, text } | { type: 'leave' }   (lobby)
 // Server → client:
+//   { type: 'room', code, open, full, taken }   reply to peek: whether it still admits players, creatures taken
 //   { type: 'welcome', role, code, token }  once per bound connection
+//   { type: 'left' } | { type: 'closed' }   then the server closes the socket with code 4001
 //   { type: 'snapshot', ... }               role-scoped state, see hostView / playerView
 //   { type: 'feedback', round, accepted, reason?, name?, tier?, points? }  sender only
 //   { type: 'error', error, command }       sender only
@@ -21,13 +24,15 @@ import { WebSocketServer } from 'ws'
 import { creatures } from '../src/creatures.js'
 import { packs } from '../src/packs.js'
 import {
-  addPlayer, advance, createRoom, depthOf, draft, nextDeadline, reconcile, standings, start, submit,
+  addPlayer, advance, createRoom, depthOf, draft, nextDeadline, reconcile, removePlayer, standings, start,
+  submit, takenIcons,
 } from './room.js'
 
 const CODE_LETTERS = 'ABCDEFGHJKLMNPQRSTUVWXYZ' // no I or O, which read like 1 and 0
 const MAX_NAME = 24
 const MAX_TEXT = 200
 const REPLACED = 4000 // close code sent to a connection taken over by resume
+const ENDED = 4001 // close code after a player leaves or the host closes the room
 
 const now = () => performance.now()
 const token = () => randomBytes(18).toString('base64url')
@@ -101,7 +106,13 @@ function playerView(entry, playerId) {
 export function createAppServer({ pack = packs.fixture, previewMs, answerMs, distDir } = {}) {
   const rooms = new Map()
   const dist = distDir ?? fileURLToPath(new URL('../dist', import.meta.url))
-  const serveStatic = existsSync(dist) ? sirv(dist, { etag: true }) : null
+  // Pages must be rechecked on every load, or a browser keeps showing an old
+  // build after `npm run build`. Built assets carry a content hash in their
+  // names, so they can be cached for good.
+  const cacheHeaders = (res, pathname) => res.setHeader('Cache-Control', pathname.startsWith('/assets/')
+    ? 'public, max-age=31536000, immutable'
+    : 'no-cache')
+  const serveStatic = existsSync(dist) ? sirv(dist, { etag: true, setHeaders: cacheHeaders }) : null
 
   const http = createServer((req, res) => {
     if (serveStatic) return serveStatic(req, res, () => { res.statusCode = 404; res.end('Not found') })
@@ -148,6 +159,17 @@ export function createAppServer({ pack = packs.fixture, previewMs, answerMs, dis
     seat.socket = socket
   }
 
+  // End a room for everyone: tell each connected seat, then drop the room.
+  function closeRoom(entry) {
+    entry.closed = true
+    clearTimeout(entry.timer)
+    rooms.delete(entry.room.code)
+    for (const seat of [entry.host, ...entry.seats.values()]) {
+      send(seat.socket, { type: 'closed' })
+      seat.socket?.close(ENDED, 'Room closed')
+    }
+  }
+
   function welcome(socket, entry, role, seat) {
     send(socket, { type: 'welcome', role, code: entry.room.code, token: seat.token })
     broadcast(entry)
@@ -168,14 +190,22 @@ export function createAppServer({ pack = packs.fixture, previewMs, answerMs, dis
       return welcome(socket, entry, 'host', entry.host)
     }
 
-    if (!['join', 'resume'].includes(message.type)) return { error: 'not-joined' }
+    if (!['join', 'resume', 'peek'].includes(message.type)) return { error: 'not-joined' }
     const code = String(message.code ?? '').trim().toUpperCase()
     const entry = rooms.get(code)
     if (!entry) return { error: 'no-such-room' }
 
+    // The join screen uses this to grey out creatures that are already taken.
+    if (message.type === 'peek') {
+      const taken = takenIcons(entry.room)
+      send(socket, { type: 'room', code, open: entry.room.phase === 'lobby', full: taken.length >= creatures.length, taken })
+      return null
+    }
+
     if (message.type === 'join') {
       const name = String(message.name ?? '').trim()
       if (name.length > MAX_NAME) return { error: 'name-too-long' }
+      if (entry.room.phase === 'lobby' && takenIcons(entry.room).length >= creatures.length) return { error: 'room-full' }
       if (!creatures.includes(message.icon)) return { error: 'icon-required' }
       const playerId = randomUUID()
       const added = addPlayer(entry.room, { id: playerId, name, icon: message.icon })
@@ -208,11 +238,29 @@ export function createAppServer({ pack = packs.fixture, previewMs, answerMs, dis
     const phaseBefore = room.phase
     const at = now()
 
-    if (['create', 'join', 'resume'].includes(message.type)) return { error: 'already-joined' }
-    const hostOnly = ['start', 'advance'].includes(message.type)
-    const playerOnly = ['draft', 'submit'].includes(message.type)
+    if (['create', 'join', 'resume', 'peek'].includes(message.type)) return { error: 'already-joined' }
+    const hostOnly = ['start', 'advance', 'close'].includes(message.type)
+    const playerOnly = ['draft', 'submit', 'leave'].includes(message.type)
     if (!hostOnly && !playerOnly) return { error: 'unknown-command' }
     if ((hostOnly && role !== 'host') || (playerOnly && role !== 'player')) return { error: 'forbidden' }
+
+    if (message.type === 'leave') {
+      reconcile(room, at)
+      const left = removePlayer(room, playerId)
+      if (!left.ok) return left
+      entry.seats.delete(playerId)
+      delete session.entry // this socket no longer holds a seat
+      send(socket, { type: 'left' })
+      socket.close(ENDED, 'Left the room')
+      broadcast(entry)
+      return null
+    }
+    if (message.type === 'close') {
+      reconcile(room, at)
+      if (!['lobby', 'results'].includes(room.phase)) return { error: 'already-started' }
+      closeRoom(entry)
+      return null
+    }
 
     const text = String(message.text ?? '').slice(0, MAX_TEXT)
     let outcome
@@ -250,7 +298,7 @@ export function createAppServer({ pack = packs.fixture, previewMs, answerMs, dis
     })
     socket.on('close', () => {
       const { entry, role, playerId } = session
-      if (!entry) return
+      if (!entry || entry.closed) return
       const seat = role === 'host' ? entry.host : entry.seats.get(playerId)
       if (seat.socket !== socket) return // already replaced by a resume
       seat.socket = null
