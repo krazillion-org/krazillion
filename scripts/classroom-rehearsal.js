@@ -19,6 +19,7 @@ const HOST_RELOAD_ROUND = 2 // the host reloads during this round's reveal
 const DROPPED_SEAT = 6 // disconnects across the buzzer round's deadline
 const METRES_PER_POINT = 10
 const WAIT = 40_000 // above a 3 s preview plus a 25 s answer window
+if (SEATS > creatures.length) throw new Error(`Only ${creatures.length} creatures for ${SEATS} seats; each seat needs its own.`)
 
 // For each round: what a seat does and the points it should earn, written by
 // hand from the curated tiers rather than computed by the game code.
@@ -69,7 +70,7 @@ function scriptFor(seat) {
 const seats = Array.from({ length: SEATS }, (_, seat) => {
   const script = scriptFor(seat)
   const points = script.reduce((sum, [, earned]) => sum + earned, 0)
-  return { seat, name: `Diver ${String(seat + 1).padStart(2, '0')}`, icon: creatures[seat % creatures.length], script, depth: points * METRES_PER_POINT }
+  return { seat, name: `Diver ${String(seat + 1).padStart(2, '0')}`, icon: creatures[seat], script, depth: points * METRES_PER_POINT }
 })
 for (const seat of seats) seat.rank = 1 + seats.filter((other) => other.depth > seat.depth).length
 

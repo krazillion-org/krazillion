@@ -223,3 +223,103 @@ test('bad requests get errors and do not bind a seat', async (t) => {
   assert.equal((await host.next(ofType('error'))).error, 'already-joined')
   for (const other of [client, host]) other.socket.close()
 })
+
+test('the join screen can see taken creatures, and a second player cannot take one', async (t) => {
+  const { app, port } = await startServer()
+  t.after(() => app.close())
+  const { host, code } = await createRoom(port)
+  const ada = await join(port, code, 'Ada', '🐙')
+
+  const visitor = await connect(port)
+  visitor.send({ type: 'peek', code: code.toLowerCase() })
+  assert.deepEqual(await visitor.next(ofType('room')), { type: 'room', code, open: true, full: false, taken: ['🐙'] })
+  visitor.send({ type: 'join', code, name: 'Bo', icon: '🐙' })
+  assert.deepEqual(await visitor.next(ofType('error')), { type: 'error', error: 'icon-taken', command: 'join' })
+  visitor.send({ type: 'join', code, name: 'Bo', icon: '🐠' })
+  await visitor.next(ofType('welcome'))
+  const lobby = await host.next(snapshot((view) => view.players.length === 2))
+  assert.deepEqual(lobby.players.map(({ icon }) => icon), ['🐙', '🐠'])
+  for (const client of [host, ada, visitor]) client.socket.close()
+})
+
+test('a player can leave the lobby and free their creature', async (t) => {
+  const { app, port } = await startServer()
+  t.after(() => app.close())
+  const { host, code } = await createRoom(port)
+  const ada = await join(port, code, 'Ada', '🐙')
+  const bo = await join(port, code, 'Bo', '🐠')
+  await host.next(snapshot((view) => view.players.length === 2))
+
+  const boClosed = once(bo.socket, 'close') // listen before the server can close it
+  bo.send({ type: 'leave' })
+  assert.equal((await bo.next(ofType('left'))).type, 'left')
+  const [closeCode] = await boClosed
+  assert.equal(closeCode, 4001)
+  const after = await host.next(snapshot((view) => view.players.length === 1))
+  assert.deepEqual(after.players.map(({ name }) => name), ['Ada'])
+
+  // Bo's creature is free again, and his old token no longer resumes a seat.
+  const cy = await join(port, code, 'Cy', '🐠')
+  const stale = await connect(port)
+  stale.send({ type: 'resume', code, token: bo.token })
+  assert.equal((await stale.next(ofType('error'))).error, 'bad-token')
+
+  // Once the dive starts, nobody can leave.
+  host.send({ type: 'start' })
+  await ada.next(snapshot((view) => view.phase === 'preview'))
+  ada.send({ type: 'leave' })
+  assert.equal((await ada.next(ofType('error'))).error, 'already-started')
+  for (const client of [host, ada, cy, stale]) client.socket.close()
+})
+
+test('the host can close the room from the lobby but not mid-game', async (t) => {
+  const { app, port } = await startServer()
+  t.after(() => app.close())
+
+  // Mid-game, closing is refused so players are not stranded.
+  const busy = await createRoom(port)
+  const p1 = await join(port, busy.code, 'Ada', '🐙')
+  const p2 = await join(port, busy.code, 'Bo', '🐠')
+  busy.host.send({ type: 'start' })
+  await p1.next(snapshot((view) => view.phase === 'preview'))
+  busy.host.send({ type: 'close' })
+  assert.equal((await busy.host.next(ofType('error'))).error, 'already-started')
+  p1.send({ type: 'close' })
+  assert.equal((await p1.next(ofType('error'))).error, 'forbidden')
+
+  // From the lobby, everyone is told and the room disappears.
+  const { host, code } = await createRoom(port)
+  const ada = await join(port, code, 'Ada', '🐙')
+  const closings = [host, ada].map((client) => once(client.socket, 'close')) // listen before closing
+  host.send({ type: 'close' })
+  for (const [index, client] of [host, ada].entries()) {
+    await client.next(ofType('closed'))
+    const [closeCode] = await closings[index]
+    assert.equal(closeCode, 4001)
+  }
+  assert.equal(app.rooms.has(code), false)
+  const late = await connect(port)
+  late.send({ type: 'peek', code })
+  assert.equal((await late.next(ofType('error'))).error, 'no-such-room')
+  for (const client of [busy.host, p1, p2, late]) client.socket.close()
+})
+
+test('pages are revalidated on every load while hashed assets cache for good', async (t) => {
+  const { mkdtemp, mkdir, writeFile, rm } = await import('node:fs/promises')
+  const { tmpdir } = await import('node:os')
+  const { join: joinPath } = await import('node:path')
+  const distDir = await mkdtemp(joinPath(tmpdir(), 'krazillion-dist-'))
+  await mkdir(joinPath(distDir, 'assets'))
+  await writeFile(joinPath(distDir, 'room.html'), '<!doctype html><title>room</title>')
+  await writeFile(joinPath(distDir, 'assets', 'room-abc123.js'), 'export {}')
+  const { app, port } = await startServer({ distDir })
+  t.after(async () => {
+    await app.close()
+    await rm(distDir, { recursive: true, force: true })
+  })
+  const page = await fetch(`http://127.0.0.1:${port}/room.html`)
+  assert.equal(page.status, 200)
+  assert.equal(page.headers.get('cache-control'), 'no-cache')
+  const asset = await fetch(`http://127.0.0.1:${port}/assets/room-abc123.js`)
+  assert.equal(asset.headers.get('cache-control'), 'public, max-age=31536000, immutable')
+})

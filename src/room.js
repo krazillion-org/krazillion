@@ -10,6 +10,8 @@ const mode = params.has('host') ? 'host' : 'join'
 const urlCode = (params.get('join') ?? '').trim().toUpperCase()
 const SEAT_KEY = 'krazillion-seat'
 const REPLACED = 4000
+const ENDED = 4001 // the player left or the host closed the room; don't reconnect
+const PEEK_EVERY = 3_000 // refresh taken creatures while the join form is open
 const DENSE_AFTER = 12 // more divers than this switch the host chart to narrow lanes
 
 const byId = (id) => document.getElementById(id)
@@ -41,6 +43,8 @@ let lastSubmitted = ''
 let shownScreen = null
 let shownRound = null // `${phase}:${round}` last rendered, for focus and draft restore
 let frame = null
+let ended = false
+let taken = new Set()
 const chartRows = new Map()
 
 function loadSeat() {
@@ -79,10 +83,14 @@ function connect() {
     if (seat) send({ type: 'resume', code: seat.code, token: seat.token })
     else if (mode === 'host') send({ type: 'create' })
     else if (pendingJoin) send({ type: 'join', ...pendingJoin })
-    else showScreen('join')
+    else {
+      showScreen('join')
+      peek()
+    }
   })
   socket.addEventListener('message', (event) => receive(JSON.parse(event.data)))
   socket.addEventListener('close', (event) => {
+    if (ended || event.code === ENDED) return
     if (event.code === REPLACED) {
       showError('This seat was opened in another tab. Keep playing there.')
       return
@@ -116,7 +124,42 @@ function receive(message) {
     showAnswerFeedback(message)
   } else if (message.type === 'error') {
     handleError(message)
+  } else if (message.type === 'room') {
+    showRoomInfo(message)
+  } else if (message.type === 'left') {
+    leaveForSurface()
+  } else if (message.type === 'closed') {
+    if (view?.role === 'host' || mode === 'host') leaveForSurface()
+    else {
+      ended = true
+      saveSeat(null)
+      // After the game, keep showing the player's final rank.
+      if (view?.phase !== 'results') showError('The host closed this room.')
+    }
   }
+}
+
+// Forget this tab's seat and go back to the menu.
+function leaveForSurface() {
+  ended = true
+  saveSeat(null)
+  location.assign('/')
+}
+
+// Ask which creatures are taken in the room the join form names.
+function peek() {
+  const code = byId('join-code').value.trim().toUpperCase()
+  if (!screens.join.hidden && code.length === 6) send({ type: 'peek', code })
+}
+
+function showRoomInfo({ code, open, full, taken: icons }) {
+  if (code !== byId('join-code').value.trim().toUpperCase()) return
+  taken = new Set(icons)
+  markTakenCreatures()
+  if (!open) joinFeedback.textContent = joinErrors.closed
+  else if (full) joinFeedback.textContent = joinErrors['room-full']
+  else if (joinFeedback.dataset.fromPeek) joinFeedback.textContent = ''
+  joinFeedback.dataset.fromPeek = !open || full ? 'yes' : ''
 }
 
 const joinErrors = {
@@ -125,6 +168,8 @@ const joinErrors = {
   'name-required': 'Enter a name.',
   'name-too-long': 'Use a name of 24 characters or fewer.',
   'icon-required': 'Pick a creature.',
+  'icon-taken': 'Someone just took that creature. Pick another.',
+  'room-full': 'This room is full.',
 }
 
 function handleError({ error, command }) {
@@ -136,8 +181,16 @@ function handleError({ error, command }) {
       showScreen('join')
       joinFeedback.textContent = 'That room has ended. Join another one.'
     }
+  } else if (command === 'peek') {
+    if (error === 'no-such-room') {
+      taken = new Set()
+      markTakenCreatures()
+      joinFeedback.textContent = joinErrors['no-such-room']
+      joinFeedback.dataset.fromPeek = 'yes'
+    }
   } else if (command === 'join') {
     pendingJoin = null
+    if (error === 'icon-taken') peek()
     joinFeedback.textContent = joinErrors[error] ?? 'Could not join that room.'
   }
   // Stale or repeated round commands are expected around deadlines; the next
@@ -424,6 +477,20 @@ function buildCreaturePicker() {
   }))
 }
 
+// Grey out creatures other players hold. If ours was just taken, move to a free one.
+function markTakenCreatures() {
+  const radios = [...byId('creature-picker').querySelectorAll('input')]
+  for (const radio of radios) {
+    radio.disabled = taken.has(radio.value)
+    radio.closest('label').title = radio.disabled ? 'Taken' : ''
+  }
+  const chosen = radios.find((radio) => radio.checked)
+  if (!chosen || chosen.disabled) {
+    const free = radios.filter((radio) => !radio.disabled)
+    if (free.length) free[Math.floor(Math.random() * free.length)].checked = true
+  }
+}
+
 joinForm.addEventListener('submit', (event) => {
   event.preventDefault()
   const data = new FormData(joinForm)
@@ -438,7 +505,11 @@ joinForm.addEventListener('submit', (event) => {
 
 byId('join-code').addEventListener('input', (event) => {
   event.target.value = event.target.value.toUpperCase().replace(/[^A-Z]/g, '')
+  taken = new Set()
+  markTakenCreatures()
+  peek()
 })
+setInterval(peek, PEEK_EVERY)
 
 answerInput.addEventListener('input', () => {
   answerInput.removeAttribute('aria-invalid')
@@ -454,6 +525,28 @@ answerForm.addEventListener('submit', (event) => {
 })
 
 byId('start').addEventListener('click', () => send({ type: 'start' }))
+byId('leave-room').addEventListener('click', () => {
+  if (socket?.readyState === WebSocket.OPEN) send({ type: 'leave' })
+  else leaveForSurface()
+})
+
+// The host leaving the lobby or results closes the room for everyone in it.
+function closeRoom(event) {
+  event?.preventDefault()
+  const players = view?.players?.length ?? 0
+  if (view?.phase === 'lobby' && players > 0
+    && !confirm(`Close room ${view.code}? The ${players === 1 ? 'player' : `${players} players`} in the lobby will be sent back.`)) return
+  if (socket?.readyState === WebSocket.OPEN) send({ type: 'close' })
+  else leaveForSurface()
+}
+byId('close-room').addEventListener('click', closeRoom)
+byId('results-surface').addEventListener('click', (event) => {
+  if (view?.role === 'host') closeRoom(event)
+  else {
+    event.preventDefault()
+    leaveForSurface()
+  }
+})
 byId('advance').addEventListener('click', () => send({ type: 'advance', round: view.round }))
 
 document.title = mode === 'host' ? 'Krazillion · Host' : 'Krazillion · Join'

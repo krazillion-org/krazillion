@@ -30,9 +30,21 @@ export function addPlayer(room, { id, name, icon }) {
   const displayName = String(name ?? '').normalize('NFKC').trim().replace(/\s+/gu, ' ')
   if (!displayName) return fail('name-required')
   if (!icon) return fail('icon-required')
+  if (takenIcons(room).includes(icon)) return fail('icon-taken')
   room.players.set(id, {
     id, name: displayName, icon, draft: '', locked: false, results: [], points: 0,
   })
+  return { ok: true }
+}
+
+export function takenIcons(room) {
+  return [...room.players.values()].map(({ icon }) => icon)
+}
+
+// Players can leave only before the dive starts; after that the roster is fixed.
+export function removePlayer(room, id) {
+  if (room.phase !== 'lobby') return fail('already-started')
+  if (!room.players.delete(id)) return fail('unknown-seat')
   return { ok: true }
 }
 

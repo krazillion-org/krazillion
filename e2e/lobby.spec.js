@@ -34,6 +34,8 @@ test('a host and two phones meet in the lobby and see the same first prompt', as
   expect(link).toContain(`/room.html?join=${code}`)
   await bo.goto(link)
   await expect(bo.getByRole('textbox', { name: 'Room code' })).toHaveValue(code)
+  // Ada's creature is greyed out for Bo, and the server refuses it anyway.
+  await expect(bo.getByRole('radio', { name: '🐙' })).toBeDisabled()
   await joinRoom(bo, { name: 'Bo', creature: '🐠' })
 
   const roster = host.locator('#roster')
@@ -56,6 +58,44 @@ test('a host and two phones meet in the lobby and see the same first prompt', as
   await expect(host.getByText('0 of 2 locked in')).toBeVisible()
   await expect(host.getByLabel('Your answer')).toBeHidden()
   await expect(host.getByRole('list', { name: 'Depth chart' }).getByRole('listitem')).toHaveCount(2)
+
+  await Promise.all(contexts.map((context) => context.close()))
+})
+
+test('players can leave the lobby and the host can close it back to the surface', async ({ browser }) => {
+  const contexts = await Promise.all([HOST, PHONE, PHONE].map((options) => browser.newContext(options)))
+  const [host, ada, bo] = await Promise.all(contexts.map((context) => context.newPage()))
+  await host.goto('/room.html?host')
+  await expect(host.locator('#room-code')).toHaveText(/^[A-Z]{6}$/)
+  const code = await host.locator('#room-code').textContent()
+
+  // With nobody in the lobby, closing needs no confirmation.
+  await host.getByRole('button', { name: /Close room/ }).click()
+  await expect(host).toHaveURL(/\/$/)
+  await expect(host.getByRole('button', { name: /Begin Descent/ })).toBeVisible()
+  await ada.goto(`/room.html?join=${code}`)
+  await expect(ada.getByText('No room has that code. Check it with the host.')).toBeVisible()
+
+  // A new room: Ada joins, then leaves and frees her creature for Bo.
+  await host.getByRole('link', { name: 'Host room' }).click()
+  await expect(host.locator('#room-code')).toHaveText(/^[A-Z]{6}$/)
+  const second = await host.locator('#room-code').textContent()
+  expect(second).not.toBe(code)
+  await ada.goto(`/room.html?join=${second}`)
+  await joinRoom(ada, { name: 'Ada', creature: '🐙' })
+  await bo.goto(`/room.html?join=${second}`)
+  await expect(bo.getByRole('radio', { name: '🐙' })).toBeDisabled()
+  await ada.getByRole('button', { name: 'Leave room' }).click()
+  await expect(ada).toHaveURL(/\/$/)
+  await expect(host.locator('#roster').getByRole('listitem')).toHaveCount(0)
+  await expect(bo.getByRole('radio', { name: '🐙' })).toBeEnabled({ timeout: 5_000 })
+  await joinRoom(bo, { name: 'Bo', creature: '🐙' })
+
+  // Closing a lobby with players asks first, then sends everyone back.
+  host.once('dialog', (dialog) => dialog.accept())
+  await host.getByRole('button', { name: /Close room/ }).click()
+  await expect(host).toHaveURL(/\/$/)
+  await expect(bo.getByText('The host closed this room.')).toBeVisible()
 
   await Promise.all(contexts.map((context) => context.close()))
 })

@@ -54,12 +54,16 @@
           <p class="eyebrow">You’re in room <span id="player-room-code"></span></p>
           <p class="you-line"><span id="you-icon" class="creature" aria-hidden="true"></span> <strong id="you-name"></strong></p>
           <p class="muted">Waiting for the host to start the dive.</p>
+          <button id="leave-room" class="action" type="button">Leave room</button>
         </div>
         <div class="host-only roster-panel panel">
           <h2>Divers <span id="roster-count"></span></h2>
           <ul id="roster" class="roster"></ul>
           <p id="roster-empty" class="muted">Players appear here as they join.</p>
-          <button id="start" class="action primary" type="button" disabled>Start the dive</button>
+          <div class="lobby-actions">
+            <button id="start" class="action primary" type="button" disabled>Start the dive</button>
+            <button id="close-room" class="action" type="button">Close room · back to the surface</button>
+          </div>
         </div>
       </section>
 
@@ -124,7 +128,7 @@
           <p id="final-rank" class="final-rank"></p>
           <p id="final-depth" class="final-depth"></p>
         </div>
-        <a class="action" href="/">Back to the surface</a>
+        <a id="results-surface" class="action" href="/">Back to the surface</a>
       </section>
     </main>
     <script type="module" src="/src/room.js"></script>

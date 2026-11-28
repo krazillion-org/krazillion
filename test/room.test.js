@@ -3,7 +3,8 @@ import test from 'node:test'
 import { ANSWER_MS, PREVIEW_MS } from '../src/game.js'
 import { prompts } from '../src/prompts.js'
 import {
-  addPlayer, advance, createRoom, depthOf, draft, rank, reconcile, start, standings, submit,
+  addPlayer, advance, createRoom, depthOf, draft, rank, reconcile, removePlayer, start, standings, submit,
+  takenIcons,
 } from '../server/room.js'
 
 const OPEN = PREVIEW_MS // answer entry opens for round 1
@@ -69,7 +70,8 @@ test('the lobby needs two players and closes admissions at start', () => {
   assert.deepEqual(addPlayer(room, { id: 'nameless', name: '  ', icon: '🐠' }), { ok: false, error: 'name-required' })
   assert.deepEqual(addPlayer(room, { id: 'ada', name: 'Ada', icon: '🐙' }), { ok: false, error: 'duplicate-seat' })
   assert.deepEqual(start(room, 0), { ok: false, error: 'not-enough-players' })
-  addPlayer(room, { id: 'bo', name: 'Ada', icon: '🐙' }) // same name and creature are allowed
+  assert.deepEqual(addPlayer(room, { id: 'bo', name: 'Bo', icon: '🐙' }), { ok: false, error: 'icon-taken' })
+  addPlayer(room, { id: 'bo', name: 'Ada', icon: '🐠' }) // the same name is allowed; creatures tell them apart
   assert.deepEqual(start(room, 0), { ok: true })
   assert.deepEqual(addPlayer(room, { id: 'cy', name: 'Cy', icon: '🦀' }), { ok: false, error: 'closed' })
   assert.deepEqual(start(room, 1), { ok: false, error: 'already-started' })
@@ -98,7 +100,7 @@ test('identical answers earn identical gains', () => {
 
 test('the buzzer grades accepted, cleared and invalid drafts, including idle seats', () => {
   const room = createRoom({ code: 'ABCDEF', pack: prompts })
-  for (const id of ['ada', 'bo', 'cy', 'di']) addPlayer(room, { id, name: id, icon: '🐟' })
+  for (const [id, icon] of [['ada', '🐙'], ['bo', '🐠'], ['cy', '🦀'], ['di', '🐟']]) addPlayer(room, { id, name: id, icon })
   start(room, 0)
   reconcile(room, OPEN)
   draft(room, 'ada', 0, 'Saturn', 4_000) // then disconnects; the saved draft still counts
@@ -181,4 +183,22 @@ test('equal depths share a place and the next rank skips the occupied positions'
     [[900, 1, true], [700, 2, true], [700, 2, true], [100, 4, false]])
   assert.deepEqual(places([900, 700, 600, 600]),
     [[900, 1, true], [700, 2, true], [600, 3, true], [600, 3, true]])
+})
+
+test('each creature belongs to one seat, and leaving the lobby frees it', () => {
+  const room = createRoom({ code: 'ABCDEF', pack: prompts })
+  addPlayer(room, { id: 'ada', name: 'Ada', icon: '🐙' })
+  addPlayer(room, { id: 'bo', name: 'Bo', icon: '🐠' })
+  assert.deepEqual(takenIcons(room), ['🐙', '🐠'])
+  assert.deepEqual(addPlayer(room, { id: 'cy', name: 'Cy', icon: '🐠' }), { ok: false, error: 'icon-taken' })
+
+  assert.deepEqual(removePlayer(room, 'bo'), { ok: true })
+  assert.deepEqual(removePlayer(room, 'bo'), { ok: false, error: 'unknown-seat' })
+  assert.deepEqual(takenIcons(room), ['🐙'])
+  assert.deepEqual(addPlayer(room, { id: 'cy', name: 'Cy', icon: '🐠' }), { ok: true })
+
+  // Once the dive starts the roster is fixed.
+  start(room, 0)
+  assert.deepEqual(removePlayer(room, 'cy'), { ok: false, error: 'already-started' })
+  assert.equal(room.players.size, 2)
 })
