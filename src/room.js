@@ -128,6 +128,8 @@ function receive(message) {
       showAnswerFeedback(message)
       showSuggestion(message.suggestion)
     }
+  } else if (message.type === 'suggestion') {
+    if (activeAttempt(message)) showSuggestion(message.name)
   } else if (message.type === 'error') {
     handleError(message)
   } else if (message.type === 'room') {

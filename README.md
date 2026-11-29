@@ -86,3 +86,16 @@ Preparation downloads the pinned MiniLM model on first use and writes
 choose the model cache directory. Unchanged answer text reuses prepared vectors.
 Evaluation takes a JSON array of records with `prompt` (prompt ID), `guess`,
 `answer` (answer ID or `null`) and `split` (`tuning` or `held-out`).
+
+Jev is an opt-in experiment for demo packs with prepared vectors. Once a
+representative label set is ready, use the encrypted credentials through
+`with-secrets path/to/jev.enc.yaml -- COMMAND` with a `TYPESAFE_API_KEY`
+entry. Run the evaluation with `--jev-tuning` first, then with
+`--jev-held-out` and the chosen `KRAZILLION_JEV_THRESHOLD` (default 0.90).
+Set `JEV_INPUT_USD_PER_MILLION` and `JEV_OUTPUT_USD_PER_MILLION` to your
+model's token rates to estimate cost from reported usage. The evaluation
+sends the labeled guesses and their shortlisted answers to TypeSafe.
+
+To rehearse the opt-in flow with the same credentials and threshold, run
+`npm start -- --demo-pack path/to/pack.json --jev`. The built-in fixture
+and classroom packs use local spelling only.

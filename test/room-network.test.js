@@ -349,3 +349,129 @@ test('30 simultaneous players get private spelling replies from a 10,000-answer 
   assert.equal(reveal.players.filter(({ answer }) => answer.outcome === 'invalid').length, 29)
   console.log(`10k bank, 30 WebSocket clients: p95 ${latencies.sort((a, b) => a - b)[28].toFixed(1)} ms`)
 })
+
+test('semantic matching bypasses built-in packs even when configured', async (t) => {
+  const { packs } = await import('../src/packs.js')
+  for (const pack of [packs.fixture, packs.classroom]) {
+    let called = false
+    const { app, port } = await startServer({ pack, semantic: { retrieve: () => { called = true } } })
+    try {
+      const { host, code } = await createRoom(port)
+      const ada = await join(port, code, 'Ada', '🐙')
+      await join(port, code, 'Bo', '🐠')
+      host.send({ type: 'start' })
+      await ada.next(snapshot((view) => view.phase === 'answer'))
+      ada.send({ type: 'submit', round: 0, text: 'far away guess', attempt: 1 })
+      assert.equal((await ada.next(ofType('feedback'))).reason, 'unknown')
+      assert.equal(called, false)
+      assert.equal(app.suggestionStats, undefined)
+    } finally {
+      await app.close()
+    }
+  }
+})
+
+test('semantic replies are private and discarded on editing, retry, reconnect and the buzzer', async (t) => {
+  const { largePack } = await import('./fixtures/large-pack.js')
+  const calls = []
+  const semantic = {
+    retrieve: async () => ['specimen-0'],
+    choose: (request) => new Promise((resolve) => calls.push({ request, resolve })),
+  }
+  const { app, port } = await startServer({ demoPack: largePack(3), semantic, answerMs: 800 })
+  t.after(() => app.close())
+  const { host, code } = await createRoom(port)
+  let ada = await join(port, code, 'Ada', '🐙')
+  const bo = await join(port, code, 'Bo', '🐠')
+  host.send({ type: 'start' })
+  await ada.next(snapshot((view) => view.phase === 'answer'))
+  const submit = (client, text, attempt) => {
+    client.send({ type: 'submit', round: 0, text, attempt })
+    return client.next(ofType('feedback'))
+  }
+  assert.equal((await submit(ada, 'Mooon', 1)).suggestion, 'Moon Jelly')
+  assert.equal(app.suggestionStats.requests, 0)
+  assert.equal((await submit(ada, 'round jellyfish', 2)).suggestion, undefined)
+  assert.deepEqual(calls[0].request.candidates.map(({ id }) => id), ['specimen-0'])
+  const answer = { id: 'specimen-0', probability: 0.95 }
+  calls[0].resolve(answer)
+  assert.deepEqual(await ada.next(ofType('suggestion')), { type: 'suggestion', round: 0, attempt: 2, name: 'Moon Jelly' })
+
+  await submit(ada, 'another jellyfish clue', 3)
+  ada.send({ type: 'draft', round: 0, text: 'edited clue' })
+  await submit(ada, 'a third jellyfish clue', 4)
+  calls[1].resolve(answer)
+  // A fresh rejected submit supersedes the last request even without a draft edit.
+  await submit(ada, 'new clue', 5)
+  calls[2].resolve(answer)
+
+  const oldAda = ada
+  ada = await connect(port)
+  ada.send({ type: 'resume', code, token: oldAda.token })
+  await ada.next(ofType('welcome'))
+  calls[3].resolve(answer)
+  await submit(ada, 'buzzer clue', 6)
+  await host.next(snapshot((view) => view.phase === 'reveal'))
+  calls[4].resolve(answer)
+  await sleep(30)
+  assert.equal(oldAda.log.filter(ofType('suggestion')).length, 1)
+  assert.equal(ada.log.some(ofType('suggestion')), false)
+  assert.equal(host.log.some(ofType('suggestion')), false)
+  assert.equal(bo.log.some(ofType('suggestion')), false)
+  assert.equal(app.rooms.get(code).room.players.values().next().value.points, 0)
+})
+
+test('30 demo clients can keep playing through slow, failed and saturated semantic lookups', async (t) => {
+  const { largePack } = await import('./fixtures/large-pack.js')
+  const { creatures } = await import('../src/creatures.js')
+  const semantic = {
+    timeoutMs: 100,
+    retrieve: async () => ['specimen-0', 'specimen-1'],
+    async choose({ guess, candidates, signal }) {
+      assert.deepEqual(candidates.map(({ id }) => id), ['specimen-0', 'specimen-1'])
+      if (guess.endsWith('0')) return { id: 'specimen-0', probability: 0.95 }
+      if (guess.endsWith('1')) throw new Error('Test outage')
+      if (guess.endsWith('2')) return { id: 'specimen-2', probability: 1 } // outside shortlist
+      if (guess.endsWith('3')) return { id: 'specimen-0', probability: 0.89 }
+      if (guess.endsWith('4')) return { id: 'no_match', probability: 1 }
+      await sleep(500, null, { signal })
+    },
+  }
+  const choose = semantic.choose
+  let unblock
+  const gate = new Promise((resolve) => { unblock = resolve })
+  semantic.choose = async (request) => {
+    await gate
+    return choose(request)
+  }
+  const { app, port } = await startServer({ demoPack: largePack(), semantic, answerMs: 1_000 })
+  t.after(() => app.close())
+  const { host, code } = await createRoom(port)
+  const players = await Promise.all(creatures.slice(0, 30).map((icon, i) => join(port, code, `Player ${i}`, icon)))
+  host.send({ type: 'start' })
+  await Promise.all(players.map((player) => player.next(snapshot((view) => view.phase === 'answer'))))
+  // Release remote calls only after feedback, so saturation is deterministic.
+  let latencies
+  try {
+    // Capture feedback timing on the same clock, including socket delivery.
+    latencies = await Promise.all(players.map(async (player, i) => {
+      const started = performance.now()
+      player.send({ type: 'submit', round: 0, text: `description ${i}`, attempt: 1 })
+      await player.next(ofType('feedback'))
+      return performance.now() - started
+    }))
+  } finally {
+    unblock()
+  }
+  const winner = await players[0].next(ofType('suggestion'))
+  players[0].send({ type: 'submit', round: 0, text: winner.name, attempt: 2 })
+  assert.equal((await players[0].next(ofType('feedback'))).points, 60)
+  const revealed = await host.next(snapshot((view) => view.phase === 'reveal'))
+  assert.equal(revealed.players.filter(({ depth }) => depth === 600).length, 1)
+  assert.equal(revealed.players.filter(({ depth }) => depth === 0).length, 29)
+  assert.equal(players.flatMap(({ log }) => log.filter(ofType('suggestion'))).length, 1)
+  assert(app.suggestionStats.skipped > 0)
+  assert(app.suggestionStats.failed > 0)
+  assert(app.suggestionStats.timedOut > 0)
+  console.log(`10k semantic rehearsal with fake adapter: p95 retry ${latencies.sort((a, b) => a - b)[28].toFixed(1)} ms ${JSON.stringify(app.suggestionStats)}`)
+})

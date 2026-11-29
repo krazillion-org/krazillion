@@ -19,3 +19,24 @@ the actual worker against the 10,000-entry synthetic bank. The largest of
 three smoke-test retrieval times was 17.7 ms. The labeled synthetic examples
 exercise the command. Representative quality measurement needs a sourced
 bank and held-out guesses.
+
+## 2026-11-28 · Multiplayer and opt-in Jev
+
+All 43 Node tests and four Chrome tests passed. The automated classroom rehearsal scored all 30
+players as expected across seven rounds. In Chrome, one host and two player
+sessions finished at the expected 1,300 m and 900 m depths. A separate Chrome
+check with 30 concurrent sockets measured a 33.3 ms p95 for local spelling
+against the synthetic 10,000-answer prompt.
+
+The semantic load test used a fake provider and the same 10,000-answer pack.
+It measured 1.6 ms p95 for immediate retry feedback. Of 30 concurrent attempts,
+eight reached the provider, 22 skipped at capacity, three timed out and one
+returned an error. One player confirmed a suggestion for 600 m and the other
+29 scored zero. Network tests verified spelling bypass, private delivery,
+suppression after edit, retry, reconnect and the deadline, and zero semantic
+calls for both built-in packs. The real worker and synthetic queries were
+checked separately from this fake-provider rehearsal.
+
+Live Jev quality, latency and costs are pending a sourced demo bank, labeled
+guesses and TypeSafe credentials. The evaluator can sweep thresholds on the
+tuning split, check the chosen threshold on held-out guesses and report usage.

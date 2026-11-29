@@ -11,7 +11,8 @@
 //   { type: 'welcome', role, code, token }  once per bound connection
 //   { type: 'left' } | { type: 'closed' }   then the server closes the socket with code 4001
 //   { type: 'snapshot', ... }               role-scoped state, see hostView / playerView
-//   { type: 'feedback', round, accepted, reason?, name?, tier?, points? }  sender only
+//   { type: 'feedback', round, attempt?, accepted, reason?, name?, tier?, points?, suggestion? }  sender only
+//   { type: 'suggestion', round, attempt, name }   delayed semantic suggestion, sender only
 //   { type: 'error', error, command }       sender only
 
 import { randomBytes, randomUUID } from 'node:crypto'
@@ -22,6 +23,10 @@ import { fileURLToPath } from 'node:url'
 import sirv from 'sirv'
 import { WebSocketServer } from 'ws'
 import { creatures } from '../src/creatures.js'
+import { loadVectors } from './embeddings.js'
+import { createJev, jevThreshold } from './jev.js'
+import { createSemanticSuggestions } from './semantic-suggestions.js'
+import { startShortlist } from './shortlist-client.js'
 import { loadDemoPack, prepareRounds, validateDemoPack } from './demo-pack.js'
 import { packs } from '../src/packs.js'
 import {
@@ -104,8 +109,9 @@ function playerView(entry, playerId) {
   return { ...roundView(room), role: 'player', you }
 }
 
-export function createAppServer({ pack = packs.fixture, demoPack, previewMs, answerMs, distDir } = {}) {
+export function createAppServer({ pack = packs.fixture, demoPack, semantic, previewMs, answerMs, distDir } = {}) {
   const rounds = prepareRounds(demoPack ? validateDemoPack(demoPack).prompts : pack)
+  const semantics = demoPack && semantic && createSemanticSuggestions(demoPack, semantic)
   const rooms = new Map()
   const dist = distDir ?? fileURLToPath(new URL('../dist', import.meta.url))
   // Pages must be rechecked on every load, or a browser keeps showing an old
@@ -158,6 +164,7 @@ export function createAppServer({ pack = packs.fixture, demoPack, previewMs, ans
   // Attach a socket to a seat, closing any connection it replaces.
   function bind(seat, socket) {
     if (seat.socket && seat.socket !== socket) seat.socket.close(REPLACED, 'Replaced by a newer connection')
+    seat.attempt = null
     seat.socket = socket
   }
 
@@ -272,11 +279,22 @@ export function createAppServer({ pack = packs.fixture, demoPack, previewMs, ans
     if (message.type === 'draft') outcome = draft(room, playerId, message.round, text, at)
     if (message.type === 'submit') outcome = submit(room, playerId, message.round, text, at)
 
+    const seat = entry.seats.get(playerId)
+    if (outcome.ok && (message.type === 'draft' || message.type === 'submit')) seat.attempt = null
     if (outcome.grade) {
       const { accepted, reason, name, tier, points } = outcome.grade
       const attempt = Number.isSafeInteger(message.attempt) ? message.attempt : undefined
       const suggestion = reason === 'unknown' ? room.rounds[room.round].suggestSpelling(text)?.name : undefined
       send(socket, { type: 'feedback', round: message.round, attempt, accepted, reason, name, tier, points, suggestion })
+      if (semantics && reason === 'unknown' && !suggestion && attempt !== undefined) {
+        const current = { round: message.round, attempt }
+        seat.attempt = current
+        void semantics.suggest(room.rounds[room.round].id, text).then((name) => {
+          if (!name || seat.attempt !== current || seat.socket !== socket || room.phase !== 'answer'
+              || room.round !== current.round || now() >= room.answerDeadline || room.players.get(playerId)?.locked) return
+          send(socket, { type: 'suggestion', ...current, name })
+        })
+      }
     }
     // Keystrokes and rejected guesses stay private. They broadcast only if the
     // command tripped an elapsed deadline first.
@@ -306,6 +324,7 @@ export function createAppServer({ pack = packs.fixture, demoPack, previewMs, ans
       if (!entry || entry.closed) return
       const seat = role === 'host' ? entry.host : entry.seats.get(playerId)
       if (seat.socket !== socket) return // already replaced by a resume
+      seat.attempt = null
       seat.socket = null
       if (role === 'player') send(entry.host.socket, { type: 'snapshot', ...hostView(entry) })
     })
@@ -314,6 +333,7 @@ export function createAppServer({ pack = packs.fixture, demoPack, previewMs, ans
   return {
     http,
     rooms,
+    suggestionStats: semantics?.stats,
     listen(port = 0, host) {
       return new Promise((resolve) => http.listen(port, host, () => resolve(http.address().port)))
     },
@@ -340,7 +360,23 @@ if (process.argv[1] === fileURLToPath(import.meta.url)) {
     console.error(`Unknown pack "${packName}". Choose one of: ${Object.keys(packs).join(', ')}.`)
     process.exit(1)
   }
-  const app = createAppServer({ pack: packs[packName], demoPack })
+  let semantic
+  let shortlist
+  if (process.argv.includes('--jev')) {
+    if (!demoPack || !process.env.TYPESAFE_API_KEY) {
+      console.warn('Jev requires --demo-pack and TYPESAFE_API_KEY. Using local spelling.')
+    } else {
+      try {
+        const threshold = jevThreshold(process.env.KRAZILLION_JEV_THRESHOLD)
+        shortlist = startShortlist(demoPack, loadVectors(process.argv[demoFlag + 1], demoPack))
+        shortlist.ready.catch((error) => console.warn(`Shortlist worker unavailable: ${error.message}. Using local spelling.`))
+        semantic = { retrieve: shortlist.retrieve, threshold, choose: createJev({ apiKey: process.env.TYPESAFE_API_KEY }) }
+      } catch (error) {
+        console.warn(`Cannot load suggestions: ${error.message}. Run npm run prepare:suggestions for this pack. Using local spelling.`)
+      }
+    }
+  }
+  const app = createAppServer({ pack: packs[packName], demoPack, semantic })
   const port = await app.listen(Number(process.env.PORT ?? 3000))
   console.log(`Krazillion is running at http://localhost:${port} with the ${demoPack?.id ?? packName} pack (${(demoPack?.prompts ?? packs[packName]).length} prompts)`)
   // Phones join through the host page's link, so open it with an address they can reach.
