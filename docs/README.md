@@ -16,7 +16,7 @@ Read in this order: the [status page](status.md) for what's true now and who own
 ## Current files
 
 - Handoffs: [to Milan, 2026-11-25](handoffs/2026-11-25-to-milan.md) · [to Jason, 2026-11-26](handoffs/2026-11-26-to-jason.md) (newest)
-- Plans: [solo loop](plans/solo-loop.md) (done) · [visual polish](plans/visual-polish.md) (done) · [multiplayer implementation](plans/multiplayer-implementation.md) (done)
+- Plans: [solo loop](plans/solo-loop.md) (done) · [visual polish](plans/visual-polish.md) (done) · [multiplayer implementation](plans/multiplayer-implementation.md) (done) · [close-answer suggestions](plans/close-answer-suggestions.md) (proposed)
 - Evidence: [solo game](evidence/solo.md) · [multiplayer](evidence/multiplayer.md)
 - Reference: [Krillion Daily Dive notes](reference/reference-game.md)
 - Course: [initial proposal](course/proposal-draft.md)
