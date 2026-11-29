@@ -1,6 +1,6 @@
 # Close-answer suggestions for large multiplayer packs
 
-**Status — Stages 1–2 implemented.** Build for demo prompts with thousands of distinct accepted answers. Use 10,000 answers in one prompt and 30 simultaneous players as the engineering benchmark. The existing three- and seven-round packs are regression fixtures. They make zero Jev calls, even when a key is configured.
+**Status — Stages 1–3 implemented.** Build for demo prompts with thousands of distinct accepted answers. Use 10,000 answers in one prompt and 30 simultaneous players as the engineering benchmark. The existing three- and seven-round packs are regression fixtures. They make zero Jev calls, even when a key is configured.
 
 The first playable milestone is local spelling correction. An exact answer or approved alias scores immediately. An unmistakable typo earns a private **Use [answer]** button. Tapping submits that answer for its preset depth. Later, Jev can offer the same button for a guess that identifies an answer in different words. The player can always keep guessing while time remains.
 

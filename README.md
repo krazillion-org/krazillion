@@ -73,3 +73,16 @@ or `deep-cut`. Ambiguous normalized names and aliases fail startup.
 The multiplayer server privately suggests a unique one-edit spelling correction
 after Dive. The player confirms it with **Use [answer]**. The buzzer grades
 the saved draft against the exact answer bank.
+
+Prepare and evaluate a shortlist for a demo pack with:
+
+```sh
+npm run prepare:suggestions -- path/to/pack.json
+npm run eval:suggestions -- path/to/pack.json path/to/labels.json
+```
+
+Preparation downloads the pinned MiniLM model on first use and writes
+`pack.json.suggestions.bin` beside the pack. Set `KRAZILLION_MODEL_CACHE` to
+choose the model cache directory. Unchanged answer text reuses prepared vectors.
+Evaluation takes a JSON array of records with `prompt` (prompt ID), `guess`,
+`answer` (answer ID or `null`) and `split` (`tuning` or `held-out`).
