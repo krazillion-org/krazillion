@@ -2,16 +2,17 @@
 // Every function takes the current monotonic time so a test can play a whole
 // game without sleeping. The server owns one mutable room object per code.
 
-import { ANSWER_MS, PREVIEW_MS, buildAnswerIndex, depthForPoints, gradeAnswer } from '../src/game.js'
+import { ANSWER_MS, PREVIEW_MS, depthForPoints, gradeAnswer } from '../src/game.js'
+
+import { prepareRounds } from './demo-pack.js'
 
 export const MIN_PLAYERS = 2
 export const PODIUM_RANKS = 3
 
-export function createRoom({ code, pack, previewMs = PREVIEW_MS, answerMs = ANSWER_MS }) {
-  if (pack.length === 0) throw new Error('A room needs at least one prompt.')
+export function createRoom({ code, pack, rounds = prepareRounds(pack), previewMs = PREVIEW_MS, answerMs = ANSWER_MS }) {
   return {
     code,
-    rounds: pack.map((prompt) => ({ text: prompt.text, answers: buildAnswerIndex(prompt) })),
+    rounds,
     previewMs,
     answerMs,
     phase: 'lobby',

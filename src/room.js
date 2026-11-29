@@ -27,6 +27,7 @@ const screens = {
 const answerForm = byId('answer-form')
 const answerInput = byId('answer')
 const answerSubmit = byId('answer-submit')
+const suggestionButton = byId('answer-suggestion')
 const answerFeedback = byId('answer-feedback')
 const joinForm = byId('join-form')
 const joinFeedback = byId('join-feedback')
@@ -40,6 +41,7 @@ let retries = 0
 let reconnecting = false
 let pendingJoin = null
 let lastSubmitted = ''
+let attempt = 0
 let shownScreen = null
 let shownRound = null // `${phase}:${round}` last rendered, for focus and draft restore
 let frame = null
@@ -90,6 +92,7 @@ function connect() {
   })
   socket.addEventListener('message', (event) => receive(JSON.parse(event.data)))
   socket.addEventListener('close', (event) => {
+    clearSuggestion()
     if (ended || event.code === ENDED) return
     if (event.code === REPLACED) {
       showError('This seat was opened in another tab. Keep playing there.')
@@ -121,7 +124,10 @@ function receive(message) {
     if (reconnecting) syncDraftAfterReconnect()
     reconnecting = false
   } else if (message.type === 'feedback') {
-    showAnswerFeedback(message)
+    if (activeAttempt(message)) {
+      showAnswerFeedback(message)
+      showSuggestion(message.suggestion)
+    }
   } else if (message.type === 'error') {
     handleError(message)
   } else if (message.type === 'room') {
@@ -368,6 +374,7 @@ function renderPlayerRound() {
   const answering = view.phase === 'answer' && !you.locked
   const enteringRound = shownRound !== `${view.phase}:${view.round}`
   answerForm.hidden = !answering
+  if (!answering || enteringRound) clearSuggestion()
   if (answering && enteringRound) {
     // Restore the saved draft on entry or reload; never overwrite while typing.
     answerInput.value = you.draft
@@ -388,6 +395,27 @@ function renderPlayerRound() {
 
 // Player results carry the raw input; reuse the host's labelling.
 const resultAsAnswer = (result) => (result.outcome === 'invalid' ? { ...result, text: result.input } : result)
+
+function clearSuggestion() {
+  attempt++
+  suggestionButton.hidden = true
+  suggestionButton.textContent = ''
+  delete suggestionButton.dataset.answer
+}
+
+function activeAttempt(message) {
+  return socket?.readyState === WebSocket.OPEN && view?.phase === 'answer'
+    && !view.you.locked && message.round === view.round && message.attempt === attempt
+    && performance.now() + clockOffset < view.answerDeadline
+}
+
+function showSuggestion(answer) {
+  if (!answer) return
+  suggestionButton.dataset.answer = answer
+  suggestionButton.textContent = `Use ${answer}`
+  suggestionButton.hidden = false
+  answerFeedback.textContent = 'Did you mean the suggested answer?'
+}
 
 function showAnswerFeedback(message) {
   if (message.accepted) return
@@ -512,6 +540,7 @@ byId('join-code').addEventListener('input', (event) => {
 setInterval(peek, PEEK_EVERY)
 
 answerInput.addEventListener('input', () => {
+  clearSuggestion()
   answerInput.removeAttribute('aria-invalid')
   answerFeedback.textContent = ''
   if (view?.phase === 'answer') send({ type: 'draft', round: view.round, text: answerInput.value })
@@ -519,9 +548,20 @@ answerInput.addEventListener('input', () => {
 
 answerForm.addEventListener('submit', (event) => {
   event.preventDefault()
-  if (answerSubmit.disabled || view?.phase !== 'answer') return
-  lastSubmitted = answerInput.value
-  send({ type: 'submit', round: view.round, text: answerInput.value })
+  submitGuess(answerInput.value)
+})
+
+function submitGuess(text) {
+  if (answerSubmit.disabled || view?.phase !== 'answer' || view.you.locked) return
+  clearSuggestion()
+  lastSubmitted = text
+  send({ type: 'submit', round: view.round, text, attempt })
+}
+
+suggestionButton.addEventListener('click', () => {
+  if (!suggestionButton.hidden && activeAttempt({ round: view.round, attempt })) {
+    submitGuess(suggestionButton.dataset.answer)
+  }
 })
 
 byId('start').addEventListener('click', () => send({ type: 'start' }))

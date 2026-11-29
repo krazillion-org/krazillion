@@ -72,7 +72,13 @@ test('one host and two phones play the fixture to 1,300 m and 900 m', async ({ b
     for (const phone of [ada, bo]) await expect(answerField(phone)).toBeVisible({ timeout: 6_000 })
     await submitAnswer(ada, 'Pluto')
     await expect(ada.getByText('“Pluto” isn’t on the list. Try another.')).toBeVisible()
-    await submitAnswer(ada, 'Mars')
+    await submitAnswer(ada, 'Mras')
+    const correction = ada.getByRole('button', { name: 'Use Mars', exact: true })
+    await expect(correction).toBeVisible()
+    await expect(answerField(ada)).toHaveValue('Mras')
+    assertPrivate(['Mras', 'Mars'])
+    expect(frames.bo.join('')).not.toContain('Mars')
+    await correction.click()
     await expect(ada.getByText('Locked in: Mars')).toBeVisible()
     await answerField(bo).fill('Ven') // Bo is still typing
 

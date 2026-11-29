@@ -22,6 +22,7 @@ import { fileURLToPath } from 'node:url'
 import sirv from 'sirv'
 import { WebSocketServer } from 'ws'
 import { creatures } from '../src/creatures.js'
+import { loadDemoPack, prepareRounds, validateDemoPack } from './demo-pack.js'
 import { packs } from '../src/packs.js'
 import {
   addPlayer, advance, createRoom, depthOf, draft, nextDeadline, reconcile, removePlayer, standings, start,
@@ -103,7 +104,8 @@ function playerView(entry, playerId) {
   return { ...roundView(room), role: 'player', you }
 }
 
-export function createAppServer({ pack = packs.fixture, previewMs, answerMs, distDir } = {}) {
+export function createAppServer({ pack = packs.fixture, demoPack, previewMs, answerMs, distDir } = {}) {
+  const rounds = prepareRounds(demoPack ? validateDemoPack(demoPack).prompts : pack)
   const rooms = new Map()
   const dist = distDir ?? fileURLToPath(new URL('../dist', import.meta.url))
   // Pages must be rechecked on every load, or a browser keeps showing an old
@@ -179,7 +181,7 @@ export function createAppServer({ pack = packs.fixture, previewMs, answerMs, dis
     if (message.type === 'create') {
       const code = newCode()
       const entry = {
-        room: createRoom({ code, pack, previewMs, answerMs }),
+        room: createRoom({ code, rounds, previewMs, answerMs }),
         host: { token: token(), socket: null },
         seats: new Map(),
         timer: null,
@@ -238,6 +240,7 @@ export function createAppServer({ pack = packs.fixture, previewMs, answerMs, dis
     const phaseBefore = room.phase
     const at = now()
 
+    if ((role === 'host' ? entry.host : entry.seats.get(playerId))?.socket !== socket) return { error: 'stale' }
     if (['create', 'join', 'resume', 'peek'].includes(message.type)) return { error: 'already-joined' }
     const hostOnly = ['start', 'advance', 'close'].includes(message.type)
     const playerOnly = ['draft', 'submit', 'leave'].includes(message.type)
@@ -271,7 +274,9 @@ export function createAppServer({ pack = packs.fixture, previewMs, answerMs, dis
 
     if (outcome.grade) {
       const { accepted, reason, name, tier, points } = outcome.grade
-      send(socket, { type: 'feedback', round: message.round, accepted, reason, name, tier, points })
+      const attempt = Number.isSafeInteger(message.attempt) ? message.attempt : undefined
+      const suggestion = reason === 'unknown' ? room.rounds[room.round].suggestSpelling(text)?.name : undefined
+      send(socket, { type: 'feedback', round: message.round, attempt, accepted, reason, name, tier, points, suggestion })
     }
     // Keystrokes and rejected guesses stay private. They broadcast only if the
     // command tripped an elapsed deadline first.
@@ -326,13 +331,18 @@ if (process.argv[1] === fileURLToPath(import.meta.url)) {
   // three-round fixture. PORT=0 picks a free port.
   const flag = process.argv.indexOf('--pack')
   const packName = flag === -1 ? 'fixture' : process.argv[flag + 1]
-  if (!Object.hasOwn(packs, packName)) {
+  const demoFlag = process.argv.indexOf('--demo-pack')
+  if (demoFlag !== -1 && (!process.argv[demoFlag + 1] || flag !== -1)) {
+    throw new Error('Use --demo-pack <file> by itself.')
+  }
+  const demoPack = demoFlag === -1 ? undefined : loadDemoPack(process.argv[demoFlag + 1])
+  if (!demoPack && !Object.hasOwn(packs, packName)) {
     console.error(`Unknown pack "${packName}". Choose one of: ${Object.keys(packs).join(', ')}.`)
     process.exit(1)
   }
-  const app = createAppServer({ pack: packs[packName] })
+  const app = createAppServer({ pack: packs[packName], demoPack })
   const port = await app.listen(Number(process.env.PORT ?? 3000))
-  console.log(`Krazillion is running at http://localhost:${port} with the ${packName} pack (${packs[packName].length} prompts)`)
+  console.log(`Krazillion is running at http://localhost:${port} with the ${demoPack?.id ?? packName} pack (${(demoPack?.prompts ?? packs[packName]).length} prompts)`)
   // Phones join through the host page's link, so open it with an address they can reach.
   const lan = Object.values(networkInterfaces()).flat()
     .filter((address) => address?.family === 'IPv4' && !address.internal)

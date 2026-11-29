@@ -323,3 +323,29 @@ test('pages are revalidated on every load while hashed assets cache for good', a
   const asset = await fetch(`http://127.0.0.1:${port}/assets/room-abc123.js`)
   assert.equal(asset.headers.get('cache-control'), 'public, max-age=31536000, immutable')
 })
+
+test('30 simultaneous players get private spelling replies from a 10,000-answer bank', async (t) => {
+  const { largePack } = await import('./fixtures/large-pack.js')
+  const { creatures } = await import('../src/creatures.js')
+  const demoPack = largePack()
+  const { app, port } = await startServer({ demoPack, answerMs: 1_500 })
+  t.after(() => app.close())
+  const { host, code } = await createRoom(port)
+  const players = await Promise.all(creatures.slice(0, 30).map((icon, i) => join(port, code, `Player ${i}`, icon)))
+  host.send({ type: 'start' })
+  await Promise.all(players.map((player) => player.next(snapshot((view) => view.phase === 'answer'))))
+  const latencies = await Promise.all(players.map(async (player, i) => {
+    const original = demoPack.prompts[0].answers[i + 100].name
+    const started = performance.now()
+    player.send({ type: 'submit', round: 0, text: `X${original.slice(1)}` })
+    assert.equal((await player.next(ofType('feedback'))).suggestion, original)
+    return performance.now() - started
+  }))
+  assert.equal(host.log.some(ofType('feedback')), false)
+  players[0].send({ type: 'submit', round: 0, text: demoPack.prompts[0].answers[100].name })
+  assert.equal((await players[0].next(ofType('feedback'))).accepted, true)
+  const reveal = await host.next(snapshot((view) => view.phase === 'reveal'))
+  assert.equal(reveal.players.filter(({ depth }) => depth === 100).length, 1)
+  assert.equal(reveal.players.filter(({ answer }) => answer.outcome === 'invalid').length, 29)
+  console.log(`10k bank, 30 WebSocket clients: p95 ${latencies.sort((a, b) => a - b)[28].toFixed(1)} ms`)
+})

@@ -60,3 +60,16 @@ For UI work you can keep `npm start` running and use `npm run dev` in a second t
 
   The report has labelled screenshots of the live host chart, both phones at that moment, the buzzer reveal and the final standings, plus a table of expected and observed totals for each round. To use an installed Google Chrome instead of downloading Chromium, set `PLAYWRIGHT_CHANNEL=chrome`. Reports and traces go to the ignored `playwright-report/` and `test-results/` folders.
 - `npm run test:classroom` rehearses the class demo at normal timings in under a minute. It starts the real server with the classroom pack, connects one host and 30 scripted players over WebSockets, and plays all seven prompts. One round closes at the buzzer, one player disconnects across that deadline, and the host reloads during a reveal. The script prints each player's expected and observed rank and depth, and exits with a failure on any mismatch.
+
+### Large multiplayer packs
+
+Run `npm run build` and then `npm start -- --demo-pack path/to/pack.json`.
+The file contains `id`, a positive integer `version` and a `prompts` array.
+Each prompt has an `id`, `text`, `source` and `answers`. Answers have an
+`id`, `name`, `aliases` array, `tier` and optional `description`.
+Use stable lowercase IDs and one of `plankton`, `schooler`, `rare`
+or `deep-cut`. Ambiguous normalized names and aliases fail startup.
+
+The multiplayer server privately suggests a unique one-edit spelling correction
+after Dive. The player confirms it with **Use [answer]**. The buzzer grades
+the saved draft against the exact answer bank.
