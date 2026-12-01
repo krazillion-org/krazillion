@@ -181,7 +181,10 @@ const joinErrors = {
 }
 
 function handleError({ error, command }) {
-  if (command === 'resume') {
+  if (command === 'create' && error === 'server-busy') {
+    ended = true // the server keeps this socket open; don't create again on a drop
+    showError('Too many rooms are open right now. Try again in a few minutes.', '/room.html?host', 'Try again')
+  } else if (command === 'resume') {
     saveSeat(null)
     if (mode === 'host') {
       showError('That room has ended. The server may have restarted.', '/room.html?host', 'Host a new room')

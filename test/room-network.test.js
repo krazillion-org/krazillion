@@ -304,6 +304,93 @@ test('the host can close the room from the lobby but not mid-game', async (t) =>
   for (const client of [busy.host, p1, p2, late]) client.socket.close()
 })
 
+// Poll the server's room table instead of guessing how long a sweep takes.
+async function until(check, label, timeout = 2_000) {
+  for (const start = Date.now(); !check(); await sleep(10)) {
+    if (Date.now() - start > timeout) throw new Error(`Timed out waiting until ${label}`)
+  }
+}
+
+test('a full server refuses new rooms until one closes or is reclaimed', async (t) => {
+  const { app, port } = await startServer({ maxRooms: 2 })
+  t.after(() => app.close())
+  const first = await createRoom(port)
+  const second = await createRoom(port)
+
+  const third = await connect(port)
+  third.send({ type: 'create' })
+  assert.deepEqual(await third.next(ofType('error')), { type: 'error', error: 'server-busy', command: 'create' })
+  third.send({ type: 'start' })
+  assert.equal((await third.next(ofType('error'))).error, 'not-joined', 'a refused create binds nothing')
+  assert.equal(app.rooms.size, 2)
+
+  first.host.send({ type: 'close' })
+  await first.host.next(ofType('closed'))
+  third.send({ type: 'create' })
+  await third.next(ofType('welcome'), 'a freed slot')
+  for (const client of [second.host, third]) client.socket.close()
+
+  // A full server first reclaims abandoned rooms instead of waiting for its next sweep.
+  const quiet = await startServer({ maxRooms: 1, emptyRoomMs: 50, sweepMs: 60 * 60_000 })
+  t.after(() => quiet.app.close())
+  const abandoned = await createRoom(quiet.port)
+  abandoned.host.socket.close()
+  await sleep(100)
+  const next = await createRoom(quiet.port)
+  assert.deepEqual([...quiet.app.rooms.keys()], [next.code])
+  next.host.socket.close()
+})
+
+test('a room nobody is connected to closes after the empty limit', async (t) => {
+  const { app, port } = await startServer({ emptyRoomMs: 200, sweepMs: 20 })
+  t.after(() => app.close())
+  const { host, code, token } = await createRoom(port)
+  const ada = await join(port, code, 'Ada', '🐙')
+
+  // One connected seat, host or player, keeps the room.
+  host.socket.close()
+  await sleep(400)
+  assert.equal(app.rooms.has(code), true, 'a connected player keeps the room')
+
+  // A reconnect within the limit restarts the clock.
+  ada.socket.close()
+  await sleep(100)
+  const back = await connect(port)
+  back.send({ type: 'resume', code, token })
+  await back.next(ofType('welcome'), 'host resume')
+  back.socket.close()
+  await sleep(150)
+  assert.equal(app.rooms.has(code), true, 'the clock restarted at the last disconnect')
+
+  await until(() => !app.rooms.has(code), 'the empty room closes')
+  const late = await connect(port)
+  late.send({ type: 'resume', code, token })
+  assert.equal((await late.next(ofType('error'))).error, 'no-such-room')
+  late.socket.close()
+})
+
+test('a room with no commands for the idle limit closes for everyone still connected', async (t) => {
+  const { app, port } = await startServer({ idleRoomMs: 300, sweepMs: 20 })
+  t.after(() => app.close())
+  const { host, code } = await createRoom(port)
+  const ada = await join(port, code, 'Ada', '🐙')
+  const closings = [host, ada].map((client) => once(client.socket, 'close'))
+
+  // Any command, even a refused one, counts as activity.
+  await sleep(200)
+  host.send({ type: 'advance', round: 0 })
+  await host.next(ofType('error'))
+  await sleep(200)
+  assert.equal(app.rooms.has(code), true, 'activity at 200 ms keeps the room past 300 ms')
+
+  for (const [index, client] of [host, ada].entries()) {
+    await client.next(ofType('closed'), 'idle close', 2_000)
+    const [closeCode] = await closings[index]
+    assert.equal(closeCode, 4001)
+  }
+  assert.equal(app.rooms.has(code), false)
+})
+
 test('pages are revalidated on every load while hashed assets cache for good', async (t) => {
   const { mkdtemp, mkdir, writeFile, rm } = await import('node:fs/promises')
   const { tmpdir } = await import('node:os')
