@@ -14,6 +14,9 @@
 //   { type: 'feedback', round, attempt?, accepted, reason?, name?, tier?, points?, suggestion? }  sender only
 //   { type: 'suggestion', round, attempt, name }   delayed semantic suggestion, sender only
 //   { type: 'error', error, command }       sender only
+//
+// A public server caps how many rooms exist at once, and closes rooms nobody
+// has been connected to for a while or that have had no commands for longer.
 
 import { randomBytes, randomUUID } from 'node:crypto'
 import { existsSync } from 'node:fs'
@@ -39,6 +42,7 @@ const MAX_NAME = 24
 const MAX_TEXT = 200
 const REPLACED = 4000 // close code sent to a connection taken over by resume
 const ENDED = 4001 // close code after a player leaves or the host closes the room
+const MINUTE = 60_000
 
 const now = () => performance.now()
 const token = () => randomBytes(18).toString('base64url')
@@ -109,7 +113,13 @@ function playerView(entry, playerId) {
   return { ...roundView(room), role: 'player', you }
 }
 
-export function createAppServer({ pack = packs.fixture, demoPack, semantic, previewMs, answerMs, distDir } = {}) {
+export function createAppServer({
+  pack = packs.fixture, demoPack, semantic, previewMs, answerMs, distDir,
+  maxRooms = 200, // `create` fails with server-busy beyond this
+  emptyRoomMs = 30 * MINUTE, // close a room after this long with no one connected
+  idleRoomMs = 120 * MINUTE, // close a room after this long with no commands
+  sweepMs = MINUTE, // how often to look for rooms to close
+} = {}) {
   const rounds = prepareRounds(demoPack ? validateDemoPack(demoPack).prompts : pack)
   const semantics = demoPack && semantic && createSemanticSuggestions(demoPack, semantic)
   const rooms = new Map()
@@ -179,13 +189,32 @@ export function createAppServer({ pack = packs.fixture, demoPack, semantic, prev
     }
   }
 
+  // Anyone connected keeps a room from going empty; commands keep it active.
+  const connected = (entry) => Boolean(entry.host.socket) || [...entry.seats.values()].some((seat) => seat.socket)
+  function touch(entry) {
+    entry.lastActive = entry.lastConnected = now()
+  }
+
+  function sweep() {
+    const at = now()
+    for (const entry of [...rooms.values()]) {
+      if (connected(entry)) entry.lastConnected = at
+      if (at - entry.lastConnected >= emptyRoomMs || at - entry.lastActive >= idleRoomMs) closeRoom(entry)
+    }
+  }
+  const sweeper = setInterval(sweep, sweepMs)
+  sweeper.unref()
+
   function welcome(socket, entry, role, seat) {
+    touch(entry)
     send(socket, { type: 'welcome', role, code: entry.room.code, token: seat.token })
     broadcast(entry)
   }
 
   function bindFresh(socket, message, session) {
     if (message.type === 'create') {
+      if (rooms.size >= maxRooms) sweep()
+      if (rooms.size >= maxRooms) return { error: 'server-busy' }
       const code = newCode()
       const entry = {
         room: createRoom({ code, rounds, previewMs, answerMs }),
@@ -248,6 +277,7 @@ export function createAppServer({ pack = packs.fixture, demoPack, semantic, prev
     const at = now()
 
     if ((role === 'host' ? entry.host : entry.seats.get(playerId))?.socket !== socket) return { error: 'stale' }
+    touch(entry)
     if (['create', 'join', 'resume', 'peek'].includes(message.type)) return { error: 'already-joined' }
     const hostOnly = ['start', 'advance', 'close'].includes(message.type)
     const playerOnly = ['draft', 'submit', 'leave'].includes(message.type)
@@ -326,6 +356,7 @@ export function createAppServer({ pack = packs.fixture, demoPack, semantic, prev
       if (seat.socket !== socket) return // already replaced by a resume
       seat.attempt = null
       seat.socket = null
+      entry.lastConnected = now()
       if (role === 'player') send(entry.host.socket, { type: 'snapshot', ...hostView(entry) })
     })
   })
@@ -338,6 +369,7 @@ export function createAppServer({ pack = packs.fixture, demoPack, semantic, prev
       return new Promise((resolve) => http.listen(port, host, () => resolve(http.address().port)))
     },
     close() {
+      clearInterval(sweeper)
       for (const entry of rooms.values()) clearTimeout(entry.timer)
       for (const client of wss.clients) client.terminate()
       wss.close()
