@@ -45,7 +45,7 @@ For UI work you can keep `npm start` running and use `npm run dev` in a second t
 
 ## Deploy
 
-The public server runs on [Render](https://render.com) from [`render.yaml`](render.yaml). It builds with `npm ci && npm run build`, starts the classroom pack, and redeploys whenever `main` changes. It must stay one instance because rooms live in memory, and every deploy or restart ends the rooms that are open.
+The public server is live at <https://krazillion.onrender.com>. Hosts open <https://krazillion.onrender.com/room.html?host>, and players join from the surface menu on any network. It runs on [Render](https://render.com) from [`render.yaml`](render.yaml). It builds with `npm ci && npm run build`, starts the classroom pack, and redeploys whenever `main` changes. It must stay one instance because rooms live in memory, and every deploy or restart ends the rooms that are open.
 
 First-time setup:
 
