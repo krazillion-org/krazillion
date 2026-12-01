@@ -43,6 +43,18 @@ npm run build && npm run start:classroom
 
 For UI work you can keep `npm start` running and use `npm run dev` in a second terminal. Vite forwards the `/room` socket to port 3000.
 
+## Deploy
+
+The public server runs on [Render](https://render.com) from [`render.yaml`](render.yaml). It builds with `npm ci && npm run build`, starts the classroom pack, and redeploys whenever `main` changes. It must stay one instance because rooms live in memory, and every deploy or restart ends the rooms that are open.
+
+First-time setup:
+
+1. Install the Render GitHub app on the `krazillion-org` organization with access to this repository only: <https://github.com/apps/render/installations/new>. If GitHub offers **Request** instead of **Install**, an organization owner approves the request under the organization's settings.
+2. Whoever hosts signs in to Render with GitHub and makes a **Blueprint** from this repository's `main` branch. Render reads `render.yaml` and creates the `krazillion` web service.
+3. Open `https://<service>.onrender.com/room.html?host` and check that a phone on mobile data can join with the code.
+
+The free plan sleeps after 15 minutes without traffic and takes about a minute to wake, and Render may restart it at any time. Open the site well before a demo, or switch `plan` to a paid one such as `0.5c-512mb` for that week. On demo day, set `autoDeployTrigger` to `'off'` (or turn off auto-deploy in the dashboard) so a merge can't end a live game. Demo packs and Jev need extra files and a `TYPESAFE_API_KEY` secret, so they are not deployed yet.
+
 ## Tests
 
 - `npm test` runs the Node tests in `test/`: the solo rules, the room rules, and the room protocol against a real server.
