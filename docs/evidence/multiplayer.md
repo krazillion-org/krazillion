@@ -104,3 +104,34 @@ Dated results for this workstream, oldest first. Add new entries at the end and 
   - In Chromium, a host page sent its first ping at 25.1 s and got the pong straight away.
 - Mutation check: not handling pings, and counting pings as room activity, each failed the ping test. Not terminating dead connections made the heartbeat test time out.
 - Not yet checked: a lobby left quiet for 20 minutes on the live site, which needs this merged and deployed.
+
+### 2026-12-01 · Room settings and auto-advance
+
+- Milan and Claude, on `room-settings`, following the [room settings plan](../plans/room-settings.md). Every room had played the server's startup pack in a fixed order at a fixed 25 s, and the host had to click through every reveal, so whoever ran the game couldn't play it.
+- **Settings.** In the lobby the host chooses:
+  - the pack (every built-in pack, plus a `--demo-pack`);
+  - the number of rounds (default: the pack's size, at most 10);
+  - shuffled or pack order (default shuffled);
+  - the answer time (15, 25 or 40 s);
+  - auto-advance (default on) and the reveal length (5–20 s, default 10 s).
+  
+  The server checks every value and refuses the whole change with `bad-settings` if any value is invalid. Every pack is prepared once at startup. A shuffled game draws its prompts without repeats when Start is pressed. Players see a one-line summary in their lobby.
+- **Auto-advance.** Closing a round sets a reveal deadline, and the room's existing timer opens the next round or the results when it passes.
+  - The countdown starts at the buzzer or the last lock-in, and each step is timed from the deadline it replaces, so a late wake-up doesn't stretch the game.
+  - **Pause** holds the game at reveals without touching the answer clock, and **Resume** gives a full countdown. **Next** is the existing `advance`.
+  - The host's resume command is `unpause`, because `resume` already means reconnecting to a seat.
+  - Snapshots carry the settings, `paused`, and the reveal deadline, so phones show "Next prompt in N" or "Paused by the host."
+  - A host whose tab closes no longer stalls the game.
+- Gate:
+  - `npm test` passed 60 tests: 8 new room-rule tests and 4 new network tests (settings, a hostless shuffled game, shuffle variety, and Pause/Resume/Next).
+  - `npm run test:multiplayer` passed 5 browser tests. A new settings spec changes every setting, checks the players' summary, and plays two rounds through the countdown, Pause, Resume and Next. The 1,300 m / 900 m proof now picks pack order and turns auto-advance off through the form.
+  - `npm run test:classroom` passed with 30 players and 7 of 7 rounds (46.4 s). With `--auto-advance` and 5 s reveals, all 30 players matched again with no host advances (81.4 s).
+  - In the browser pane at 1280 × 800, a paused reveal held 6 s past its 5 s length, Resume opened round 2 on its own, and the game reached results with no further clicks.
+- Mutation check: each planted bug failed at least one test. The bugs were: reveal deadlines ignored, Pause keeping the countdown, Start never shuffling, settings not validated, and the next round timed from the late wake-up instead of the deadline.
+- **Themed controls.** Milan asked for settings that fit the theme instead of plain dropdowns.
+  - Prompt order, answer time and reveal length are now rows of pixel buttons (radio groups underneath, so keyboard and screen readers still work). Rounds is a − / + stepper limited by the pack's size, and auto-advance is a switch.
+  - The pack stays a list with a themed box. Its open list is themed too in Chrome and Edge 135 and later (`appearance: base-select`), and other browsers show their usual list.
+  - At 390 px each label sits above its control, with no sideways scrolling.
+  - The browser tests now click these controls.
+  - A typo in the lobby test's copy of the fixture prompts made it fail whenever the shuffle drew the Great Lakes first. It now reads the prompts from `src/prompts.js`, and it passed 18 repeated runs.
+  - The new settings network test compared a 15 s answer window exactly, but clock times are fractional milliseconds (14,999.999… ms), so it failed in roughly half of full runs. It now rounds, and `npm test` passed 12 runs in a row.

@@ -8,22 +8,40 @@ import { prepareRounds } from './demo-pack.js'
 
 export const MIN_PLAYERS = 2
 export const PODIUM_RANKS = 3
+export const REVEAL_MS = 10_000
 
-export function createRoom({ code, pack, rounds = prepareRounds(pack), previewMs = PREVIEW_MS, answerMs = ANSWER_MS }) {
+// With autoAdvance, each reveal sets a deadline and the next round opens on
+// its own. Without it, a reveal waits for the host, as it always did.
+export function createRoom({
+  code, pack, rounds = prepareRounds(pack), previewMs = PREVIEW_MS, answerMs = ANSWER_MS,
+  revealMs = REVEAL_MS, autoAdvance = false,
+}) {
   return {
     code,
     rounds,
     previewMs,
     answerMs,
+    revealMs,
+    autoAdvance,
     phase: 'lobby',
     round: -1,
     previewDeadline: null,
     answerDeadline: null,
+    revealDeadline: null,
+    paused: false, // holds the game at reveals until the host resumes
     players: new Map(),
   }
 }
 
 const fail = (error) => ({ ok: false, error })
+
+// The host's lobby choices. Rounds are a prepared, already selected list.
+export function configure(room, { rounds, answerMs, revealMs, autoAdvance }) {
+  if (room.phase !== 'lobby') return fail('already-started')
+  if (rounds.length === 0) return fail('bad-settings')
+  Object.assign(room, { rounds, answerMs, revealMs, autoAdvance })
+  return { ok: true }
+}
 
 export function addPlayer(room, { id, name, icon }) {
   if (room.phase !== 'lobby') return fail('closed')
@@ -54,6 +72,7 @@ function openPreview(room, round, now) {
   room.round = round
   room.previewDeadline = now + room.previewMs
   room.answerDeadline = room.previewDeadline + room.answerMs
+  room.revealDeadline = null
   for (const player of room.players.values()) {
     player.draft = ''
     player.locked = false
@@ -63,6 +82,22 @@ function openPreview(room, round, now) {
 function award(player, round, result) {
   player.results[round] = result
   player.points += result.points
+}
+
+// `at` is when the round closed: the buzzer, or the last lock-in.
+function openReveal(room, at) {
+  room.phase = 'reveal'
+  room.revealDeadline = room.autoAdvance && !room.paused ? at + room.revealMs : null
+}
+
+// After a reveal: the next round's preview, or the final results.
+function nextRound(room, now) {
+  if (room.round + 1 === room.rounds.length) {
+    room.phase = 'results'
+    room.previewDeadline = room.answerDeadline = room.revealDeadline = null
+  } else {
+    openPreview(room, room.round + 1, now)
+  }
 }
 
 function closeRound(room) {
@@ -78,21 +113,29 @@ function closeRound(room) {
     }
     player.locked = true
   }
-  room.phase = 'reveal'
+  openReveal(room, room.answerDeadline)
 }
 
 // Apply any deadlines that have elapsed. Call before every command and on
-// each scheduled wake-up. Returns true when the phase changed.
+// each scheduled wake-up. A late wake-up can cross several deadlines, and each
+// step is timed from the deadline it replaces, not from the late wake-up.
+// Returns true when the phase or round changed.
 export function reconcile(room, now) {
-  const before = room.phase
-  if (room.phase === 'preview' && now >= room.previewDeadline) room.phase = 'answer'
-  if (room.phase === 'answer' && now >= room.answerDeadline) closeRound(room)
-  return room.phase !== before
+  const before = `${room.phase}:${room.round}`
+  for (;;) {
+    if (room.phase === 'preview' && now >= room.previewDeadline) room.phase = 'answer'
+    else if (room.phase === 'answer' && now >= room.answerDeadline) closeRound(room)
+    else if (room.phase === 'reveal' && room.revealDeadline !== null && now >= room.revealDeadline) {
+      nextRound(room, room.revealDeadline)
+    } else break
+  }
+  return `${room.phase}:${room.round}` !== before
 }
 
 export function nextDeadline(room) {
   if (room.phase === 'preview') return room.previewDeadline
   if (room.phase === 'answer') return room.answerDeadline
+  if (room.phase === 'reveal') return room.revealDeadline
   return null
 }
 
@@ -132,19 +175,34 @@ export function submit(room, playerId, round, text, now) {
   const { name, tier, points } = grade
   award(player, room.round, { outcome: 'accepted', via: 'submit', input: player.draft, name, tier, points })
   player.locked = true
-  if ([...room.players.values()].every((seat) => seat.locked)) room.phase = 'reveal'
+  if ([...room.players.values()].every((seat) => seat.locked)) openReveal(room, now)
   return { ok: true, grade }
 }
 
+// Next: the host skips the rest of a reveal, whether or not it auto-advances.
 export function advance(room, round, now) {
   reconcile(room, now)
   if (room.phase !== 'reveal' || round !== room.round) return fail('stale')
-  if (room.round + 1 === room.rounds.length) {
-    room.phase = 'results'
-    room.previewDeadline = room.answerDeadline = null
-  } else {
-    openPreview(room, room.round + 1, now)
-  }
+  nextRound(room, now)
+  return { ok: true }
+}
+
+// Pause holds the game at reveals; it never changes the answer clock. Pressed
+// mid-round, the game holds at that round's reveal.
+export function pause(room, now) {
+  reconcile(room, now)
+  if (!['preview', 'answer', 'reveal'].includes(room.phase)) return fail('not-playing')
+  room.paused = true
+  room.revealDeadline = null
+  return { ok: true }
+}
+
+// Resume gives a held reveal its full length again.
+export function resume(room, now) {
+  reconcile(room, now)
+  if (!['preview', 'answer', 'reveal'].includes(room.phase)) return fail('not-playing')
+  room.paused = false
+  if (room.phase === 'reveal') openReveal(room, now)
   return { ok: true }
 }
 

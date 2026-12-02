@@ -4,14 +4,16 @@
 // Client → server (JSON):
 //   fresh connection: { type: 'create' } | { type: 'join', code, name, icon } | { type: 'resume', code, token }
 //                     | { type: 'peek', code }   (look up a room without joining it)
-//   host:             { type: 'start' } | { type: 'advance', round } | { type: 'close' }   (lobby or results)
+//   host:             { type: 'configure', settings } (lobby) | { type: 'start' } | { type: 'advance', round }
+//                     | { type: 'pause' } | { type: 'unpause' } | { type: 'close' }   (lobby or results)
 //   player:           { type: 'draft', round, text } | { type: 'submit', round, text } | { type: 'leave' }   (lobby)
 //   any connection:   { type: 'ping' }   keeps the connection busy; not room activity
 // Server → client:
 //   { type: 'room', code, open, full, taken }   reply to peek: whether it still admits players, creatures taken
 //   { type: 'welcome', role, code, token }  once per bound connection
 //   { type: 'left' } | { type: 'closed' }   then the server closes the socket with code 4001
-//   { type: 'snapshot', ... }               role-scoped state, see hostView / playerView
+//   { type: 'snapshot', ... }               role-scoped state, see hostView / playerView. Both carry the
+//                                           room's settings; the host's lobby also lists the choices.
 //   { type: 'feedback', round, attempt?, accepted, reason?, name?, tier?, points?, suggestion? }  sender only
 //   { type: 'suggestion', round, attempt, name }   delayed semantic suggestion, sender only
 //   { type: 'error', error, command }       sender only
@@ -22,7 +24,7 @@
 // Pages ping every 25 s so hosts that sleep idle servers see traffic, and the
 // server pings every connection so ones that died without closing are dropped.
 
-import { randomBytes, randomUUID } from 'node:crypto'
+import { randomBytes, randomInt, randomUUID } from 'node:crypto'
 import { existsSync } from 'node:fs'
 import { createServer } from 'node:http'
 import { networkInterfaces } from 'node:os'
@@ -30,6 +32,7 @@ import { fileURLToPath } from 'node:url'
 import sirv from 'sirv'
 import { WebSocketServer } from 'ws'
 import { creatures } from '../src/creatures.js'
+import { ANSWER_MS } from '../src/game.js'
 import { loadVectors } from './embeddings.js'
 import { createJev, jevThreshold } from './jev.js'
 import { createSemanticSuggestions } from './semantic-suggestions.js'
@@ -37,8 +40,8 @@ import { startShortlist } from './shortlist-client.js'
 import { loadDemoPack, prepareRounds, validateDemoPack } from './demo-pack.js'
 import { packs } from '../src/packs.js'
 import {
-  addPlayer, advance, createRoom, depthOf, draft, nextDeadline, reconcile, removePlayer, standings, start,
-  submit, takenIcons,
+  REVEAL_MS, addPlayer, advance, configure, createRoom, depthOf, draft, nextDeadline, pause, reconcile,
+  removePlayer, resume, standings, start, submit, takenIcons,
 } from './room.js'
 
 const CODE_LETTERS = 'ABCDEFGHJKLMNPQRSTUVWXYZ' // no I or O, which read like 1 and 0
@@ -47,6 +50,13 @@ const MAX_TEXT = 200
 const REPLACED = 4000 // close code sent to a connection taken over by resume
 const ENDED = 4001 // close code after a player leaves or the host closes the room
 const MINUTE = 60_000
+
+// What a host can choose in the lobby. See docs/plans/room-settings.md.
+const PACK_NAMES = { fixture: 'Starter', classroom: 'Classroom' }
+const ANSWER_CHOICES = [15_000, 25_000, 40_000]
+const REVEAL_CHOICES = [5_000, 10_000, 15_000, 20_000]
+const DEFAULT_MAX_ROUNDS = 10
+const ORDERS = ['shuffled', 'pack']
 
 const now = () => performance.now()
 const token = () => randomBytes(18).toString('base64url')
@@ -64,6 +74,8 @@ function roundView(room) {
     view.previewDeadline = room.previewDeadline
     view.answerDeadline = room.answerDeadline
   }
+  if (room.phase === 'reveal') view.revealDeadline = room.revealDeadline
+  view.paused = room.paused
   return view
 }
 
@@ -93,7 +105,8 @@ function hostView(entry) {
     if (closed) row.answer = revealedAnswer(player.results[room.round])
     return row
   })
-  const view = { ...roundView(room), role: 'host', players }
+  const view = { ...roundView(room), role: 'host', players, settings: entry.settingsView() }
+  if (room.phase === 'lobby') view.choices = entry.choices
   if (room.phase === 'results') view.standings = standings(room)
   return view
 }
@@ -114,19 +127,78 @@ function playerView(entry, playerId) {
   if (room.phase === 'results') {
     you.rank = standings(room).find(({ id }) => id === playerId).rank
   }
-  return { ...roundView(room), role: 'player', you }
+  return { ...roundView(room), role: 'player', you, settings: entry.settingsView() }
 }
 
+// `pack` is the default pack: a built-in one, or any prompt list (offered as
+// "Custom"). A demo pack is added beside the built-in packs and becomes the
+// default. `answerMs` and `revealMs` set the default timings and are added to
+// the choices, so tests can use short ones. `settings` overrides other defaults.
 export function createAppServer({
-  pack = packs.fixture, demoPack, semantic, previewMs, answerMs, distDir,
+  pack = packs.fixture, demoPack, semantic, previewMs, answerMs = ANSWER_MS, revealMs = REVEAL_MS,
+  settings: settingDefaults = {}, distDir,
   maxRooms = 200, // `create` fails with server-busy beyond this
   emptyRoomMs = 30 * MINUTE, // close a room after this long with no one connected
   idleRoomMs = 120 * MINUTE, // close a room after this long with no commands
   sweepMs = MINUTE, // how often to look for rooms to close
   heartbeatMs = 30_000, // drop a connection that misses a protocol ping for this long
 } = {}) {
-  const rounds = prepareRounds(demoPack ? validateDemoPack(demoPack).prompts : pack)
+  // Every pack is prepared once; rooms take a selection of its rounds.
+  const catalog = new Map()
+  const addPack = (id, name, prompts) => catalog.set(id, { id, name, rounds: prepareRounds(prompts) })
+  for (const [id, prompts] of Object.entries(packs)) addPack(id, PACK_NAMES[id] ?? id, prompts)
+  let defaultPack = Object.keys(packs).find((id) => packs[id] === pack)
+  if (!defaultPack) addPack(defaultPack = 'custom', 'Custom', pack)
+  if (demoPack) {
+    validateDemoPack(demoPack)
+    addPack(defaultPack = demoPack.id, demoPack.name ?? demoPack.id, demoPack.prompts)
+  }
   const semantics = demoPack && semantic && createSemanticSuggestions(demoPack, semantic)
+
+  const byNumber = (a, b) => a - b
+  const choices = {
+    packs: [...catalog.values()].map(({ id, name, rounds }) => ({ id, name, size: rounds.length })),
+    orders: ORDERS,
+    answerMs: [...new Set([answerMs, ...ANSWER_CHOICES])].sort(byNumber),
+    revealMs: [...new Set([revealMs, ...REVEAL_CHOICES])].sort(byNumber),
+  }
+  const defaultRounds = (id) => Math.min(catalog.get(id).rounds.length, DEFAULT_MAX_ROUNDS)
+
+  // Merge a host's changes into the current settings, or refuse them all.
+  function checkSettings(current, changes) {
+    if (!changes || typeof changes !== 'object' || Array.isArray(changes)) return { error: 'bad-settings' }
+    const next = { ...current, ...changes }
+    if (changes.pack !== undefined && changes.pack !== current.pack && changes.rounds === undefined
+        && catalog.has(next.pack)) next.rounds = defaultRounds(next.pack)
+    const ok = Object.keys(next).length === 6
+      && catalog.has(next.pack)
+      && Number.isInteger(next.rounds) && next.rounds >= 1 && next.rounds <= catalog.get(next.pack).rounds.length
+      && ORDERS.includes(next.order)
+      && choices.answerMs.includes(next.answerMs)
+      && typeof next.autoAdvance === 'boolean'
+      && choices.revealMs.includes(next.revealMs)
+    return ok ? { settings: next } : { error: 'bad-settings' }
+  }
+
+  const baseline = { pack: defaultPack, rounds: defaultRounds(defaultPack), order: 'shuffled', answerMs, autoAdvance: true, revealMs }
+  const defaults = checkSettings(baseline, settingDefaults).settings
+  if (!defaults) throw new Error(`Invalid default room settings: ${JSON.stringify(settingDefaults)}`)
+
+  // The chosen pack's first N rounds, or N drawn at random without repeats.
+  function selectRounds({ pack: id, rounds: count, order }, shuffle) {
+    const pool = [...catalog.get(id).rounds]
+    if (order !== 'shuffled' || !shuffle) return pool.slice(0, count)
+    for (let i = 0; i < count; i += 1) {
+      const j = randomInt(i, pool.length)
+      ;[pool[i], pool[j]] = [pool[j], pool[i]]
+    }
+    return pool.slice(0, count)
+  }
+
+  function applySettings(entry, { shuffle }) {
+    const { answerMs: answer, revealMs: reveal, autoAdvance } = entry.settings
+    return configure(entry.room, { rounds: selectRounds(entry.settings, shuffle), answerMs: answer, revealMs: reveal, autoAdvance })
+  }
   const rooms = new Map()
   const dist = distDir ?? fileURLToPath(new URL('../dist', import.meta.url))
   // Pages must be rechecked on every load, or a browser keeps showing an old
@@ -221,11 +293,18 @@ export function createAppServer({
       if (rooms.size >= maxRooms) sweep()
       if (rooms.size >= maxRooms) return { error: 'server-busy' }
       const code = newCode()
+      const settings = { ...defaults }
       const entry = {
-        room: createRoom({ code, rounds, previewMs, answerMs }),
+        room: createRoom({
+          code, rounds: selectRounds(settings, false), previewMs,
+          answerMs: settings.answerMs, revealMs: settings.revealMs, autoAdvance: settings.autoAdvance,
+        }),
         host: { token: token(), socket: null },
         seats: new Map(),
         timer: null,
+        settings,
+        choices,
+        settingsView: () => ({ ...entry.settings, packName: catalog.get(entry.settings.pack).name }),
       }
       rooms.set(code, entry)
       bind(entry.host, socket)
@@ -284,7 +363,7 @@ export function createAppServer({
     if ((role === 'host' ? entry.host : entry.seats.get(playerId))?.socket !== socket) return { error: 'stale' }
     touch(entry)
     if (['create', 'join', 'resume', 'peek'].includes(message.type)) return { error: 'already-joined' }
-    const hostOnly = ['start', 'advance', 'close'].includes(message.type)
+    const hostOnly = ['configure', 'start', 'advance', 'pause', 'unpause', 'close'].includes(message.type)
     const playerOnly = ['draft', 'submit', 'leave'].includes(message.type)
     if (!hostOnly && !playerOnly) return { error: 'unknown-command' }
     if ((hostOnly && role !== 'host') || (playerOnly && role !== 'player')) return { error: 'forbidden' }
@@ -300,6 +379,15 @@ export function createAppServer({
       broadcast(entry)
       return null
     }
+    if (message.type === 'configure') {
+      if (room.phase !== 'lobby') return { error: 'already-started' }
+      const checked = checkSettings(entry.settings, message.settings)
+      if (checked.error) return checked
+      entry.settings = checked.settings
+      applySettings(entry, { shuffle: false })
+      broadcast(entry)
+      return null
+    }
     if (message.type === 'close') {
       reconcile(room, at)
       if (!['lobby', 'results'].includes(room.phase)) return { error: 'already-started' }
@@ -309,8 +397,14 @@ export function createAppServer({
 
     const text = String(message.text ?? '').slice(0, MAX_TEXT)
     let outcome
-    if (message.type === 'start') outcome = start(room, at)
+    if (message.type === 'start') {
+      // Shuffled packs draw a fresh selection at the moment the dive starts.
+      if (room.phase === 'lobby') applySettings(entry, { shuffle: true })
+      outcome = start(room, at)
+    }
     if (message.type === 'advance') outcome = advance(room, message.round, at)
+    if (message.type === 'pause') outcome = pause(room, at)
+    if (message.type === 'unpause') outcome = resume(room, at)
     if (message.type === 'draft') outcome = draft(room, playerId, message.round, text, at)
     if (message.type === 'submit') outcome = submit(room, playerId, message.round, text, at)
 
@@ -321,7 +415,7 @@ export function createAppServer({
       const attempt = Number.isSafeInteger(message.attempt) ? message.attempt : undefined
       const suggestion = reason === 'unknown' ? room.rounds[room.round].suggestSpelling(text)?.name : undefined
       send(socket, { type: 'feedback', round: message.round, attempt, accepted, reason, name, tier, points, suggestion })
-      if (semantics && reason === 'unknown' && !suggestion && attempt !== undefined) {
+      if (semantics && entry.settings.pack === demoPack.id && reason === 'unknown' && !suggestion && attempt !== undefined) {
         const current = { round: message.round, attempt }
         seat.attempt = current
         void semantics.suggest(room.rounds[room.round].id, text).then((name) => {

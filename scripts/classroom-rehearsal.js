@@ -3,8 +3,10 @@
 // normal durations. Every seat follows a predetermined script with
 // hand-written expected points. Round 6 is closed by the buzzer, one seat
 // disconnects across that deadline, and the host reloads during a reveal.
+// The host plays the pack in order. By default the host advances every reveal;
+// with --auto-advance, 5-second reveals move on by themselves instead.
 //
-// Run with `npm run test:classroom`. Exits non-zero on any mismatch.
+// Run with `npm run test:classroom` (add `-- --auto-advance`). Exits non-zero on any mismatch.
 
 import { spawn } from 'node:child_process'
 import { fileURLToPath } from 'node:url'
@@ -19,6 +21,7 @@ const HOST_RELOAD_ROUND = 2 // the host reloads during this round's reveal
 const DROPPED_SEAT = 6 // disconnects across the buzzer round's deadline
 const METRES_PER_POINT = 10
 const WAIT = 40_000 // above a 3 s preview plus a 25 s answer window
+const AUTO = process.argv.includes('--auto-advance')
 if (SEATS > creatures.length) throw new Error(`Only ${creatures.length} creatures for ${SEATS} seats; each seat needs its own.`)
 
 // For each round: what a seat does and the points it should earn, written by
@@ -154,6 +157,8 @@ async function main() {
     let host = await connect(port)
     host.send({ type: 'create' })
     const { code, token: hostToken } = await host.next((message) => message.type === 'welcome', 'host welcome')
+    host.send({ type: 'configure', settings: { order: 'pack', autoAdvance: AUTO, ...(AUTO ? { revealMs: 5_000 } : {}) } })
+    await host.next(snapshot((view) => view.settings.order === 'pack' && view.settings.autoAdvance === AUTO), 'host settings')
 
     const clients = await Promise.all(seats.map(async (seat) => {
       const client = await connect(port)
@@ -193,7 +198,7 @@ async function main() {
         const back = await host.next(snapshot((view) => view.role === 'host'), 'host resume')
         check(back.phase === 'reveal' && back.round === round && back.players.every(({ answer }) => answer), 'reloaded host did not return to the same reveal')
       }
-      host.send({ type: 'advance', round })
+      if (!AUTO) host.send({ type: 'advance', round })
     }
 
     const results = await host.next(snapshot((view) => view.phase === 'results'), 'host results', WAIT)
@@ -217,7 +222,7 @@ async function main() {
       return { seat: seat.name, icon: seat.icon, expected: `${seat.rank} · ${seat.depth} m`, host: `${hostRow?.rank} · ${hostRow?.depth} m`, phone: `${phone.rank} · ${phone.depth} m`, ok: ok ? '✓' : '✗' }
     })
 
-    console.log(`\nClassroom rehearsal: ${SEATS} players, ${closes.filter((count) => count === 1).length} of ${ROUNDS} rounds closed once, ${((Date.now() - started) / 1_000).toFixed(1)} s`)
+    console.log(`\nClassroom rehearsal${AUTO ? ' (auto-advance)' : ''}: ${SEATS} players, ${closes.filter((count) => count === 1).length} of ${ROUNDS} rounds closed once, ${((Date.now() - started) / 1_000).toFixed(1)} s`)
     console.log(`Buzzer round ${BUZZER_ROUND + 1}, ${seats[DROPPED_SEAT].name} disconnected across its deadline, host reloaded during reveal ${HOST_RELOAD_ROUND + 1}.`)
     console.table(rows.sort((a, b) => Number.parseInt(a.expected) - Number.parseInt(b.expected) || a.seat.localeCompare(b.seat)))
     const podium = results.standings.filter(({ podium }) => podium).map(({ rank, name, depth }) => `${rank}. ${name} ${depth} m`)

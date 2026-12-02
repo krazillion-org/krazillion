@@ -3,8 +3,8 @@ import test from 'node:test'
 import { ANSWER_MS, PREVIEW_MS } from '../src/game.js'
 import { prompts } from '../src/prompts.js'
 import {
-  addPlayer, advance, createRoom, depthOf, draft, rank, reconcile, removePlayer, start, standings, submit,
-  takenIcons,
+  REVEAL_MS, addPlayer, advance, configure, createRoom, depthOf, draft, nextDeadline, pause, rank, reconcile,
+  removePlayer, resume, start, standings, submit, takenIcons,
 } from '../server/room.js'
 
 const OPEN = PREVIEW_MS // answer entry opens for round 1
@@ -201,4 +201,119 @@ test('each creature belongs to one seat, and leaving the lobby frees it', () => 
   start(room, 0)
   assert.deepEqual(removePlayer(room, 'cy'), { ok: false, error: 'already-started' })
   assert.equal(room.players.size, 2)
+})
+
+// ---------- auto-advance, Pause and Next ----------
+
+// Ada and Bo in an auto-advancing room, answer entry open on round 1 at OPEN.
+function autoRoom(pack = prompts) {
+  const room = createRoom({ code: 'ABCDEF', pack, autoAdvance: true })
+  addPlayer(room, { id: 'ada', name: 'Ada', icon: '🐙' })
+  addPlayer(room, { id: 'bo', name: 'Bo', icon: '🐠' })
+  start(room, 0)
+  reconcile(room, OPEN)
+  return room
+}
+
+const lockBoth = (room, round, at) => {
+  submit(room, 'ada', round, 'Mars', at)
+  submit(room, 'bo', round, 'Venus', at)
+}
+
+test('an auto-advancing reveal opens the next round when its countdown ends', () => {
+  // Early close: the countdown starts at the last lock-in.
+  const room = autoRoom()
+  lockBoth(room, 0, 4_000)
+  assert.equal(room.phase, 'reveal')
+  assert.equal(nextDeadline(room), 4_000 + REVEAL_MS)
+  assert.equal(reconcile(room, 4_000 + REVEAL_MS - 1), false)
+  assert.equal(reconcile(room, 4_000 + REVEAL_MS), true)
+  assert.deepEqual([room.phase, room.round], ['preview', 1])
+  assert.equal(room.previewDeadline, 4_000 + REVEAL_MS + PREVIEW_MS, 'timed from the reveal deadline')
+
+  // Buzzer close: the countdown starts at the answer deadline.
+  const quiet = autoRoom()
+  reconcile(quiet, BUZZER)
+  assert.equal(quiet.revealDeadline, BUZZER + REVEAL_MS)
+})
+
+test('a late wake-up crosses a reveal and the next preview in one step', () => {
+  const room = autoRoom()
+  lockBoth(room, 0, 4_000)
+  const nextOpen = 4_000 + REVEAL_MS + PREVIEW_MS
+  assert.equal(reconcile(room, nextOpen + 1_000), true)
+  assert.deepEqual([room.phase, room.round], ['answer', 1])
+  assert.equal(room.answerDeadline, nextOpen + ANSWER_MS)
+})
+
+test('the last reveal goes to results, and a game with no host commands finishes', () => {
+  const room = autoRoom([prompts[2]])
+  submit(room, 'ada', 0, 'Superior', 4_000)
+  reconcile(room, BUZZER + REVEAL_MS)
+  assert.equal(room.phase, 'results', 'Bo never answered, but the buzzer and the countdown still run')
+  assert.equal(nextDeadline(room), null)
+
+  const full = autoRoom()
+  reconcile(full, 10 * 60_000)
+  assert.equal(full.phase, 'results')
+  assert.deepEqual([...full.players.values()].map(({ results }) => results.length), [3, 3])
+})
+
+test('Next skips a countdown once, and the old deadline does not advance again', () => {
+  const room = autoRoom()
+  lockBoth(room, 0, 4_000)
+  assert.deepEqual(advance(room, 0, 5_000), { ok: true })
+  assert.deepEqual([room.phase, room.round, room.revealDeadline], ['preview', 1, null])
+  reconcile(room, 4_000 + REVEAL_MS)
+  assert.equal(room.round, 1)
+  assert.deepEqual(advance(room, 0, 5_001), { ok: false, error: 'stale' })
+})
+
+test('Pause holds a reveal, and Resume gives it a full countdown', () => {
+  const room = autoRoom()
+  lockBoth(room, 0, 4_000)
+  assert.deepEqual(pause(room, 6_000), { ok: true })
+  assert.equal(nextDeadline(room), null)
+  assert.equal(reconcile(room, 60_000), false, 'a paused reveal waits')
+  assert.deepEqual(resume(room, 60_000), { ok: true })
+  assert.equal(room.revealDeadline, 60_000 + REVEAL_MS)
+  // Next still works while paused, and the game holds again at the next reveal.
+  pause(room, 61_000)
+  advance(room, 0, 61_000)
+  assert.equal(room.paused, true)
+})
+
+test('Pause mid-round leaves the answer clock alone and holds at that round\'s reveal', () => {
+  const room = autoRoom()
+  const deadline = room.answerDeadline
+  pause(room, 4_000)
+  assert.equal(room.answerDeadline, deadline)
+  reconcile(room, BUZZER)
+  assert.deepEqual([room.phase, room.revealDeadline], ['reveal', null])
+  assert.equal(reconcile(room, BUZZER + 5 * REVEAL_MS), false)
+  resume(room, BUZZER + 5 * REVEAL_MS)
+  reconcile(room, BUZZER + 6 * REVEAL_MS)
+  assert.deepEqual([room.phase, room.round], ['preview', 1])
+  assert.deepEqual(pause(createRoom({ code: 'X', pack: prompts }), 0), { ok: false, error: 'not-playing' })
+})
+
+test('without auto-advance a reveal waits for the host, even after Resume', () => {
+  const room = openRoom()
+  lockBoth(room, 0, 4_000)
+  assert.equal(nextDeadline(room), null)
+  resume(room, 5_000)
+  assert.equal(reconcile(room, 10 * 60_000), false)
+})
+
+test('the lobby can be configured, and the dive uses those settings', () => {
+  const room = createRoom({ code: 'ABCDEF', pack: prompts })
+  addPlayer(room, { id: 'ada', name: 'Ada', icon: '🐙' })
+  addPlayer(room, { id: 'bo', name: 'Bo', icon: '🐠' })
+  const rounds = createRoom({ code: 'X', pack: [prompts[2], prompts[0]] }).rounds
+  assert.deepEqual(configure(room, { rounds: [], answerMs: 1, revealMs: 1, autoAdvance: true }), { ok: false, error: 'bad-settings' })
+  assert.deepEqual(configure(room, { rounds, answerMs: 15_000, revealMs: 5_000, autoAdvance: true }), { ok: true })
+  start(room, 0)
+  assert.equal(room.rounds[0].text, prompts[2].text)
+  assert.equal(room.answerDeadline, PREVIEW_MS + 15_000)
+  assert.deepEqual(configure(room, { rounds, answerMs: 1, revealMs: 1, autoAdvance: false }), { ok: false, error: 'already-started' })
 })

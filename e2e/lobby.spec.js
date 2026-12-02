@@ -1,8 +1,9 @@
 import { expect, test } from '@playwright/test'
+import { prompts } from '../src/prompts.js'
 
 const PHONE = { viewport: { width: 390, height: 844 }, hasTouch: true }
 const HOST = { viewport: { width: 1280, height: 800 } }
-const FIRST_PROMPT = 'Name a planet in our solar system'
+const FIXTURE_PROMPTS = prompts.map(({ text }) => text)
 
 async function joinRoom(page, { code, name, creature }) {
   if (code) await page.getByRole('textbox', { name: 'Room code' }).fill(code)
@@ -42,10 +43,15 @@ test('a host and two phones meet in the lobby and see the same first prompt', as
   await expect(roster.getByRole('listitem')).toHaveText(['🐙 Ada', '🐠 Bo'])
   for (const phone of [ada, bo]) await expect(phone.locator('#player-room-code')).toHaveText(code)
 
-  // Starting shows the same read-only preview everywhere.
+  // Starting shows the same read-only preview everywhere. The default order is
+  // shuffled, so the first prompt is any one of the pack's.
   await host.getByRole('button', { name: 'Start the dive (2)' }).click()
+  const prompt = host.locator('#prompt')
+  await expect(host.getByText('Prompt 1 of 3')).toBeVisible()
+  const first = await prompt.textContent()
+  expect(FIXTURE_PROMPTS).toContain(first)
   for (const page of [host, ada, bo]) {
-    await expect(page.getByRole('heading', { level: 1, name: FIRST_PROMPT })).toBeVisible()
+    await expect(page.getByRole('heading', { level: 1, name: first })).toBeVisible()
     await expect(page.getByText('Prompt 1 of 3')).toBeVisible()
     await expect(page.getByLabel('Your answer')).toBeHidden()
   }

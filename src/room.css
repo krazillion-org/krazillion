@@ -262,6 +262,139 @@ input::placeholder { color: #91a3bd; opacity: .7; }
 .roster li { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .roster .offline { opacity: .45; }
 .lobby-actions { display: grid; gap: 10px; margin-top: auto; }
+
+/* Host settings: one setting per row, label beside its control.
+   Few-choice settings are pixel button rows (radio groups underneath), rounds
+   is a stepper, auto-advance a switch, and the pack a themed list. */
+.settings-form {
+  --setting-line: #4ed6ed78;
+  --setting-fill: #11192a;
+  --setting-on: var(--cyan);
+  --setting-on-ink: #08131f;
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: center;
+  gap: 10px 14px;
+  padding-top: 12px;
+  border-top: 1px solid #4ed6ed33;
+  font-size: 19px;
+}
+.settings-form h2 { grid-column: 1 / -1; font-size: 20px; }
+.settings-form label:not(.segments label), .setting-label { color: var(--muted); }
+.settings-form :focus-visible { outline: 2px solid #92ebf9; outline-offset: 2px; }
+
+/* Narrow screens: each label sits above its control. */
+@media (max-width: 520px) {
+  .settings-form { grid-template-columns: minmax(0, 1fr); gap: 4px; }
+  .settings-form > :is(label, .setting-label):not(:first-of-type) { margin-top: 8px; }
+}
+
+/* Button rows */
+.segments { display: flex; flex-wrap: wrap; gap: 6px; }
+.segments label { position: relative; display: grid; }
+.segments input { position: absolute; inset: 0; opacity: 0; margin: 0; cursor: pointer; }
+.segments span {
+  display: grid;
+  place-items: center;
+  min-width: 54px;
+  min-height: 38px;
+  border: 2px solid var(--setting-line);
+  padding: 4px 10px;
+  color: var(--ink);
+  background: var(--scanlines), var(--setting-fill);
+  box-shadow: 0 3px 0 #070c18;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+.segments input:hover:not(:disabled) + span { filter: brightness(1.25); }
+.segments input:checked + span { color: var(--setting-on-ink); background: var(--setting-on); border-color: var(--setting-on); }
+.segments input:focus-visible + span { outline: 2px solid #92ebf9; outline-offset: 2px; }
+.segments input:disabled { cursor: not-allowed; }
+.segments[aria-disabled] span { opacity: .45; }
+
+/* Rounds stepper */
+.stepper { display: flex; align-items: stretch; justify-self: start; }
+.stepper .step {
+  width: 42px;
+  min-height: 38px;
+  border: 2px solid var(--setting-line);
+  border-radius: 0;
+  color: var(--ink);
+  background: var(--scanlines), var(--setting-fill);
+  box-shadow: 0 3px 0 #070c18;
+  font: inherit;
+  font-size: 24px;
+  line-height: 1;
+}
+.stepper .step:hover:not(:disabled) { filter: brightness(1.25); }
+.stepper .step:disabled { cursor: not-allowed; opacity: .4; }
+.stepper output {
+  display: grid;
+  place-items: center;
+  min-width: 52px;
+  border-block: 2px solid var(--setting-line);
+  color: var(--gold);
+  font-size: 24px;
+}
+
+/* Auto-advance switch */
+.switch {
+  appearance: none;
+  position: relative;
+  justify-self: start;
+  width: 64px;
+  height: 34px;
+  margin: 0;
+  border: 2px solid var(--setting-line);
+  background: var(--scanlines), var(--setting-fill);
+  box-shadow: 0 3px 0 #070c18;
+  cursor: pointer;
+}
+.switch::before {
+  content: "";
+  position: absolute;
+  inset: 4px auto 4px 4px;
+  width: 22px;
+  background: var(--muted);
+  transition: translate .15s steps(3);
+}
+.switch:checked { border-color: var(--setting-on); }
+.switch:checked::before { translate: 30px 0; background: var(--setting-on); }
+
+/* Pack list: a themed box everywhere, and a themed open list where the
+   browser supports customizable selects (Chrome and Edge 135+). */
+.settings-form select {
+  justify-self: start;
+  min-width: min(12em, 100%);
+  max-width: 100%;
+  min-height: 40px;
+  border: 2px solid var(--setting-line);
+  border-radius: 0;
+  padding: 0 10px;
+  color: var(--ink);
+  background: var(--scanlines), var(--setting-fill);
+  box-shadow: 0 3px 0 #070c18;
+  font: inherit;
+  text-transform: uppercase;
+  letter-spacing: .08em;
+}
+@supports (appearance: base-select) {
+  .settings-form select, .settings-form select::picker(select) { appearance: base-select; }
+  .settings-form select::picker-icon { color: var(--setting-on); }
+  .settings-form select::picker(select) {
+    border: 2px solid var(--setting-on);
+    padding: 4px;
+    background: #0d1524;
+    box-shadow: 0 6px 0 #070c18;
+  }
+  .settings-form option { padding: 8px 10px; color: var(--ink); text-transform: uppercase; letter-spacing: .08em; }
+  .settings-form option:hover, .settings-form option:focus-visible { background: #1c2a44; }
+  .settings-form option:checked { color: var(--setting-on-ink); background: var(--setting-on); }
+  .settings-form option::checkmark { display: none; }
+}
+
+.settings-summary { color: var(--cyan); font-size: 19px; }
 .you-card .action { justify-self: center; margin-top: 6px; }
 
 .you-card { display: grid; gap: 10px; text-align: center; padding: 28px 18px; }
@@ -367,6 +500,7 @@ input::placeholder { color: #91a3bd; opacity: .7; }
 .lane-lock { color: var(--gold); }
 
 .host-controls { display: flex; align-items: center; justify-content: space-between; gap: 16px; font-size: 20px; }
+.reveal-actions { display: flex; gap: 10px; }
 
 /* Dense chart for class-sized rooms: every lane fits on screen. */
 .chart.dense { --track: clamp(220px, 44svh, 560px); gap: 1px; padding-inline: 52px 4px; }

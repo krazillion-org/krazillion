@@ -54,12 +54,32 @@
           <p class="eyebrow">You’re in room <span id="player-room-code"></span></p>
           <p class="you-line"><span id="you-icon" class="creature" aria-hidden="true"></span> <strong id="you-name"></strong></p>
           <p class="muted">Waiting for the host to start the dive.</p>
+          <p id="settings-summary" class="settings-summary"></p>
           <button id="leave-room" class="action" type="button">Leave room</button>
         </div>
         <div class="host-only roster-panel panel">
           <h2>Divers <span id="roster-count"></span></h2>
           <ul id="roster" class="roster"></ul>
           <p id="roster-empty" class="muted">Players appear here as they join.</p>
+          <form id="settings-form" class="settings-form" aria-labelledby="settings-heading">
+            <h2 id="settings-heading">Game settings</h2>
+            <label for="setting-pack">Pack</label>
+            <select id="setting-pack" name="pack"></select>
+            <span id="rounds-label" class="setting-label">Rounds</span>
+            <div class="stepper" role="group" aria-labelledby="rounds-label">
+              <button id="rounds-down" class="step" type="button" aria-label="Fewer rounds">−</button>
+              <output id="setting-rounds" aria-labelledby="rounds-label" aria-live="polite"></output>
+              <button id="rounds-up" class="step" type="button" aria-label="More rounds">+</button>
+            </div>
+            <span id="order-label" class="setting-label">Prompt order</span>
+            <div id="setting-order" class="segments" role="radiogroup" aria-labelledby="order-label"></div>
+            <span id="answer-label" class="setting-label">Answer time</span>
+            <div id="setting-answer" class="segments" role="radiogroup" aria-labelledby="answer-label"></div>
+            <label for="setting-auto">Auto-advance</label>
+            <input id="setting-auto" class="switch" name="autoAdvance" type="checkbox" role="switch">
+            <span id="reveal-label" class="setting-label">Reveal length</span>
+            <div id="setting-reveal" class="segments" role="radiogroup" aria-labelledby="reveal-label"></div>
+          </form>
           <div class="lobby-actions">
             <button id="start" class="action primary" type="button" disabled>Start the dive</button>
             <button id="close-room" class="action" type="button">Close room · back to the surface</button>
@@ -86,7 +106,10 @@
               <li data-tier="deep-cut">Deep Cut +85</li>
               <li data-tier="miss">Miss +0</li>
             </ul>
-            <button id="advance" class="action primary" type="button" hidden></button>
+            <div class="reveal-actions">
+              <button id="pause" class="action" type="button" hidden>Pause</button>
+              <button id="advance" class="action primary" type="button" hidden></button>
+            </div>
           </div>
         </div>
 
