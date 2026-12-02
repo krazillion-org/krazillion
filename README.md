@@ -16,12 +16,14 @@ Install Node.js 24 and use its bundled npm. From the repository root, run:
 
 ```sh
 npm ci
-npm run dev
+npm run build && npm start
 ```
 
-Open the local URL printed by Vite, normally `http://localhost:5173`. Select **Begin Descent**. Each round gives you 3 seconds to read and 25 seconds to submit. You can retry until the answer deadline.
+Open `http://localhost:3000` and choose **Host room** for the big screen. Players choose **Join room** on their phones, or follow the host's join link; the next section explains which address phones need. Each round gives 3 seconds to read the prompt and, by default, 25 seconds to answer, with retries until the deadline. There is no solo mode: it was removed on 2026-12-01, and each phone now shows the climbing scene that solo had.
 
-Run `npm test` for the game rules and `npm run build` to produce the static site in `dist/`. The [solo handoff](docs/plans/solo-loop.md#acceptance-transcript) gives a browser walkthrough with expected results.
+The score is shown as altitude, so a higher climb means rarer answers. The theme only changes what players see: the code, the room snapshots and the packs still use the field `depth` and the tier ids `plankton`, `schooler`, `rare` and `deep-cut`. The [mountain theme plan](docs/plans/mountain-theme.md) has the details.
+
+Run `npm test` for the answer and room rules, and `npm run build` to produce the static site in `dist/`.
 
 ## Play a multiplayer room
 
@@ -31,7 +33,7 @@ The room server serves the built site and runs rooms over a WebSocket at `/room`
 npm run build && npm start
 ```
 
-It listens on port 3000 by default. Set `PORT` to use another port. At startup it prints a `Host for phones at http://<network address>:3000/room.html?host` line. Open that address on the laptop that will show the host screen, so the join link and code it displays work on phones connected to the same network. A host page opened on `localhost` shows a warning, because phones can't reach that address. Players use **Join room** on the surface menu, or open the join link. Rooms live in memory, so restarting the server ends them. To stay safe on a public address, the server keeps at most 200 rooms open, and a host who tries to make another is asked to try again later. A room closes on its own after 30 minutes with nobody connected, or after 2 hours with no commands from anyone. `createAppServer` in `server/index.js` takes `maxRooms`, `emptyRoomMs` and `idleRoomMs` to change these. The message format is documented at the top of `server/index.js`.
+It listens on port 3000 by default. Set `PORT` to use another port. At startup it prints a `Host for phones at http://<network address>:3000/room.html?host` line. Open that address on the laptop that will show the host screen, so the join link and code it displays work on phones connected to the same network. A host page opened on `localhost` shows a warning, because phones can't reach that address. Players use **Join room** on the menu, or open the join link. Rooms live in memory, so restarting the server ends them. To stay safe on a public address, the server keeps at most 200 rooms open, and a host who tries to make another is asked to try again later. A room closes on its own after 30 minutes with nobody connected, or after 2 hours with no commands from anyone. `createAppServer` in `server/index.js` takes `maxRooms`, `emptyRoomMs` and `idleRoomMs` to change these. The message format is documented at the top of `server/index.js`.
 
 For the seven-prompt class demo, run the classroom pack instead. It keeps the three fixture prompts and adds four more (see `src/packs.js`):
 
@@ -61,14 +63,14 @@ The free plan sleeps after 15 minutes without traffic and takes about a minute t
 
 ## Tests
 
-- `npm test` runs the Node tests in `test/`: the solo rules, the room rules, and the room protocol against a real server.
+- `npm test` runs the Node tests in `test/`: answer grading, the room rules, and the room protocol against a real server.
 - Browser tests in `e2e/` use Playwright against the built site and a server the test starts on port 4173. One-time setup after `npm ci` is `npx playwright install chromium`, which downloads Playwright's Chromium. Then run:
 
   ```sh
   npm run test:multiplayer
   ```
 
-  This builds the site and runs both browser tests. The lobby check takes about 5 s. The one-laptop proof, `e2e/multiplayer.spec.js`, plays the three-round Ada/Bo fixture at normal timings in about 40 s. It uses one 1280 × 800 host and two separate 390 × 844 phones, and expects final depths of 1,300 m and 900 m. Open the evidence with:
+  This builds the site and runs both browser tests. The lobby check takes about 5 s. The one-laptop proof, `e2e/multiplayer.spec.js`, plays the three-round Ada/Bo fixture at normal timings in about 40 s. It uses one 1280 × 800 host and two separate 390 × 844 phones, and expects final altitudes of 1,300 m and 900 m. Open the evidence with:
 
   ```sh
   npx playwright show-report
@@ -84,10 +86,10 @@ The file contains `id`, a positive integer `version` and a `prompts` array.
 Each prompt has an `id`, `text`, `source` and `answers`. Answers have an
 `id`, `name`, `aliases` array, `tier` and optional `description`.
 Use stable lowercase IDs and one of `plankton`, `schooler`, `rare`
-or `deep-cut`. Ambiguous normalized names and aliases fail startup.
+or `deep-cut`, which players see as Base camp, Ridge, Summit and First ascent. Ambiguous normalized names and aliases fail startup.
 
 The multiplayer server privately suggests a unique one-edit spelling correction
-after Dive. The player confirms it with **Use [answer]**. The buzzer grades
+after Climb. The player confirms it with **Use [answer]**. The buzzer grades
 the saved draft against the exact answer bank.
 
 Prepare and evaluate a shortlist for a demo pack with:

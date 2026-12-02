@@ -13,7 +13,7 @@ export function depthForPoints(points) {
 }
 
 // Map every normalized name and alias of one prompt to its canonical answer.
-// Shared by the solo game and the room server.
+// Shared by the room server and the pack checks.
 export function buildAnswerIndex(prompt) {
   const index = new Map()
   for (const answer of prompt.answers) {
@@ -35,70 +35,4 @@ export function gradeAnswer(index, input) {
   const answer = index.get(key)
   if (!answer) return { accepted: false, reason: key ? 'unknown' : 'blank' }
   return { accepted: true, name: answer.name, tier: answer.tier, points: tiers[answer.tier].points }
-}
-
-export function createGame(pack) {
-  if (pack.length === 0) throw new Error('A game needs at least one prompt.')
-  const rounds = pack.map((prompt) => ({ ...prompt, answers: buildAnswerIndex(prompt) }))
-  return { rounds, phase: 'ready', roundIndex: -1, results: [] }
-}
-
-function beginRound(game, roundIndex, now) {
-  return {
-    ...game,
-    phase: 'preview',
-    roundIndex,
-    previewDeadline: now + PREVIEW_MS,
-    answerDeadline: now + PREVIEW_MS + ANSWER_MS,
-    feedback: null,
-  }
-}
-
-function reveal(game, result) {
-  return { ...game, phase: 'reveal', results: [...game.results, result], feedback: null }
-}
-
-function reconcile(game, now) {
-  if (game.phase === 'preview' && now >= game.previewDeadline) {
-    game = { ...game, phase: 'answer' }
-  }
-  if (game.phase === 'answer' && now >= game.answerDeadline) {
-    return reveal(game, { outcome: 'timeout', points: 0 })
-  }
-  return game
-}
-
-export function updateGame(game, action, now) {
-  const previousPhase = game.phase
-  game = reconcile(game, now)
-
-  if (action.type === 'start' && ['ready', 'results'].includes(game.phase)) {
-    return beginRound({ ...game, results: [] }, 0, now)
-  }
-  if (action.type === 'advance' && previousPhase === 'reveal') {
-    const nextIndex = game.roundIndex + 1
-    return nextIndex === game.rounds.length
-      ? { ...game, phase: 'results' }
-      : beginRound(game, nextIndex, now)
-  }
-  if (action.type === 'submit' && previousPhase === 'answer' && game.phase === 'answer') {
-    const grade = gradeAnswer(game.rounds[game.roundIndex].answers, action.input)
-    if (!grade.accepted) {
-      return { ...game, feedback: { reason: grade.reason, input: action.input } }
-    }
-    const { name, tier, points } = grade
-    return reveal(game, { outcome: 'accepted', input: action.input, name, tier, points })
-  }
-  return game
-}
-
-export function phaseDeadline(game) {
-  if (game.phase === 'preview') return game.previewDeadline
-  if (game.phase === 'answer') return game.answerDeadline
-  return null
-}
-
-export function totals(game) {
-  const points = game.results.reduce((sum, result) => sum + result.points, 0)
-  return { points, depth: depthForPoints(points) }
 }

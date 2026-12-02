@@ -1,8 +1,8 @@
 export const tiers = {
-  plankton: { label: 'Plankton', points: 10 },
-  schooler: { label: 'Schooler', points: 30 },
-  rare: { label: 'Rare', points: 60 },
-  'deep-cut': { label: 'Deep Cut', points: 85 },
+  plankton: { label: 'Base camp', points: 10 },
+  schooler: { label: 'Ridge', points: 30 },
+  rare: { label: 'Summit', points: 60 },
+  'deep-cut': { label: 'First ascent', points: 85 },
 }
 
 export const prompts = [

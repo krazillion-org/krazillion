@@ -24,8 +24,8 @@ test('large prompts share immutable lookup and preserve independent scoring', ()
   console.log(`10k lookup prepared in ${(performance.now() - started).toFixed(1)} ms; heap delta ${((process.memoryUsage().heapUsed - heapBefore) / 1048576).toFixed(1)} MiB`)
   const rooms = ['A', 'B'].map((code) => createRoom({ code, rounds, previewMs: 0 }))
   for (const room of rooms) {
-    addPlayer(room, { id: 'a', name: 'Ada', icon: '🐙' })
-    addPlayer(room, { id: 'b', name: 'Bo', icon: '🐠' })
+    addPlayer(room, { id: 'a', name: 'Ada', icon: '🐐' })
+    addPlayer(room, { id: 'b', name: 'Bo', icon: '🦙' })
     start(room, 0)
   }
   assert.strictEqual(rooms[0].rounds, rooms[1].rounds)

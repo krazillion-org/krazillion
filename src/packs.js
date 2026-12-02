@@ -1,5 +1,5 @@
-// Prompt packs the room server can run. `fixture` is the three-round pack the
-// solo game and the one-laptop proof use. `classroom` keeps those three
+// Prompt packs the room server can run. `fixture` is the three-round Starter
+// pack the one-laptop proof uses. `classroom` keeps those three
 // rounds and adds four more for the seven-round class demo.
 //
 // The four classroom additions are PROPOSED: Milan and Claude drafted them on
@@ -37,7 +37,7 @@ export const classroomAdditions = [
   {
     text: 'Name a noble gas',
     // Group 18. The source includes oganesson only "in some cases"; it is
-    // accepted here as the Deep Cut.
+    // accepted here as the rarest tier, First ascent (`deep-cut`).
     source: 'https://en.wikipedia.org/wiki/Noble_gas',
     answers: [
       { name: 'Helium', aliases: [], tier: 'plankton' },

@@ -1,0 +1,436 @@
+/* The climbing scene behind a player's phone. The climber always stands on the
+   mountain: a ridge fixed at the ground line, whose ground texture scrolls down
+   as the player climbs. The ground, the crest, the sky and the weather change
+   through four altitude bands (data-zone): meadow below 500 m, rock to 1,200 m,
+   snow to 2,000 m, then the summit. Base camp is left behind below, a cloud
+   layer passes at about 700 m, and far peaks drift down slowly.
+
+   The room element carries the state: data-zone, data-phase, the hiking class
+   (a short walk while the scene climbs) and --depth-intervals, the altitude in
+   100 m steps. */
+
+/* Registered so that zone colours blend instead of switching. */
+@property --sky-top { syntax: '<color>'; inherits: true; initial-value: #3f8fd2; }
+@property --sky-mid { syntax: '<color>'; inherits: true; initial-value: #7dbde6; }
+@property --sky-low { syntax: '<color>'; inherits: true; initial-value: #d8eef2; }
+@property --far-1 { syntax: '<color>'; inherits: true; initial-value: #6b7fa6; }
+@property --far-2 { syntax: '<color>'; inherits: true; initial-value: #4f6288; }
+@property --ground-top { syntax: '<color>'; inherits: true; initial-value: #8ed46b; }
+@property --ground-body { syntax: '<color>'; inherits: true; initial-value: #5aa64a; }
+@property --ground-deep { syntax: '<color>'; inherits: true; initial-value: #2f6b35; }
+@property --ground-mark { syntax: '<color>'; inherits: true; initial-value: #3f8a3c; }
+@property --ground-dot { syntax: '<color>'; inherits: true; initial-value: #ffe27a; }
+
+.mountain-scene {
+  /* The ground line, where the climber stands, measured from the top. */
+  --camera-line: calc(100svh - clamp(150px, 27svh, 240px));
+  --depth-step: clamp(140px, 30.5svh, 230px);
+  --depth-offset: calc(var(--depth-intervals, 0) * var(--depth-step));
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  overflow: hidden;
+  background: linear-gradient(var(--sky-top), var(--sky-mid) 55%, var(--sky-low) 90%);
+  transition: --sky-top 1.2s ease-in-out, --sky-mid 1.2s ease-in-out, --sky-low 1.2s ease-in-out, --far-1 1.2s ease-in-out, --far-2 1.2s ease-in-out, --ground-top 1.2s ease-in-out, --ground-body 1.2s ease-in-out, --ground-deep 1.2s ease-in-out, --ground-mark 1.2s ease-in-out, --ground-dot 1.2s ease-in-out;
+}
+
+.room[data-zone="rock"]:not([data-phase="results"]) .mountain-scene {
+  --sky-top: #4f7fae;
+  --sky-mid: #93b3cc;
+  --sky-low: #d5dde4;
+  --far-1: #5f6e92;
+  --far-2: #46557a;
+  --ground-top: #a7a9b0;
+  --ground-body: #7d808b;
+  --ground-deep: #4e5260;
+  --ground-mark: #5d606b;
+  --ground-dot: #b9bcc4;
+}
+
+.room[data-zone="snow"]:not([data-phase="results"]) .mountain-scene {
+  --sky-top: #445a7c;
+  --sky-mid: #8396b0;
+  --sky-low: #c7d0dc;
+  --far-1: #56637f;
+  --far-2: #3d4863;
+  --ground-top: #ffffff;
+  --ground-body: #e3eaf3;
+  --ground-deep: #b4c3d6;
+  --ground-mark: #c5d3e4;
+  --ground-dot: #ffffff;
+}
+
+.room[data-zone="summit"]:not([data-phase="results"]) .mountain-scene {
+  --sky-top: #0b1233;
+  --sky-mid: #1c2a5a;
+  --sky-low: #3f5488;
+  --far-1: #2c3560;
+  --far-2: #1e2548;
+  --ground-top: #ffffff;
+  --ground-body: #d3e1f2;
+  --ground-deep: #8ea6c8;
+  --ground-mark: #a9c1df;
+  --ground-dot: #e8f4ff;
+}
+
+/* Results look back down at base camp. */
+.room[data-phase="results"] .mountain-scene { --depth-offset: 0px; opacity: .45; }
+
+.mountain-scene::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: var(--scanlines), linear-gradient(180deg, transparent 72%, #0d0f1a33 88%, #0d0f1a99);
+}
+
+/* ---------- sky and weather ---------- */
+
+.sun, .stars, .snowfall { position: absolute; transition: opacity 1.2s ease-in-out; }
+
+.sun {
+  /* Low in the sky, partly behind the far peaks and clear of the prompt card. */
+  top: calc(var(--camera-line) - min(40svh, 340px) + 24px);
+  right: 12%;
+  width: clamp(30px, 9.5vw, 58px);
+  aspect-ratio: 1;
+  background: #fff2b0;
+  border-radius: 38%;
+  box-shadow: 0 0 22px 10px #fff2b07a;
+}
+
+.room[data-zone="rock"]:not([data-phase="results"]) .sun { opacity: .55; }
+.room:is([data-zone="snow"], [data-zone="summit"]):not([data-phase="results"]) .sun { opacity: 0; }
+
+.stars {
+  inset: 0;
+  opacity: 0;
+  background:
+    radial-gradient(circle at 17px 23px, #fff8e1 0 1px, transparent 1.6px) 0 0 / 97px 83px,
+    radial-gradient(circle at 51px 61px, #f2f5fadd .6px, transparent 1.3px) 0 0 / 131px 109px,
+    radial-gradient(circle at 80px 12px, #ffe3b0bb 0 1px, transparent 1.6px) 0 0 / 173px 151px;
+  mask-image: linear-gradient(#000 20%, transparent 70%);
+}
+
+.room[data-zone="summit"]:not([data-phase="results"]) .stars { opacity: 1; }
+
+.snowfall {
+  inset: 0;
+  opacity: 0;
+  background:
+    radial-gradient(circle at 14px 27px, #ffffffdd 0 1.2px, transparent 1.8px) 19px 18px / 113px 161px,
+    radial-gradient(circle at 44px 31px, #ffffffaa .8px, transparent 1.4px) 12px 45px / 87px 107px,
+    radial-gradient(circle at 51px 58px, #ffffffbb 0 1.8px, transparent 2.4px) 24px 34px / 289px 321px;
+}
+
+.room[data-zone="snow"]:not([data-phase="results"]) .snowfall { opacity: .75; }
+.room[data-zone="summit"]:not([data-phase="results"]) .snowfall { opacity: 1; }
+
+/* Far peaks drift down slowly; clouds and base camp pass at full speed. */
+.far-peaks, .cloud-band, .camp { position: absolute; inset-inline: 0; }
+
+.far-peaks {
+  bottom: calc(100% - var(--camera-line) + 20px);
+  height: min(40svh, 340px);
+  transform: translateY(calc(var(--depth-offset) * .3));
+}
+
+.far-peaks i {
+  position: absolute;
+  inset: 0;
+  /* The top band of the box is snow, so only the tallest peaks get caps. */
+  background: linear-gradient(#f4f7fb 0 var(--snowline), var(--rock) var(--snowline));
+}
+
+.far-peaks i:nth-child(1) {
+  --rock: var(--far-1);
+  --snowline: 18%;
+  clip-path: polygon(0 62%, 9% 40%, 15% 47%, 27% 8%, 35% 26%, 41% 20%, 52% 46%, 60% 34%,
+    71% 0, 80% 22%, 86% 16%, 100% 44%, 100% 100%, 0 100%);
+}
+
+.far-peaks i:nth-child(2) {
+  --rock: var(--far-2);
+  --snowline: 42%;
+  clip-path: polygon(0 74%, 14% 52%, 22% 60%, 38% 38%, 49% 58%, 58% 50%, 70% 66%,
+    84% 46%, 92% 56%, 100% 50%, 100% 100%, 0 100%);
+}
+
+.cloud-band {
+  /* A layer of cloud at about 700 m. */
+  top: calc(var(--camera-line) - 7.5 * var(--depth-step));
+  height: var(--depth-step);
+  transform: translateY(var(--depth-offset));
+}
+
+.cloud-band i {
+  position: absolute;
+  display: block;
+  width: var(--cloud-width, 24%);
+  height: clamp(18px, 6vw, 46px);
+  clip-path: polygon(0 80%, 0 64%, 10% 64%, 10% 48%, 21% 48%, 21% 33%,
+    31% 33%, 31% 18%, 42% 18%, 42% 0, 53% 0, 53% 13%, 62% 13%, 62% 32%,
+    70% 32%, 70% 52%, 82% 52%, 82% 66%, 94% 66%, 94% 77%, 100% 77%,
+    100% 90%, 85% 90%, 85% 100%, 11% 100%, 11% 91%, 0 91%);
+  background: linear-gradient(24deg, #dbe5ee 0 32%, transparent 33%) 0 100% / 65% 65% no-repeat,
+    linear-gradient(#ffffff 63%, #eaf0f6 63% 84%, #cbd7e3 84%);
+  opacity: .94;
+}
+
+.cloud-band i:nth-child(1) { top: 10%; left: -4%; --cloud-width: 36%; }
+.cloud-band i:nth-child(2) { top: 38%; left: 48%; --cloud-width: 22%; }
+.cloud-band i:nth-child(3) { top: 66%; left: 20%; --cloud-width: 18%; }
+.cloud-band i:nth-child(4) { top: 24%; right: -6%; --cloud-width: 26%; }
+
+/* ---------- the mountain underfoot ---------- */
+
+/* The ridge stays put. A surface band sits above the body, whose texture
+   (tufts, strata or snow sparkle, by zone) scrolls down as the climb goes up. */
+.terrain {
+  position: absolute;
+  inset: calc(var(--camera-line) - 64px) 0 0;
+  background: var(--ground-top);
+  clip-path: polygon(0 64px, 16% 70px, 32% 66px, 50% 64px, 62% 52px, 74% 36px, 86% 22px, 100% 0, 100% 100%, 0 100%);
+}
+
+.terrain::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background:
+    conic-gradient(at 10px 3px, transparent 0 270deg, var(--ground-mark) 270deg) 0 var(--depth-offset) / 47px 31px,
+    conic-gradient(at 6px 3px, transparent 0 270deg, var(--ground-mark) 270deg) 23px calc(var(--depth-offset) + 15px) / 61px 43px,
+    radial-gradient(circle at 4px 4px, var(--ground-dot) 0 1.5px, transparent 2px) 9px calc(var(--depth-offset) + 7px) / 53px 37px,
+    linear-gradient(var(--ground-body), var(--ground-body) 45%, var(--ground-deep));
+  clip-path: polygon(0 70px, 16% 76px, 32% 72px, 50% 70px, 62% 58px, 74% 42px, 86% 28px, 100% 6px, 100% 100%, 0 100%);
+}
+
+.room[data-phase="reveal"] .terrain::after { transition: background-position 1.2s ease-in-out; }
+
+/* What stands on the crest ahead changes with the zone. */
+.crest { position: absolute; inset: 0; opacity: 0; transition: opacity 1.2s ease-in-out; }
+.room:is([data-zone="meadow"], [data-phase="results"]) .crest[data-for="meadow"],
+.room[data-zone="rock"]:not([data-phase="results"]) .crest[data-for="rock"],
+.room[data-zone="snow"]:not([data-phase="results"]) .crest[data-for="snow"],
+.room[data-zone="summit"]:not([data-phase="results"]) .crest[data-for="summit"] { opacity: 1; }
+.room:not([data-zone]) .crest[data-for="meadow"] { opacity: 1; }
+
+.crest i, .camp :is(i, span) { position: absolute; display: block; }
+.crest i { left: var(--left); bottom: calc(100% - var(--camera-line) + var(--rise) - 4px); }
+.crest i:nth-child(1) { --left: 58%; --rise: 8px; }
+.crest i:nth-child(2) { --left: 67%; --rise: 20px; }
+.crest i:nth-child(3) { --left: 80%; --rise: 36px; }
+.crest i:nth-child(4) { --left: 90%; --rise: 48px; }
+.crest[data-for="meadow"] i:nth-child(2) { --size: 54px; --needles: #2a5a3b; }
+.crest[data-for="meadow"] i:nth-child(4) { --size: 48px; --needles: #2a5a3b; }
+
+.pine {
+  width: var(--size, 40px);
+  aspect-ratio: 2 / 3;
+  background: var(--needles, #23482f);
+  clip-path: polygon(50% 0, 62% 22%, 56% 22%, 72% 46%, 64% 46%, 82% 74%, 56% 74%,
+    56% 100%, 44% 100%, 44% 74%, 18% 74%, 36% 46%, 28% 46%, 44% 22%, 38% 22%);
+}
+
+.pine.stunted { --size: 28px; --needles: #3d5a45; }
+.pine.snowy { --size: 36px; background: repeating-linear-gradient(#f4f8fc 0 5px, #2e4a3c 5px 12px); }
+
+.boulder {
+  width: var(--size, 44px);
+  aspect-ratio: 5 / 3;
+  background: linear-gradient(#c2c4cb 0 28%, #8a8d97 28% 68%, #626570 68%);
+  clip-path: polygon(0 100%, 6% 56%, 20% 40%, 28% 14%, 48% 0, 66% 10%, 80% 34%, 94% 46%, 100% 100%);
+}
+
+.crest[data-for="rock"] i:nth-child(2) { --size: 58px; }
+.crest[data-for="rock"] i:nth-child(3) { --size: 34px; }
+
+.drift {
+  width: var(--size, 56px);
+  height: calc(var(--size, 56px) * .34);
+  background: linear-gradient(#ffffff 0 45%, #d5e1ee 45%);
+  clip-path: polygon(0 100%, 10% 52%, 26% 28%, 44% 10%, 60% 0, 78% 18%, 92% 50%, 100% 100%);
+}
+
+.crest[data-for="snow"] i:nth-child(2) { --size: 72px; }
+.crest[data-for="summit"] i:nth-child(2) { --size: 80px; }
+
+.flag { width: 4px; height: 56px; background: #e3e8f0; }
+.flag::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 4px;
+  width: 28px;
+  height: 18px;
+  background: var(--sunset);
+  clip-path: polygon(0 0, 100% 35%, 0 100%);
+}
+
+/* Base camp, left behind below as the climb goes up. */
+.camp {
+  top: 0;
+  height: 100%;
+  transform: translateY(var(--depth-offset));
+}
+
+.camp :is(i, span) { bottom: calc(100% - var(--camera-line) - var(--sink, 2px)); }
+.camp i:nth-child(1) { left: -6px; --size: 40px; }
+.camp i:nth-child(2) { left: 21%; --size: 34px; --sink: 6px; --needles: #2a5a3b; }
+
+.tent { left: 33%; font: 34px/1 system-ui, sans-serif; }
+.tent::before { content: "⛺"; }
+
+.room[data-phase="reveal"] :is(.far-peaks, .cloud-band, .camp, .depth-ticks) {
+  transition: transform 1.2s ease-in-out;
+}
+
+/* ---------- the climber ---------- */
+
+.climber {
+  position: absolute;
+  z-index: 1;
+  top: calc(var(--camera-line) - 27px);
+  left: 9%;
+  width: 30px;
+  height: 30px;
+  filter: drop-shadow(0 1px 0 #0d0f1a88);
+}
+
+.climber::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 3px;
+  height: 3px;
+  box-shadow:
+    6px 0 #ff8a4c, 9px 0 #ff8a4c, 12px 0 #ff8a4c, 27px 0 #dfe6ef, 3px 3px #ff8a4c, 6px 3px #ff8a4c,
+    9px 3px #ff8a4c, 12px 3px #ff8a4c, 15px 3px #ff8a4c, 24px 3px #dfe6ef, 27px 3px #dfe6ef, 6px 6px #f2c9a0,
+    9px 6px #f2c9a0, 12px 6px #f2c9a0, 21px 6px #3f9d6b, 3px 9px #8a5a3c, 6px 9px #3f9d6b, 9px 9px #3f9d6b,
+    12px 9px #3f9d6b, 15px 9px #3f9d6b, 18px 9px #3f9d6b, 0 12px #8a5a3c, 3px 12px #8a5a3c, 6px 12px #3f9d6b,
+    9px 12px #3f9d6b, 12px 12px #3f9d6b, 15px 12px #3f9d6b, 0 15px #8a5a3c, 3px 15px #8a5a3c, 6px 15px #3f9d6b,
+    9px 15px #3f9d6b, 12px 15px #3f9d6b, 15px 15px #3f9d6b, 6px 18px #4a5578, 9px 18px #4a5578, 12px 18px #4a5578,
+    15px 18px #4a5578, 6px 21px #4a5578, 9px 21px #4a5578, 15px 21px #4a5578, 18px 21px #4a5578, 6px 24px #4a5578,
+    9px 24px #4a5578, 18px 24px #4a5578, 21px 24px #4a5578, 3px 27px #14161f, 6px 27px #14161f, 21px 27px #14161f,
+    24px 27px #14161f;
+}
+
+/* A short walk while the scene climbs at the reveal (set by room.js). */
+.room.hiking .climber { animation: hike-bob .36s steps(1, end) infinite; }
+.room.hiking .climber::before { animation: hike-step .36s steps(1, end) infinite; }
+
+@keyframes hike-bob {
+  0% { translate: 0 0; }
+  50% { translate: 0 -2px; }
+}
+
+@keyframes hike-step {
+  0% { box-shadow:
+    6px 0 #ff8a4c, 9px 0 #ff8a4c, 12px 0 #ff8a4c, 27px 0 #dfe6ef, 3px 3px #ff8a4c, 6px 3px #ff8a4c,
+    9px 3px #ff8a4c, 12px 3px #ff8a4c, 15px 3px #ff8a4c, 24px 3px #dfe6ef, 27px 3px #dfe6ef, 6px 6px #f2c9a0,
+    9px 6px #f2c9a0, 12px 6px #f2c9a0, 21px 6px #3f9d6b, 3px 9px #8a5a3c, 6px 9px #3f9d6b, 9px 9px #3f9d6b,
+    12px 9px #3f9d6b, 15px 9px #3f9d6b, 18px 9px #3f9d6b, 0 12px #8a5a3c, 3px 12px #8a5a3c, 6px 12px #3f9d6b,
+    9px 12px #3f9d6b, 12px 12px #3f9d6b, 15px 12px #3f9d6b, 0 15px #8a5a3c, 3px 15px #8a5a3c, 6px 15px #3f9d6b,
+    9px 15px #3f9d6b, 12px 15px #3f9d6b, 15px 15px #3f9d6b, 6px 18px #4a5578, 9px 18px #4a5578, 12px 18px #4a5578,
+    15px 18px #4a5578, 6px 21px #4a5578, 9px 21px #4a5578, 15px 21px #4a5578, 18px 21px #4a5578, 6px 24px #4a5578,
+    9px 24px #4a5578, 18px 24px #4a5578, 21px 24px #4a5578, 3px 27px #14161f, 6px 27px #14161f, 21px 27px #14161f,
+    24px 27px #14161f; }
+  50% { box-shadow:
+    6px 0 #ff8a4c, 9px 0 #ff8a4c, 12px 0 #ff8a4c, 27px 0 #dfe6ef, 3px 3px #ff8a4c, 6px 3px #ff8a4c,
+    9px 3px #ff8a4c, 12px 3px #ff8a4c, 15px 3px #ff8a4c, 24px 3px #dfe6ef, 27px 3px #dfe6ef, 6px 6px #f2c9a0,
+    9px 6px #f2c9a0, 12px 6px #f2c9a0, 21px 6px #3f9d6b, 3px 9px #8a5a3c, 6px 9px #3f9d6b, 9px 9px #3f9d6b,
+    12px 9px #3f9d6b, 15px 9px #3f9d6b, 18px 9px #3f9d6b, 0 12px #8a5a3c, 3px 12px #8a5a3c, 6px 12px #3f9d6b,
+    9px 12px #3f9d6b, 12px 12px #3f9d6b, 15px 12px #3f9d6b, 0 15px #8a5a3c, 3px 15px #8a5a3c, 6px 15px #3f9d6b,
+    9px 15px #3f9d6b, 12px 15px #3f9d6b, 15px 15px #3f9d6b, 6px 18px #4a5578, 9px 18px #4a5578, 12px 18px #4a5578,
+    15px 18px #4a5578, 9px 21px #4a5578, 12px 21px #4a5578, 15px 21px #4a5578, 9px 24px #4a5578, 12px 24px #4a5578,
+    15px 24px #4a5578, 18px 24px #4a5578, 6px 27px #14161f, 9px 27px #14161f, 15px 27px #14161f, 18px 27px #14161f; }
+}
+
+/* ---------- altitude ruler ---------- */
+
+.depth-ruler {
+  position: absolute;
+  inset: 0 13px 0 auto;
+  width: 1px;
+}
+
+.depth-ticks {
+  position: absolute;
+  bottom: calc(100% - var(--camera-line));
+  right: 0;
+  display: flex;
+  flex-direction: column-reverse;
+  width: 16px;
+  transform: translateY(var(--depth-offset));
+}
+
+.depth-tick {
+  display: flex;
+  flex: none;
+  align-items: flex-end;
+  justify-content: flex-end;
+  position: relative;
+  height: var(--depth-step);
+  border-inline-end: 2px solid #f2f5fa8c;
+  color: #ffffff;
+  font-size: 11px;
+  line-height: 1;
+  white-space: nowrap;
+  padding: 0 19px 3px 0;
+  text-shadow: 0 1px 2px #0d0f1a, 0 0 3px #0d0f1a;
+}
+
+.depth-tick::after {
+  content: "";
+  position: absolute;
+  inset: 0 0 0 auto;
+  width: 5px;
+  background: repeating-linear-gradient(to top, #f2f5fa99 0 2px, transparent 2px 10%);
+}
+
+.depth-tick::before {
+  content: "";
+  position: absolute;
+  bottom: 0;
+  right: 0;
+  width: 13px;
+  height: 2px;
+  background: #f2f5fabb;
+}
+
+.room:not([data-phase="results"]) .depth-ruler::after {
+  content: "YOU ━━◀";
+  position: absolute;
+  top: var(--camera-line);
+  right: -13px;
+  transform: translateY(-50%);
+  color: var(--sunset);
+  font-size: 11px;
+  white-space: nowrap;
+  text-shadow: 0 1px 2px #0d0f1a;
+}
+
+.room.urgent .mountain-scene { box-shadow: inset 0 0 65px #ff8a4c3d; }
+
+@media (min-width: 44rem) {
+  .depth-ruler { right: 24px; }
+  .cloud-band i { max-width: 200px; }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .room:is([data-zone="snow"], [data-zone="summit"]):not([data-phase="results"]) .snowfall {
+    animation: snowfall 7s linear infinite;
+  }
+  .room[data-zone="summit"]:not([data-phase="results"]) .snowfall { animation-duration: 4s; }
+
+  @keyframes snowfall {
+    to { background-position: 19px 179px, 12px 152px, 24px 355px; }
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .mountain-scene, .room[data-phase="reveal"] :is(.far-peaks, .cloud-band, .camp, .depth-ticks),
+  .room[data-phase="reveal"] .terrain::after, :is(.sun, .stars, .snowfall, .crest) { transition: none; }
+  .room.hiking .climber, .room.hiking .climber::before { animation: none; }
+}

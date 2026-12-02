@@ -13,15 +13,15 @@ async function join(page, code, name, creature) {
   await page.goto(`/room.html?join=${code}`)
   await page.getByLabel('Your name').fill(name)
   await page.getByRole('radio', { name: creature }).check()
-  await page.getByRole('button', { name: 'Dive in' }).click()
-  await expect(page.getByText('Waiting for the host to start the dive.')).toBeVisible()
+  await page.getByRole('button', { name: 'Join the climb' }).click()
+  await expect(page.getByText('Waiting for the host to start the climb.')).toBeVisible()
 }
 
 async function lockIn(page, text) {
   const field = page.getByRole('textbox', { name: 'Your answer' })
   await expect(field).toBeVisible({ timeout: 10_000 })
   await field.fill(text)
-  await page.getByRole('button', { name: 'Dive', exact: true }).click()
+  await page.getByRole('button', { name: 'Climb', exact: true }).click()
 }
 
 test('the host chooses the game, and reveals advance unless paused', async ({ browser }) => {
@@ -31,7 +31,7 @@ test('the host chooses the game, and reveals advance unless paused', async ({ br
   await host.goto('/room.html?host')
   await expect(host.locator('#room-code')).toHaveText(/^[A-Z]{6}$/)
   const code = await host.locator('#room-code').textContent()
-  await join(ada, code, 'Ada', '🐙')
+  await join(ada, code, 'Ada', '🐐')
 
   // Defaults: the server's pack, shuffled, auto-advancing after 10 s.
   const summary = ada.locator('#settings-summary')
@@ -61,8 +61,8 @@ test('the host chooses the game, and reveals advance unless paused', async ({ br
   await host.getByRole('button', { name: 'Fewer rounds' }).click()
   await expect(summary).toHaveText('Starter pack · 2 rounds · 15 s to answer · next prompt after 5 s')
 
-  await join(bo, code, 'Bo', '🐠')
-  await host.getByRole('button', { name: 'Start the dive (2)' }).click()
+  await join(bo, code, 'Bo', '🦙')
+  await host.getByRole('button', { name: 'Start the climb (2)' }).click()
   await expect(ada.getByText('Prompt 1 of 2')).toBeVisible()
 
   // Round 1 closes early, and the reveal counts down on every screen.

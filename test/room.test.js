@@ -13,8 +13,8 @@ const BUZZER = PREVIEW_MS + ANSWER_MS // answer deadline for round 1
 // A started room with Ada and Bo, answer entry open on round 1 at OPEN.
 function openRoom(pack = prompts) {
   const room = createRoom({ code: 'ABCDEF', pack })
-  addPlayer(room, { id: 'ada', name: 'Ada', icon: '🐙' })
-  addPlayer(room, { id: 'bo', name: 'Bo', icon: '🐠' })
+  addPlayer(room, { id: 'ada', name: 'Ada', icon: '🐐' })
+  addPlayer(room, { id: 'bo', name: 'Bo', icon: '🦙' })
   assert.deepEqual(start(room, 0), { ok: true })
   reconcile(room, OPEN)
   assert.equal(room.phase, 'answer')
@@ -65,15 +65,15 @@ test('the three-round fixture closes early, at the buzzer, then early again, and
 
 test('the lobby needs two players and closes admissions at start', () => {
   const room = createRoom({ code: 'ABCDEF', pack: prompts })
-  addPlayer(room, { id: 'ada', name: '  Ada  ', icon: '🐙' })
+  addPlayer(room, { id: 'ada', name: '  Ada  ', icon: '🐐' })
   assert.equal(seat(room, 'ada').name, 'Ada')
-  assert.deepEqual(addPlayer(room, { id: 'nameless', name: '  ', icon: '🐠' }), { ok: false, error: 'name-required' })
-  assert.deepEqual(addPlayer(room, { id: 'ada', name: 'Ada', icon: '🐙' }), { ok: false, error: 'duplicate-seat' })
+  assert.deepEqual(addPlayer(room, { id: 'nameless', name: '  ', icon: '🦙' }), { ok: false, error: 'name-required' })
+  assert.deepEqual(addPlayer(room, { id: 'ada', name: 'Ada', icon: '🐐' }), { ok: false, error: 'duplicate-seat' })
   assert.deepEqual(start(room, 0), { ok: false, error: 'not-enough-players' })
-  assert.deepEqual(addPlayer(room, { id: 'bo', name: 'Bo', icon: '🐙' }), { ok: false, error: 'icon-taken' })
-  addPlayer(room, { id: 'bo', name: 'Ada', icon: '🐠' }) // the same name is allowed; creatures tell them apart
+  assert.deepEqual(addPlayer(room, { id: 'bo', name: 'Bo', icon: '🐐' }), { ok: false, error: 'icon-taken' })
+  addPlayer(room, { id: 'bo', name: 'Ada', icon: '🦙' }) // the same name is allowed; creatures tell them apart
   assert.deepEqual(start(room, 0), { ok: true })
-  assert.deepEqual(addPlayer(room, { id: 'cy', name: 'Cy', icon: '🦀' }), { ok: false, error: 'closed' })
+  assert.deepEqual(addPlayer(room, { id: 'cy', name: 'Cy', icon: '🦊' }), { ok: false, error: 'closed' })
   assert.deepEqual(start(room, 1), { ok: false, error: 'already-started' })
   assert.equal(room.players.size, 2)
 })
@@ -100,7 +100,7 @@ test('identical answers earn identical gains', () => {
 
 test('the buzzer grades accepted, cleared and invalid drafts, including idle seats', () => {
   const room = createRoom({ code: 'ABCDEF', pack: prompts })
-  for (const [id, icon] of [['ada', '🐙'], ['bo', '🐠'], ['cy', '🦀'], ['di', '🐟']]) addPlayer(room, { id, name: id, icon })
+  for (const [id, icon] of [['ada', '🐐'], ['bo', '🦙'], ['cy', '🦊'], ['di', '🦉']]) addPlayer(room, { id, name: id, icon })
   start(room, 0)
   reconcile(room, OPEN)
   draft(room, 'ada', 0, 'Saturn', 4_000) // then disconnects; the saved draft still counts
@@ -138,8 +138,8 @@ test('at exactly the deadline the buzzer wins and an in-flight submit misses the
 
 test('a delayed wake-up skips from preview through the buzzer and closes only once', () => {
   const room = createRoom({ code: 'ABCDEF', pack: prompts })
-  addPlayer(room, { id: 'ada', name: 'Ada', icon: '🐙' })
-  addPlayer(room, { id: 'bo', name: 'Bo', icon: '🐠' })
+  addPlayer(room, { id: 'ada', name: 'Ada', icon: '🐐' })
+  addPlayer(room, { id: 'bo', name: 'Bo', icon: '🦙' })
   start(room, 0)
   assert.deepEqual(draft(room, 'ada', 0, 'Mars', OPEN - 1), { ok: false, error: 'stale' })
   assert.equal(reconcile(room, 90_000), true)
@@ -187,17 +187,17 @@ test('equal depths share a place and the next rank skips the occupied positions'
 
 test('each creature belongs to one seat, and leaving the lobby frees it', () => {
   const room = createRoom({ code: 'ABCDEF', pack: prompts })
-  addPlayer(room, { id: 'ada', name: 'Ada', icon: '🐙' })
-  addPlayer(room, { id: 'bo', name: 'Bo', icon: '🐠' })
-  assert.deepEqual(takenIcons(room), ['🐙', '🐠'])
-  assert.deepEqual(addPlayer(room, { id: 'cy', name: 'Cy', icon: '🐠' }), { ok: false, error: 'icon-taken' })
+  addPlayer(room, { id: 'ada', name: 'Ada', icon: '🐐' })
+  addPlayer(room, { id: 'bo', name: 'Bo', icon: '🦙' })
+  assert.deepEqual(takenIcons(room), ['🐐', '🦙'])
+  assert.deepEqual(addPlayer(room, { id: 'cy', name: 'Cy', icon: '🦙' }), { ok: false, error: 'icon-taken' })
 
   assert.deepEqual(removePlayer(room, 'bo'), { ok: true })
   assert.deepEqual(removePlayer(room, 'bo'), { ok: false, error: 'unknown-seat' })
-  assert.deepEqual(takenIcons(room), ['🐙'])
-  assert.deepEqual(addPlayer(room, { id: 'cy', name: 'Cy', icon: '🐠' }), { ok: true })
+  assert.deepEqual(takenIcons(room), ['🐐'])
+  assert.deepEqual(addPlayer(room, { id: 'cy', name: 'Cy', icon: '🦙' }), { ok: true })
 
-  // Once the dive starts the roster is fixed.
+  // Once the climb starts the roster is fixed.
   start(room, 0)
   assert.deepEqual(removePlayer(room, 'cy'), { ok: false, error: 'already-started' })
   assert.equal(room.players.size, 2)
@@ -208,8 +208,8 @@ test('each creature belongs to one seat, and leaving the lobby frees it', () => 
 // Ada and Bo in an auto-advancing room, answer entry open on round 1 at OPEN.
 function autoRoom(pack = prompts) {
   const room = createRoom({ code: 'ABCDEF', pack, autoAdvance: true })
-  addPlayer(room, { id: 'ada', name: 'Ada', icon: '🐙' })
-  addPlayer(room, { id: 'bo', name: 'Bo', icon: '🐠' })
+  addPlayer(room, { id: 'ada', name: 'Ada', icon: '🐐' })
+  addPlayer(room, { id: 'bo', name: 'Bo', icon: '🦙' })
   start(room, 0)
   reconcile(room, OPEN)
   return room
@@ -305,10 +305,10 @@ test('without auto-advance a reveal waits for the host, even after Resume', () =
   assert.equal(reconcile(room, 10 * 60_000), false)
 })
 
-test('the lobby can be configured, and the dive uses those settings', () => {
+test('the lobby can be configured, and the climb uses those settings', () => {
   const room = createRoom({ code: 'ABCDEF', pack: prompts })
-  addPlayer(room, { id: 'ada', name: 'Ada', icon: '🐙' })
-  addPlayer(room, { id: 'bo', name: 'Bo', icon: '🐠' })
+  addPlayer(room, { id: 'ada', name: 'Ada', icon: '🐐' })
+  addPlayer(room, { id: 'bo', name: 'Bo', icon: '🦙' })
   const rounds = createRoom({ code: 'X', pack: [prompts[2], prompts[0]] }).rounds
   assert.deepEqual(configure(room, { rounds: [], answerMs: 1, revealMs: 1, autoAdvance: true }), { ok: false, error: 'bad-settings' })
   assert.deepEqual(configure(room, { rounds, answerMs: 15_000, revealMs: 5_000, autoAdvance: true }), { ok: true })

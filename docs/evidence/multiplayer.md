@@ -135,3 +135,78 @@ Dated results for this workstream, oldest first. Add new entries at the end and 
   - The browser tests now click these controls.
   - A typo in the lobby test's copy of the fixture prompts made it fail whenever the shuffle drew the Great Lakes first. It now reads the prompts from `src/prompts.js`, and it passed 18 repeated runs.
   - The new settings network test compared a 15 s answer window exactly, but clock times are fractional milliseconds (14,999.999… ms), so it failed in roughly half of full runs. It now rounds, and `npm test` passed 12 runs in a row.
+
+### 2026-12-01 · Mountain theme, phase 1
+
+- Milan and Claude, on `mountain-theme` from `main` at `10e88f8`, following [phase 1 of the mountain theme plan](../plans/mountain-theme.md#phase-1-2d-re-theme-solo-and-rooms). Krazillion still copied Krillion's underwater dive. Milan chose a mountain expedition, recorded in the [decision log](../project-brief.md) on 2026-12-01.
+- **Only what players see changed.** Tier ids, the snapshot field `depth`, `depthForPoints` and scoring are as before, so the 1,300 m / 900 m proof and the classroom totals hold without changes.
+- **Words.**
+  - The plan's table is applied: Climb, Begin Ascent, Back to base camp, Climbers, Join the climb, Summit push complete and Altitude chart.
+  - Altitude is a positive "1,300 m". The solo ruler and climb log dropped the "−" sign and now count up.
+  - `leaveForSurface` is `leaveForBaseCamp`.
+  - Copy around those words follows: "rarer answers climb higher", "Start the climb", "That climb has already started", the solo reveal notes, "Keep climbing" and "Climb log · Higher = rarer".
+- **Tiers.** Labels only: Base camp, Ridge, Summit and First ascent, in `src/prompts.js` and the host's tier legend.
+- **Creatures.** `src/creatures.js` has 32 mountain animals and climbers.
+  - A Node check found 32 entries, 32 distinct, each a single codepoint with no joiner or variation selector.
+  - ⛷️ was left out because it needs a variation selector to show as an emoji.
+  - 🦬, 🦣 and 🦫 come from Emoji 13, so very old phones may show a box, as 🪼 and 🪸 could before.
+- **Palette.** Pine green (`--pine`) and sunset orange (`--sunset`) replace cyan and pink. Text is snow white, panels are slate, and backgrounds are an alpine dusk sky. Tier colours: Base camp slate-white, Ridge pine, Summit sunset, First ascent alpenglow violet.
+- **Solo scenery.**
+  - The zones are `forest`, `alpine` and `summit`, at the old 500 m and 900 m thresholds. The sky darkens, and stars and snow appear, as the climb goes up.
+  - Base camp, with a ⛺ and pixel pines, slides down as altitude rises, so the camera scrolls up. Far peaks drift at 0.3× speed, and a cloud layer passes at about 700 m.
+  - The krill is now a CSS pixel climber on a rope, and the reveal emblem is a flagged peak.
+  - The menu shows a dusk sky over snow-capped peaks and pines.
+- **Rooms.**
+  - Every screen has an alpine dusk background with a range of peaks, and the host lobby gets the full sunset.
+  - On the host chart, altitude runs up the track, with 0 m at the bottom. Answer tags sit above a climber, or below one in the top half of the scale, so the leader's tag stays inside the chart.
+  - The room settings controls, the reveal countdown, Pause and Next take the new tokens: pine button rows, stepper, switch and pack list, and sunset Start, Next and Show results buttons.
+- **Tests.** In `test/` and `e2e/`, the emoji 🐙 🐠 🦀 🐟 are now 🐐 🦙 🦊 🦉, and the button, heading and chart names follow the new words. The classroom rehearsal names its players "Climber 01" to "Climber 30".
+- Gate:
+  - `npm test` passed 60 tests.
+  - `npm run test:multiplayer` passed 5 browser tests. The 1,300 m / 900 m proof took 40.0 s.
+  - `npm run test:classroom` passed with 30 players and 7 of 7 rounds.
+- **Screenshots.** A throwaway Playwright script ran against the built site and saved 34 screenshots at 390 × 844 and 1280 × 800. It covered:
+  - the solo menu, preview, answer, a reveal in each zone, and results;
+  - the join screen, and the host and phone lobbies;
+  - the host chart while answering and at two reveals, and a phone at the reveal;
+  - host and phone results;
+  - a 16-player dense reveal.
+  
+  The review caught the climber's rope running down through the solo results page, and bubble rings left around the tier emblem. The rope is now hidden on results, and the rings are snowflakes. Not checked: real phones, Safari and Firefox.
+
+### 2026-12-01 · Hosted games only: solo removed, climbing scene on phones
+
+- Milan and Claude, on `mountain-theme`, after phase 1 above. Milan: the application exists to run hosted games, so solo play goes, and its climbing animation should play on players' phones instead. Recorded in the [decision log](../project-brief.md) and as step 7 of the [plan](../plans/mountain-theme.md#phase-1-2d-re-theme-solo-and-rooms).
+- **Removed.** `src/main.js`, `src/style.css`, and the solo phase machine in `src/game.js` (`createGame`, `updateGame`, `phaseDeadline`, `totals`). The server still uses the grading code, timings and `depthForPoints`, which stay. `test/game.test.js` now covers answer grading only; round timing and retries were already covered by `test/room.test.js`. `npm test` went from 60 to 56 tests.
+- **Menu.** `/` keeps the mountain scenery and offers **Join room** (the large button, since most people opening the site are players) and **Host room**. "How to play" describes a hosted game. The page needs no script.
+- **Phone scene.** The solo scene moved into `src/scene.css` and sits behind the player's screens in `room.html`. `src/room.js` sets the zone, the climbing flag and the camera offset on the room element from `you.depth`, and adds ruler ticks as the player climbs.
+  - As in solo, the climb happens at the reveal: while answering, a locked-in answer's metres are held back from the scene, though the altitude readout and the "Locked in" panel show them at once, as before.
+  - The lobby shows the climber at base camp, and results show the scene dimmed with the climber at the top.
+- **Phone reveal.** The solo reveal replaces the old outcome panel at the reveal: the flagged-peak emblem, the tier name, the answer, "+60 pts · climb 600 m" and the tier note, on a translucent panel. A wrong answer shows "No foothold" and "“Atlantis” isn’t on the list". The waiting line follows it: "Next prompt soon." ("Results soon." before the last reveal), "Paused by the host." or "Waiting for the host…".
+- **Tests.** The browser proof now checks the phone reveal (`Summit`, `“Southern”`, `+60 pts` for Ada, `No foothold` and `“Atlantis” isn’t on the list` for Bo), and the lobby test checks that closing an empty room returns to a menu with **Host room**.
+- Gate:
+  - `npm test` passed 56 tests.
+  - `npm run test:multiplayer` passed 5 browser tests (proof 40.5 s).
+  - `npm run test:classroom` passed with 30 players and 7 of 7 rounds.
+- **Screenshots.** A throwaway Playwright script saved 32 screenshots at 390 × 844 and 1280 × 800, plus a 375 × 600 phone. They cover the menu, join, both lobbies, a phone in preview, typing, locked in, the "Use Mars" suggestion, a retry, each reveal and results, the host chart and results, and a 16-player dense reveal.
+  - The review caught a grey "No foothold" over a snow cap, so the reveal now sits on a translucent panel. It also caught the room's own background peaks showing through the dimmed results scene, so players no longer get them.
+  - On the 375 × 600 phone the answer box, the Climb button and "Use Mars" all fit below the scene's ground line.
+  - Not checked: real phones, Safari and Firefox.
+
+### 2026-12-01 · A grounded climber: meadow, rock, snow and summit
+
+- Milan and Claude, on `mountain-theme`, after `4e5c3e6` was pushed. Milan found that the climber looked as if he were floating on a rope. Once base camp slid below the screen, the climber hung in empty sky. Milan suggested showing height through the mountain's climate instead, from grassy and sunny to winter.
+- **Change.** Everything is in `src/scene.css`, the scene markup in `room.html` and `renderScene()` in `src/room.js`.
+  - The rope is gone. A ridge stays at the ground line, so the climber always stands on it, and its ground texture scrolls down as the player climbs. Base camp (tent and two pines) still falls away below, and the cloud layer and far peaks still pass at their own speeds.
+  - There are four bands instead of three, with new thresholds to suit real games (a three-round game reaches about 2,500 m, and the class rehearsal reached 4,150 m): meadow below 500 m, rock to 1,200 m, snow to 2,000 m, then the summit.
+  - The ground, the objects on the crest (pines, boulders, a snowy pine and drifts, a summit flag), the sky, the sun, the stars and falling snow all change with the band.
+  - The colours are registered custom properties (`@property`), so the sky and ground blend from one band to the next during the 1.2 s climb instead of switching.
+  - The climber takes two-frame steps while the scene climbs. Reduced motion turns off the steps, the blending and the falling snow.
+  - The base of the mountain is now a sunny day. The menu and the host screen keep the dusk sky.
+- Gate:
+  - `npm test` passed 56 tests.
+  - `npm run test:multiplayer` passed 5 browser tests (proof 40.3 s).
+  - `npm run test:classroom` passed with 30 players and 7 of 7 rounds.
+- **Screenshots.** A throwaway Playwright script took Ada's phone at 390 × 844 through 850 m (rock), 1,450 m (snow) and 2,050 m (summit), with one frame mid-climb at each reveal and the snow and summit reveals at 1,280 × 800. Bo, on a 375 × 600 phone, stayed in the meadow and missed round 2.
+  - The review moved the sun, which had been hidden behind the prompt card on phones, down to sit partly behind the far peaks.
+  - Not checked: real phones, Safari and Firefox. Safari before 16.4 and Firefox before 128 don't support `@property`, so the colours switch at once instead of blending.

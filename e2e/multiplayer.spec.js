@@ -19,19 +19,19 @@ function recordFrames(page) {
 }
 
 const answerField = (page) => page.getByRole('textbox', { name: 'Your answer' })
-const lane = (host, name) => host.getByRole('list', { name: 'Depth chart' }).getByRole('listitem').filter({ hasText: name })
+const lane = (host, name) => host.getByRole('list', { name: 'Altitude chart' }).getByRole('listitem').filter({ hasText: name })
 
 async function submitAnswer(page, text) {
   await answerField(page).fill(text)
-  await page.getByRole('button', { name: 'Dive', exact: true }).click()
+  await page.getByRole('button', { name: 'Climb', exact: true }).click()
 }
 
 async function join(page, code, name, creature) {
   await page.goto(`/room.html?join=${code}`)
   await page.getByLabel('Your name').fill(name)
   await page.getByRole('radio', { name: creature }).check()
-  await page.getByRole('button', { name: 'Dive in' }).click()
-  await expect(page.getByText('Waiting for the host to start the dive.')).toBeVisible()
+  await page.getByRole('button', { name: 'Join the climb' }).click()
+  await expect(page.getByText('Waiting for the host to start the climb.')).toBeVisible()
 }
 
 test('one host and two phones play the fixture to 1,300 m and 900 m', async ({ browser }, testInfo) => {
@@ -63,15 +63,15 @@ test('one host and two phones play the fixture to 1,300 m and 900 m', async ({ b
     await host.getByRole('link', { name: 'Host room' }).click()
     await expect(host.locator('#room-code')).toHaveText(/^[A-Z]{6}$/)
     const code = await host.locator('#room-code').textContent()
-    await join(ada, code, 'Ada', '🐙')
-    await join(bo, code, 'Bo', '🐠')
-    await expect(host.locator('#roster').getByRole('listitem')).toHaveText(['🐙 Ada', '🐠 Bo'])
+    await join(ada, code, 'Ada', '🐐')
+    await join(bo, code, 'Bo', '🦙')
+    await expect(host.locator('#roster').getByRole('listitem')).toHaveText(['🐐 Ada', '🦙 Bo'])
     // The fixture's expected depths need its prompts in order, and this proof
     // checks that a reveal holds for the host, so it turns auto-advance off.
     await host.getByRole('radio', { name: 'Pack order' }).check()
     await host.getByRole('switch', { name: 'Auto-advance' }).uncheck()
     await expect(ada.locator('#settings-summary')).toHaveText('Starter pack · 3 rounds · 25 s to answer · host moves on')
-    await host.getByRole('button', { name: 'Start the dive (2)' }).click()
+    await host.getByRole('button', { name: 'Start the climb (2)' }).click()
 
     // ---------- round 1: early close after two lock-ins ----------
     for (const phone of [ada, bo]) await expect(answerField(phone)).toBeVisible({ timeout: 6_000 })
@@ -127,8 +127,11 @@ test('one host and two phones play the fixture to 1,300 m and 900 m', async ({ b
     await expect(lane(host, 'Ada').locator('.diver-answer strong')).toHaveText('Southern')
     await expect(lane(host, 'Bo').locator('.diver-answer strong')).toHaveText('“Atlantis”')
     await expect(lane(host, 'Bo').locator('.diver-answer small')).toHaveText('not on the list')
-    await expect(ada.locator('#outcome-title')).toHaveText('Southern')
-    await expect(bo.locator('#outcome-title')).toHaveText('“Atlantis”')
+    await expect(ada.locator('#reveal-title')).toHaveText('Summit')
+    await expect(ada.locator('#reveal-answer')).toHaveText('“Southern”')
+    await expect(ada.locator('#reveal-points')).toHaveText('+60 pts')
+    await expect(bo.locator('#reveal-title')).toHaveText('No foothold')
+    await expect(bo.locator('#reveal-answer')).toHaveText('“Atlantis” isn’t on the list')
     record(2, 'Ada', 'Antarctic Ocean (left in box)', 'Ada · 700 m', await laneText('Ada'))
     record(2, 'Bo', 'Atlantis (left in box)', 'Bo · 300 m', await laneText('Bo'))
     record(2, 'Ada phone', '—', '700 m', await phoneDepth(ada))
@@ -145,7 +148,7 @@ test('one host and two phones play the fixture to 1,300 m and 900 m', async ({ b
     await bo.reload()
     await expect(answerField(bo)).toBeVisible()
     await expect(phoneDepth(bo)).resolves.toBe('300 m')
-    await expect(host.getByRole('list', { name: 'Depth chart' }).getByRole('listitem')).toHaveCount(2)
+    await expect(host.getByRole('list', { name: 'Altitude chart' }).getByRole('listitem')).toHaveCount(2)
     await submitAnswer(bo, 'Lake Huron')
     await expect(host.getByRole('button', { name: 'Show results' })).toBeVisible()
     await expect(lane(host, 'Bo').locator('.diver-answer strong')).toHaveText('Huron')
@@ -154,13 +157,13 @@ test('one host and two phones play the fixture to 1,300 m and 900 m', async ({ b
 
     // Results wait for the host too.
     await host.waitForTimeout(1_000)
-    await expect(host.getByRole('heading', { name: 'Dive complete' })).toBeHidden()
+    await expect(host.getByRole('heading', { name: 'Summit push complete' })).toBeHidden()
     await host.getByRole('button', { name: 'Show results' }).click()
 
     // ---------- results ----------
     const standings = host.locator('#standings li')
     await expect(standings).toHaveCount(2)
-    record('final', 'host standings', '—', '1st 🐙 Ada 1,300 m | 2nd 🐠 Bo 900 m',
+    record('final', 'host standings', '—', '1st 🐐 Ada 1,300 m | 2nd 🦙 Bo 900 m',
       (await standings.allInnerTexts()).map((text) => text.replace(/\s+/g, ' ').trim()).join(' | '))
     record('final', 'Ada phone', '—', '1st place · 1,300 m',
       `${await ada.locator('#final-rank').textContent()} · ${await ada.locator('#final-depth').textContent()}`)

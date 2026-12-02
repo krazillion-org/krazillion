@@ -3,15 +3,32 @@
   <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="theme-color" content="#101827">
+    <meta name="theme-color" content="#1b1d3a">
     <title>Krazillion · Room</title>
     <link rel="stylesheet" href="/src/room.css">
+    <link rel="stylesheet" href="/src/scene.css">
   </head>
   <body>
-    <div class="water" aria-hidden="true"></div>
+    <div class="sky" aria-hidden="true"><span class="sky-peaks"></span></div>
     <p id="connection" class="connection" role="status" hidden></p>
 
     <main id="room" class="room" data-role="" data-phase="connecting">
+      <div class="player-only mountain-scene" aria-hidden="true">
+        <span class="sun"></span>
+        <div class="stars"></div>
+        <div class="far-peaks"><i></i><i></i></div>
+        <div class="cloud-band"><i></i><i></i><i></i><i></i></div>
+        <div class="terrain"></div>
+        <div class="crest" data-for="meadow"><i class="pine"></i><i class="pine"></i><i class="pine"></i><i class="pine"></i></div>
+        <div class="crest" data-for="rock"><i class="boulder"></i><i class="boulder"></i><i class="boulder"></i><i class="pine stunted"></i></div>
+        <div class="crest" data-for="snow"><i class="drift"></i><i class="drift"></i><i class="pine snowy"></i><i class="drift"></i></div>
+        <div class="crest" data-for="summit"><i class="drift"></i><i class="drift"></i><i class="drift"></i><i class="flag"></i></div>
+        <div class="camp"><i class="pine"></i><i class="pine"></i><span class="tent"></span></div>
+        <div class="snowfall"></div>
+        <span class="climber"></span>
+        <div class="depth-ruler"><div id="depth-ticks" class="depth-ticks"></div></div>
+      </div>
+
       <section id="screen-connecting" class="screen centered" aria-live="polite">
         <p class="eyebrow">Krazillion</p>
         <h1 id="connecting-text">Connecting…</h1>
@@ -20,7 +37,7 @@
       <section id="screen-error" class="screen centered" hidden>
         <p class="eyebrow">Krazillion</p>
         <h1 id="error-text" tabindex="-1"></h1>
-        <a class="action" href="/">Back to the surface</a>
+        <a class="action" href="/">Back to base camp</a>
       </section>
 
       <section id="screen-join" class="screen centered" aria-labelledby="join-heading" hidden>
@@ -37,9 +54,9 @@
             <div id="creature-picker" class="creature-picker"></div>
           </fieldset>
           <p id="join-feedback" class="feedback" role="alert"></p>
-          <button class="action primary" type="submit">Dive in</button>
+          <button class="action primary" type="submit">Join the climb</button>
         </form>
-        <a class="back-link" href="/">Back to the surface</a>
+        <a class="back-link" href="/">Back to base camp</a>
       </section>
 
       <section id="screen-lobby" class="screen" hidden>
@@ -53,12 +70,12 @@
         <div class="player-only you-card panel">
           <p class="eyebrow">You’re in room <span id="player-room-code"></span></p>
           <p class="you-line"><span id="you-icon" class="creature" aria-hidden="true"></span> <strong id="you-name"></strong></p>
-          <p class="muted">Waiting for the host to start the dive.</p>
+          <p class="muted">Waiting for the host to start the climb.</p>
           <p id="settings-summary" class="settings-summary"></p>
           <button id="leave-room" class="action" type="button">Leave room</button>
         </div>
         <div class="host-only roster-panel panel">
-          <h2>Divers <span id="roster-count"></span></h2>
+          <h2>Climbers <span id="roster-count"></span></h2>
           <ul id="roster" class="roster"></ul>
           <p id="roster-empty" class="muted">Players appear here as they join.</p>
           <form id="settings-form" class="settings-form" aria-labelledby="settings-heading">
@@ -81,8 +98,8 @@
             <div id="setting-reveal" class="segments" role="radiogroup" aria-labelledby="reveal-label"></div>
           </form>
           <div class="lobby-actions">
-            <button id="start" class="action primary" type="button" disabled>Start the dive</button>
-            <button id="close-room" class="action" type="button">Close room · back to the surface</button>
+            <button id="start" class="action primary" type="button" disabled>Start the climb</button>
+            <button id="close-room" class="action" type="button">Close room · back to base camp</button>
           </div>
         </div>
       </section>
@@ -96,14 +113,14 @@
         </header>
 
         <div class="host-only chart-wrap">
-          <ol id="chart" class="chart" aria-label="Depth chart"></ol>
+          <ol id="chart" class="chart" aria-label="Altitude chart"></ol>
           <div class="host-controls">
             <p id="host-status" class="muted" role="status"></p>
             <ul id="tier-legend" class="tier-legend" aria-label="Answer colours" hidden>
-              <li data-tier="plankton">Plankton +10</li>
-              <li data-tier="schooler">Schooler +30</li>
-              <li data-tier="rare">Rare +60</li>
-              <li data-tier="deep-cut">Deep Cut +85</li>
+              <li data-tier="plankton">Base camp +10</li>
+              <li data-tier="schooler">Ridge +30</li>
+              <li data-tier="rare">Summit +60</li>
+              <li data-tier="deep-cut">First ascent +85</li>
               <li data-tier="miss">Miss +0</li>
             </ul>
             <div class="reveal-actions">
@@ -115,7 +132,7 @@
 
         <div class="player-only player-round">
           <div class="readouts">
-            <p class="readout"><span>Depth</span><strong id="player-depth">0 m</strong></p>
+            <p class="readout"><span>Altitude</span><strong id="player-depth">0 m</strong></p>
             <p class="readout"><span>Score</span><strong id="player-points">0</strong></p>
           </div>
           <form id="answer-form" class="answer-form" hidden>
@@ -124,7 +141,7 @@
             <div class="answer-controls">
               <input id="answer" name="answer" type="text" autocomplete="off" autocapitalize="off"
                 spellcheck="false" enterkeyhint="send" placeholder="type one answer…" maxlength="200">
-              <button id="answer-submit" class="action submit" type="submit">Dive</button>
+              <button id="answer-submit" class="action submit" type="submit">Climb</button>
             </div>
             <button id="answer-suggestion" class="action" type="button" hidden></button>
           </form>
@@ -132,13 +149,21 @@
             <p id="outcome-title" class="outcome-title"></p>
             <p id="outcome-detail" class="muted"></p>
           </div>
+          <div id="player-reveal" class="player-reveal" role="status" hidden>
+            <div class="tier-emblem" aria-hidden="true"></div>
+            <h2 id="reveal-title" class="reveal-title"></h2>
+            <p id="reveal-answer" class="reveal-answer"></p>
+            <p class="reveal-score"><span id="reveal-points"></span><span id="reveal-gain"></span></p>
+            <p id="reveal-note" class="reveal-note"></p>
+            <p id="reveal-wait" class="reveal-wait"></p>
+          </div>
         </div>
       </section>
 
       <section id="screen-results" class="screen" aria-labelledby="results-heading" hidden>
         <header class="results-header">
           <p class="eyebrow">Krazillion</p>
-          <h1 id="results-heading" tabindex="-1">Dive complete</h1>
+          <h1 id="results-heading" tabindex="-1">Summit push complete</h1>
         </header>
         <div class="host-only">
           <ol id="podium" class="podium" aria-label="Podium"></ol>
@@ -152,7 +177,7 @@
           <p id="final-rank" class="final-rank"></p>
           <p id="final-depth" class="final-depth"></p>
         </div>
-        <a id="results-surface" class="action" href="/">Back to the surface</a>
+        <a id="results-base-camp" class="action" href="/">Back to base camp</a>
       </section>
     </main>
     <script type="module" src="/src/room.js"></script>
