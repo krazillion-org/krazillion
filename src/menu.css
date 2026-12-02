@@ -32,12 +32,15 @@ h1, p { margin: 0; }
 }
 
 /* Alpine dusk: a violet sky over a sunset, with peaks and pines below. */
+/* The scene fills the first screen. */
 .surface-sky {
   position: absolute;
-  inset: 0;
+  inset: 0 0 auto;
+  height: 100vh;
+  height: 100svh;
   z-index: -1;
   background:
-    radial-gradient(ellipse at 78% 52%, #ffb36b66, transparent 42%),
+    radial-gradient(ellipse at 64% 46%, #ffb36b66, transparent 42%),
     linear-gradient(180deg, #23265a 0%, #4a3f7e 24%, #8a5f96 40%, #e48a74 54%, #ffb27a 60%, #151827 74%);
 }
 
@@ -52,8 +55,8 @@ h1, p { margin: 0; }
 
 .surface-sun {
   position: absolute;
-  top: 55%;
-  left: 78%;
+  top: 45%;
+  left: 64%;
   width: clamp(2.35rem, 10vw, 3.8rem);
   aspect-ratio: 1;
   transform: translate(-50%, -50%);
@@ -115,12 +118,14 @@ h1, p { margin: 0; }
   opacity: .9;
 }
 
-.surface-cloud-title { --cloud-width: min(32vw, 15rem); top: 18%; left: 8%; }
-.surface-cloud-high { --cloud-width: min(24vw, 11rem); top: 12%; right: 8%; transform: scaleX(-1); }
-.surface-cloud-left { --cloud-width: min(34vw, 17rem); top: 33%; left: 4%; }
-.surface-cloud-middle { --cloud-width: min(18vw, 9rem); top: 30%; left: 54%; transform: scaleX(-1); }
-.surface-cloud-low { --cloud-width: min(22vw, 12rem); top: 44%; left: 30%; }
-.surface-cloud-edge { --cloud-width: min(20vw, 10rem); top: 41%; right: -5%; transform: scaleX(-1); }
+/* On phones the clouds keep clear of the text: two at the very top, the rest
+   low over the range. Wide screens move them into the margins (see below). */
+.surface-cloud-title { --cloud-width: min(32vw, 15rem); top: 1%; left: -7%; }
+.surface-cloud-high { --cloud-width: min(24vw, 11rem); top: 2.5%; right: -4%; transform: scaleX(-1); }
+.surface-cloud-left { --cloud-width: min(34vw, 17rem); top: 44.5%; left: -8%; }
+.surface-cloud-middle { --cloud-width: min(18vw, 9rem); top: 41.5%; left: 70%; transform: scaleX(-1); }
+.surface-cloud-low { --cloud-width: min(22vw, 12rem); top: 49%; left: 38%; }
+.surface-cloud-edge { --cloud-width: min(20vw, 10rem); top: 47%; right: -6%; transform: scaleX(-1); }
 
 .surface-content {
   display: flex;
@@ -129,11 +134,10 @@ h1, p { margin: 0; }
   min-height: 100vh;
   min-height: 100svh;
   margin-inline: auto;
-  padding: clamp(3rem, 13svh, 7rem) .625rem clamp(1.5rem, 13svh, 7.5rem);
+  padding: clamp(2.5rem, 8svh, 5rem) .625rem clamp(1.25rem, 6svh, 3rem);
 }
 
 .surface-heading {
-  min-height: 35svh;
   text-align: center;
 }
 
@@ -164,32 +168,27 @@ h1, p { margin: 0; }
   font-size: clamp(.95rem, 4vw, 1.1rem);
   letter-spacing: .105em;
   line-height: 1.55;
+  text-shadow: 1px 1px #23265a;
   text-wrap: pretty;
 }
 
-.surface-instructions {
-  margin: 0 .375rem 1.25rem;
-  font-size: 1.05rem;
+/* Three climbers on the near slope, racing for the summit. */
+.surface-climber {
+  position: absolute;
+  font-size: clamp(.95rem, 3.6vw, 1.35rem);
+  line-height: 1;
+  transform: translate(-50%, -100%);
+  filter: drop-shadow(0 1px #0e1018);
 }
 
-.surface-instructions summary {
-  width: fit-content;
-  padding: .45rem .55rem;
-  color: #eef2f7;
-  background: #1d2233dc;
-  cursor: pointer;
-  font-size: .9rem;
-  letter-spacing: .16em;
-  text-transform: uppercase;
-}
+.surface-climber-low { left: 23%; top: 59.9%; }
+.surface-climber-mid { left: 28%; top: 57.9%; }
+.surface-climber-top { left: 33%; top: 55.8%; }
 
-.surface-instructions p {
-  margin: .35rem 0 0;
-  padding: .6rem .75rem;
-  border: 1px solid #4d5670;
-  color: var(--surface-ink);
-  background: #1d2233;
-  line-height: 1.5;
+.surface-rooms {
+  display: grid;
+  gap: .75rem;
+  margin-block-start: auto;
 }
 
 .surface-start {
@@ -197,7 +196,7 @@ h1, p { margin: 0; }
   align-items: center;
   justify-content: center;
   gap: clamp(.65rem, 4vw, 1.15rem);
-  min-height: clamp(3.5rem, 11svh, 4.5rem);
+  min-height: clamp(3.5rem, 9svh, 4.5rem);
   padding: .65rem .5rem;
   border: 3px solid var(--surface-sunset);
   border-radius: 0;
@@ -216,12 +215,6 @@ h1, p { margin: 0; }
   flex: none;
   clip-path: polygon(50% 0, 100% 100%, 0 100%);
   background: currentColor;
-}
-
-.surface-rooms {
-  display: grid;
-  gap: .75rem;
-  margin-block-start: auto;
 }
 
 .surface-host {
@@ -243,14 +236,107 @@ h1, p { margin: 0; }
 .surface-start:hover { background: #2a3045; }
 .surface-start:active { transform: translateY(2px); }
 
+/* How to play sits under the summary, in the open sky. Its steps open over
+   the scenery instead of pushing the buttons, so the page never scrolls. */
+.surface-instructions {
+  position: relative;
+  z-index: 1;
+  align-self: center;
+  margin: clamp(.75rem, 2.5svh, 1.5rem) 0 0;
+  font-size: 1.05rem;
+}
+
+.surface-instructions summary {
+  width: fit-content;
+  margin-inline: auto;
+  padding: .45rem .7rem;
+  border: 1px solid #4d5670;
+  color: #c9cfe0;
+  background: #1d2233c8;
+  cursor: pointer;
+  font-size: .95rem;
+  letter-spacing: .16em;
+  text-transform: uppercase;
+}
+
+.surface-instructions summary:hover { color: var(--surface-ink); }
+
+.surface-instructions ol {
+  position: absolute;
+  top: calc(100% + .35rem);
+  left: 50%;
+  width: min(calc(100vw - 1.25rem), 26rem);
+  translate: -50% 0;
+  display: grid;
+  gap: .35rem;
+  margin: 0;
+  padding: .6rem .75rem .6rem 2.1rem;
+  border: 1px solid #4d5670;
+  color: var(--surface-ink);
+  background: #1d2233f2;
+  box-shadow: inset 0 0 0 2px #0e1018, 0 6px 18px #0b0d16a0;
+  line-height: 1.35;
+}
+
+.surface-instructions li::marker { color: var(--surface-sunset); }
+.surface-instructions strong { color: #ffd9b0; font-weight: 400; }
+
 .surface :focus-visible {
   outline-color: #fff4b0;
   outline-offset: 4px;
 }
 
+/* Wide screens: the page is often on a projector, so the type grows. */
+@media (min-width: 48rem) and (min-height: 600px) {
+  .surface-content { width: min(100%, 40rem); }
+  .surface-heading h1 { font-size: clamp(4.8rem, 11svh, 7rem); }
+  .surface-subtitle { font-size: clamp(1.65rem, 3.6svh, 2.1rem); }
+  .surface-summary { max-width: 34rem; font-size: clamp(1.1rem, 2.6svh, 1.45rem); }
+  .surface-climber { font-size: clamp(1.35rem, 3svh, 1.9rem); }
+  .surface-instructions { font-size: 1.25rem; }
+  .surface-instructions summary { font-size: 1.1rem; }
+  .surface-instructions ol { width: 32rem; }
+  .surface-sun { left: 76%; top: 41%; }
+  .surface-sky {
+    background:
+      radial-gradient(ellipse at 76% 44%, #ffb36b66, transparent 42%),
+      linear-gradient(180deg, #23265a 0%, #4a3f7e 24%, #8a5f96 40%, #e48a74 54%, #ffb27a 60%, #151827 74%);
+  }
+  .surface-cloud-title { top: 15%; left: 5%; }
+  .surface-cloud-high { top: 9%; right: 7%; }
+  .surface-cloud-left { top: 31%; left: 2%; }
+  .surface-cloud-middle { top: 29%; left: auto; right: 12%; }
+  .surface-cloud-edge { top: 42%; right: -3%; }
+}
+
 @media (max-height: 450px) {
   .surface-content { padding-block: 1.5rem; }
-  .surface-heading { min-height: auto; }
   .surface-subtitle { margin-block: .5rem; }
-  .surface-instructions { margin-block-start: 1rem; }
+  .surface-climber { display: none; }
+  .surface-rooms { margin-block-start: 1rem; }
+}
+
+/* Gentle motion: drifting clouds, a breathing sun, climbers stepping in place.
+   Everything here is off for anyone who asks for reduced motion. */
+@media (prefers-reduced-motion: no-preference) {
+  .surface-cloud { animation: drift var(--drift-time, 38s) ease-in-out infinite alternate; }
+  .surface-cloud-high { --drift-time: 46s; --drift: -3.5vw; }
+  .surface-cloud-left { --drift-time: 52s; }
+  .surface-cloud-middle { --drift-time: 34s; --drift: -2.5vw; }
+  .surface-cloud-low { --drift-time: 42s; --drift: 3vw; }
+  .surface-cloud-edge { --drift-time: 30s; --drift: -2vw; }
+  .surface-sun { animation: glow 6s ease-in-out infinite alternate; }
+  .surface-climber { animation: step 2.4s steps(2, jump-none) infinite; }
+  .surface-climber-mid { animation-delay: -.8s; }
+  .surface-climber-top { animation-delay: -1.6s; }
+}
+
+@keyframes drift { to { translate: var(--drift, 4vw) 0; } }
+
+@keyframes glow {
+  to { box-shadow: 0 0 1.1rem .45rem #ffb36bb0, 0 0 2.6rem 1.1rem #ff9a5a60; }
+}
+
+@keyframes step {
+  50% { translate: 0 -2px; }
 }
