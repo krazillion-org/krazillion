@@ -391,6 +391,49 @@ test('a room with no commands for the idle limit closes for everyone still conne
   assert.equal(app.rooms.has(code), false)
 })
 
+test('a ping always gets a pong and never counts as room activity', async (t) => {
+  const { app, port } = await startServer({ idleRoomMs: 300, sweepMs: 20 })
+  t.after(() => app.close())
+
+  // A socket that hasn't joined anything can ping without being told to join.
+  const lurker = await connect(port)
+  lurker.send({ type: 'ping' })
+  await lurker.next(ofType('pong'), 'unbound pong')
+  lurker.send({ type: 'peek', code: 'ZZZZZZ' })
+  assert.equal((await lurker.next(ofType('error'))).error, 'no-such-room')
+  assert.equal(lurker.log.filter(ofType('error')).length, 1, 'the ping itself caused no error')
+
+  // Seated pages pinging every 50 ms still let the room expire for lack of commands.
+  const { host, code } = await createRoom(port)
+  const ada = await join(port, code, 'Ada', '🐙')
+  const pinging = setInterval(() => [host, ada].forEach((client) => client.send({ type: 'ping' })), 50)
+  t.after(() => clearInterval(pinging))
+  await host.next(ofType('pong'), 'seated pong')
+  await ada.next(ofType('closed'), 'idle close despite pings', 2_000)
+  assert.equal(app.rooms.has(code), false)
+  clearInterval(pinging)
+  lurker.socket.close()
+})
+
+test('the server drops a connection that stops answering its pings', async (t) => {
+  const { app, port } = await startServer({ heartbeatMs: 50 })
+  t.after(() => app.close())
+  const { host, code } = await createRoom(port)
+
+  // A client that never answers protocol pings, like a phone that lost signal.
+  const silent = new WebSocket(`ws://127.0.0.1:${port}/room`, { autoPong: false })
+  await once(silent, 'open')
+  const closed = once(silent, 'close')
+  silent.send(JSON.stringify({ type: 'join', code, name: 'Ada', icon: '🐙' }))
+  await host.next(snapshot((view) => byName(view, 'Ada')?.connected === true), 'Ada joins')
+
+  await closed
+  await host.next(snapshot((view) => byName(view, 'Ada')?.connected === false), 'Ada dropped')
+  await sleep(200)
+  assert.equal(host.socket.readyState, WebSocket.OPEN, 'a client that answers pings stays connected')
+  host.socket.close()
+})
+
 test('pages are revalidated on every load while hashed assets cache for good', async (t) => {
   const { mkdtemp, mkdir, writeFile, rm } = await import('node:fs/promises')
   const { tmpdir } = await import('node:os')

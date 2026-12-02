@@ -90,3 +90,17 @@ Dated results for this workstream, oldest first. Add new entries at the end and 
 - **Live.** The service is at <https://krazillion.onrender.com>. Milan reported that a game worked as expected. The devices, networks and player count weren't recorded, so the real-phone playtest is still open.
 - **Probe from a laptop.** `GET /` returned 200 after 32.4 s, because the free instance was asleep and had to start. Afterwards, `GET /room.html` returned 200 in 0.16 s, and both pages sent `Cache-Control: no-cache`. A `wss://krazillion.onrender.com/room` connection answered a `peek` for an unknown code with `no-such-room` in 376 ms, which confirms secure WebSockets work through Render's proxy.
 - Limits: the free plan sleeps after 15 minutes without incoming traffic, takes about a minute to wake, and may restart at any time. A sleep or restart ends any open rooms. Phones waiting in a lobby send no messages, so a long, quiet lobby could let the server sleep. A keepalive is listed on the status page.
+
+### 2026-12-01 · Keepalive for quiet lobbies
+
+- Milan and Claude, on `keepalive`, following the [keepalive plan](../plans/keepalive.md). Render's free plan sleeps after 15 minutes without incoming traffic, and a lobby where nobody types sends nothing, so a long, quiet lobby could let the server sleep and end its room.
+- **Change.**
+  - Every page sends `{ type: 'ping' }` every 25 s. The server replies `{ type: 'pong' }` before any room code runs, so pings never count as room activity and never return `not-joined` on an unseated socket.
+  - If a pong doesn't arrive within 10 s, the page gives up on that connection and reconnects through the existing resume path, without waiting for a dead socket to close. This covers phones that change network.
+  - The server sends a WebSocket protocol ping every 30 s and terminates any connection that didn't answer the previous one. Normal close handling then marks that player disconnected.
+- Gate:
+  - `npm test` passed 48 tests, with two new network tests: an unseated ping gets a pong and no error, and pings every 50 ms still let a room expire at its idle limit; and a client that never answers protocol pings is dropped and shown disconnected, while a normal client stays connected.
+  - `npm run test:multiplayer` passed 4 browser tests, and `npm run test:classroom` passed with 30 players and 7 of 7 rounds (46.4 s).
+  - In Chromium, a host page sent its first ping at 25.1 s and got the pong straight away.
+- Mutation check: not handling pings, and counting pings as room activity, each failed the ping test. Not terminating dead connections made the heartbeat test time out.
+- Not yet checked: a lobby left quiet for 20 minutes on the live site, which needs this merged and deployed.

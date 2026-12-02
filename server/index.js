@@ -6,6 +6,7 @@
 //                     | { type: 'peek', code }   (look up a room without joining it)
 //   host:             { type: 'start' } | { type: 'advance', round } | { type: 'close' }   (lobby or results)
 //   player:           { type: 'draft', round, text } | { type: 'submit', round, text } | { type: 'leave' }   (lobby)
+//   any connection:   { type: 'ping' }   keeps the connection busy; not room activity
 // Server → client:
 //   { type: 'room', code, open, full, taken }   reply to peek: whether it still admits players, creatures taken
 //   { type: 'welcome', role, code, token }  once per bound connection
@@ -14,9 +15,12 @@
 //   { type: 'feedback', round, attempt?, accepted, reason?, name?, tier?, points?, suggestion? }  sender only
 //   { type: 'suggestion', round, attempt, name }   delayed semantic suggestion, sender only
 //   { type: 'error', error, command }       sender only
+//   { type: 'pong' }                        reply to ping
 //
 // A public server caps how many rooms exist at once, and closes rooms nobody
 // has been connected to for a while or that have had no commands for longer.
+// Pages ping every 25 s so hosts that sleep idle servers see traffic, and the
+// server pings every connection so ones that died without closing are dropped.
 
 import { randomBytes, randomUUID } from 'node:crypto'
 import { existsSync } from 'node:fs'
@@ -119,6 +123,7 @@ export function createAppServer({
   emptyRoomMs = 30 * MINUTE, // close a room after this long with no one connected
   idleRoomMs = 120 * MINUTE, // close a room after this long with no commands
   sweepMs = MINUTE, // how often to look for rooms to close
+  heartbeatMs = 30_000, // drop a connection that misses a protocol ping for this long
 } = {}) {
   const rounds = prepareRounds(demoPack ? validateDemoPack(demoPack).prompts : pack)
   const semantics = demoPack && semantic && createSemanticSuggestions(demoPack, semantic)
@@ -334,8 +339,23 @@ export function createAppServer({
     return outcome.ok ? null : outcome
   }
 
+  // A connection that hasn't answered the previous protocol ping is gone.
+  const heartbeat = setInterval(() => {
+    for (const client of wss.clients) {
+      if (client.isAlive === false) {
+        client.terminate()
+        continue
+      }
+      client.isAlive = false
+      client.ping()
+    }
+  }, heartbeatMs)
+  heartbeat.unref()
+
   wss.on('connection', (socket) => {
     const session = {}
+    socket.isAlive = true
+    socket.on('pong', () => { socket.isAlive = true })
     socket.on('message', (data) => {
       let message
       try {
@@ -346,6 +366,8 @@ export function createAppServer({
       if (!message || typeof message.type !== 'string') {
         return send(socket, { type: 'error', error: 'bad-message' })
       }
+      // Answered before a room sees it, so pings never count as room activity.
+      if (message.type === 'ping') return send(socket, { type: 'pong' })
       const failure = session.entry ? command(socket, message, session) : bindFresh(socket, message, session)
       if (failure?.error) send(socket, { type: 'error', error: failure.error, command: message.type })
     })
@@ -370,6 +392,7 @@ export function createAppServer({
     },
     close() {
       clearInterval(sweeper)
+      clearInterval(heartbeat)
       for (const entry of rooms.values()) clearTimeout(entry.timer)
       for (const client of wss.clients) client.terminate()
       wss.close()
