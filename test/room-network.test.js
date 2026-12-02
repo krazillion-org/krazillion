@@ -81,10 +81,10 @@ test('the server keeps answers private until the reveal and lets seats resume', 
 
   const { host, code, token: hostToken } = await createRoom(port)
   assert.match(code, /^[A-Z]{6}$/)
-  const ada = await join(port, code.toLowerCase(), 'Ada', '🐙') // codes are case-insensitive
-  const bo = await join(port, code, 'Bo', '🐠')
+  const ada = await join(port, code.toLowerCase(), 'Ada', '🐐') // codes are case-insensitive
+  const bo = await join(port, code, 'Bo', '🦙')
   const lobby = await host.next(snapshot((view) => view.players.length === 2), 'two-player lobby')
-  assert.deepEqual(lobby.players.map(({ name, icon }) => [name, icon]), [['Ada', '🐙'], ['Bo', '🐠']])
+  assert.deepEqual(lobby.players.map(({ name, icon }) => [name, icon]), [['Ada', '🐐'], ['Bo', '🦙']])
 
   // Only the host can run the game.
   ada.send({ type: 'start' })
@@ -112,7 +112,7 @@ test('the server keeps answers private until the reveal and lets seats resume', 
 
   // Admissions are closed and players cannot advance.
   const late = await connect(port)
-  late.send({ type: 'join', code, name: 'Cy', icon: '🦀' })
+  late.send({ type: 'join', code, name: 'Cy', icon: '🦊' })
   assert.deepEqual(await late.next(ofType('error')), { type: 'error', error: 'closed', command: 'join' })
   late.socket.close()
 
@@ -166,9 +166,9 @@ test('the buzzer closes a round on its own and reveals drafts to the host only',
   const { app, port } = await startServer({ answerMs: 300 })
   t.after(() => app.close())
   const { host, code } = await createRoom(port)
-  const ada = await join(port, code, 'Ada', '🐙')
-  const bo = await join(port, code, 'Bo', '🐠')
-  const cy = await join(port, code, 'Cy', '🦀')
+  const ada = await join(port, code, 'Ada', '🐐')
+  const bo = await join(port, code, 'Bo', '🦙')
+  const cy = await join(port, code, 'Cy', '🦊')
   host.send({ type: 'start' })
   await Promise.all([ada, bo, cy].map((client) => client.next(snapshot((view) => view.phase === 'answer'))))
   ada.send({ type: 'draft', round: 0, text: 'Saturn' })
@@ -191,8 +191,8 @@ test('an early close cancels the pending buzzer', async (t) => {
   const { app, port } = await startServer({ answerMs: 300 })
   t.after(() => app.close())
   const { host, code } = await createRoom(port)
-  const ada = await join(port, code, 'Ada', '🐙')
-  const bo = await join(port, code, 'Bo', '🐠')
+  const ada = await join(port, code, 'Ada', '🐐')
+  const bo = await join(port, code, 'Bo', '🦙')
   host.send({ type: 'start' })
   await Promise.all([ada, bo].map((client) => client.next(snapshot((view) => view.phase === 'answer'))))
   ada.send({ type: 'submit', round: 0, text: 'Mars' })
@@ -216,14 +216,14 @@ test('bad requests get errors and do not bind a seat', async (t) => {
   client.socket.send('not json')
   assert.equal((await client.next(ofType('error'))).error, 'bad-message')
   await expectError({ type: 'draft', round: 0, text: 'Mars' }, 'not-joined')
-  await expectError({ type: 'join', code: 'ZZZZZZ', name: 'Ada', icon: '🐙' }, 'no-such-room')
+  await expectError({ type: 'join', code: 'ZZZZZZ', name: 'Ada', icon: '🐐' }, 'no-such-room')
   const { host, code } = await createRoom(port)
   await expectError({ type: 'join', code, name: 'Ada', icon: '🍕' }, 'icon-required')
-  await expectError({ type: 'join', code, name: 'A'.repeat(25), icon: '🐙' }, 'name-too-long')
+  await expectError({ type: 'join', code, name: 'A'.repeat(25), icon: '🐐' }, 'name-too-long')
   await expectError({ type: 'resume', code, token: 'guess' }, 'bad-token')
   host.send({ type: 'start' })
   assert.equal((await host.next(ofType('error'))).error, 'not-enough-players')
-  host.send({ type: 'join', code, name: 'Host', icon: '🐙' })
+  host.send({ type: 'join', code, name: 'Host', icon: '🐐' })
   assert.equal((await host.next(ofType('error'))).error, 'already-joined')
   for (const other of [client, host]) other.socket.close()
 })
@@ -232,17 +232,17 @@ test('the join screen can see taken creatures, and a second player cannot take o
   const { app, port } = await startServer()
   t.after(() => app.close())
   const { host, code } = await createRoom(port)
-  const ada = await join(port, code, 'Ada', '🐙')
+  const ada = await join(port, code, 'Ada', '🐐')
 
   const visitor = await connect(port)
   visitor.send({ type: 'peek', code: code.toLowerCase() })
-  assert.deepEqual(await visitor.next(ofType('room')), { type: 'room', code, open: true, full: false, taken: ['🐙'] })
-  visitor.send({ type: 'join', code, name: 'Bo', icon: '🐙' })
+  assert.deepEqual(await visitor.next(ofType('room')), { type: 'room', code, open: true, full: false, taken: ['🐐'] })
+  visitor.send({ type: 'join', code, name: 'Bo', icon: '🐐' })
   assert.deepEqual(await visitor.next(ofType('error')), { type: 'error', error: 'icon-taken', command: 'join' })
-  visitor.send({ type: 'join', code, name: 'Bo', icon: '🐠' })
+  visitor.send({ type: 'join', code, name: 'Bo', icon: '🦙' })
   await visitor.next(ofType('welcome'))
   const lobby = await host.next(snapshot((view) => view.players.length === 2))
-  assert.deepEqual(lobby.players.map(({ icon }) => icon), ['🐙', '🐠'])
+  assert.deepEqual(lobby.players.map(({ icon }) => icon), ['🐐', '🦙'])
   for (const client of [host, ada, visitor]) client.socket.close()
 })
 
@@ -250,8 +250,8 @@ test('a player can leave the lobby and free their creature', async (t) => {
   const { app, port } = await startServer()
   t.after(() => app.close())
   const { host, code } = await createRoom(port)
-  const ada = await join(port, code, 'Ada', '🐙')
-  const bo = await join(port, code, 'Bo', '🐠')
+  const ada = await join(port, code, 'Ada', '🐐')
+  const bo = await join(port, code, 'Bo', '🦙')
   await host.next(snapshot((view) => view.players.length === 2))
 
   const boClosed = once(bo.socket, 'close') // listen before the server can close it
@@ -263,12 +263,12 @@ test('a player can leave the lobby and free their creature', async (t) => {
   assert.deepEqual(after.players.map(({ name }) => name), ['Ada'])
 
   // Bo's creature is free again, and his old token no longer resumes a seat.
-  const cy = await join(port, code, 'Cy', '🐠')
+  const cy = await join(port, code, 'Cy', '🦙')
   const stale = await connect(port)
   stale.send({ type: 'resume', code, token: bo.token })
   assert.equal((await stale.next(ofType('error'))).error, 'bad-token')
 
-  // Once the dive starts, nobody can leave.
+  // Once the climb starts, nobody can leave.
   host.send({ type: 'start' })
   await ada.next(snapshot((view) => view.phase === 'preview'))
   ada.send({ type: 'leave' })
@@ -282,8 +282,8 @@ test('the host can close the room from the lobby but not mid-game', async (t) =>
 
   // Mid-game, closing is refused so players are not stranded.
   const busy = await createRoom(port)
-  const p1 = await join(port, busy.code, 'Ada', '🐙')
-  const p2 = await join(port, busy.code, 'Bo', '🐠')
+  const p1 = await join(port, busy.code, 'Ada', '🐐')
+  const p2 = await join(port, busy.code, 'Bo', '🦙')
   busy.host.send({ type: 'start' })
   await p1.next(snapshot((view) => view.phase === 'preview'))
   busy.host.send({ type: 'close' })
@@ -293,7 +293,7 @@ test('the host can close the room from the lobby but not mid-game', async (t) =>
 
   // From the lobby, everyone is told and the room disappears.
   const { host, code } = await createRoom(port)
-  const ada = await join(port, code, 'Ada', '🐙')
+  const ada = await join(port, code, 'Ada', '🐐')
   const closings = [host, ada].map((client) => once(client.socket, 'close')) // listen before closing
   host.send({ type: 'close' })
   for (const [index, client] of [host, ada].entries()) {
@@ -349,7 +349,7 @@ test('a room nobody is connected to closes after the empty limit', async (t) => 
   const { app, port } = await startServer({ emptyRoomMs: 200, sweepMs: 20 })
   t.after(() => app.close())
   const { host, code, token } = await createRoom(port)
-  const ada = await join(port, code, 'Ada', '🐙')
+  const ada = await join(port, code, 'Ada', '🐐')
 
   // One connected seat, host or player, keeps the room.
   host.socket.close()
@@ -377,7 +377,7 @@ test('a room with no commands for the idle limit closes for everyone still conne
   const { app, port } = await startServer({ idleRoomMs: 300, sweepMs: 20 })
   t.after(() => app.close())
   const { host, code } = await createRoom(port)
-  const ada = await join(port, code, 'Ada', '🐙')
+  const ada = await join(port, code, 'Ada', '🐐')
   const closings = [host, ada].map((client) => once(client.socket, 'close'))
 
   // Any command, even a refused one, counts as activity.
@@ -409,7 +409,7 @@ test('a ping always gets a pong and never counts as room activity', async (t) =>
 
   // Seated pages pinging every 50 ms still let the room expire for lack of commands.
   const { host, code } = await createRoom(port)
-  const ada = await join(port, code, 'Ada', '🐙')
+  const ada = await join(port, code, 'Ada', '🐐')
   const pinging = setInterval(() => [host, ada].forEach((client) => client.send({ type: 'ping' })), 50)
   t.after(() => clearInterval(pinging))
   await host.next(ofType('pong'), 'seated pong')
@@ -428,7 +428,7 @@ test('the server drops a connection that stops answering its pings', async (t) =
   const silent = new WebSocket(`ws://127.0.0.1:${port}/room`, { autoPong: false })
   await once(silent, 'open')
   const closed = once(silent, 'close')
-  silent.send(JSON.stringify({ type: 'join', code, name: 'Ada', icon: '🐙' }))
+  silent.send(JSON.stringify({ type: 'join', code, name: 'Ada', icon: '🐐' }))
   await host.next(snapshot((view) => byName(view, 'Ada')?.connected === true), 'Ada joins')
 
   await closed
@@ -452,7 +452,7 @@ test('the host chooses packs and settings in the lobby, and players see them', a
   })
   assert.equal(lobby.roundCount, 7)
 
-  const ada = await join(port, code, 'Ada', '🐙')
+  const ada = await join(port, code, 'Ada', '🐐')
   const seen = await ada.next(snapshot(), 'player lobby')
   assert.equal(seen.settings.packName, 'Classroom')
   assert.equal(seen.choices, undefined, 'only the host gets the choices')
@@ -470,7 +470,7 @@ test('the host chooses packs and settings in the lobby, and players see them', a
     assert.equal((await host.next(ofType('error'), JSON.stringify(settings))).error, 'bad-settings', JSON.stringify(settings))
   }
 
-  const bo = await join(port, code, 'Bo', '🐠')
+  const bo = await join(port, code, 'Bo', '🦙')
   host.send({ type: 'start' })
   const first = await bo.next(snapshot((view) => view.phase === 'preview'), 'preview')
   assert.equal(first.prompt, packs.fixture[0].text)
@@ -486,8 +486,8 @@ test('a shuffled, auto-advancing game reaches results with no host at all', asyn
   const { host, code } = await createRoom(port)
   host.send({ type: 'configure', settings: { order: 'shuffled', rounds: 5, autoAdvance: true } })
   await host.next(snapshot((view) => view.settings.rounds === 5), 'configured')
-  const ada = await join(port, code, 'Ada', '🐙')
-  await join(port, code, 'Bo', '🐠')
+  const ada = await join(port, code, 'Ada', '🐐')
+  await join(port, code, 'Bo', '🦙')
   host.send({ type: 'start' })
   await host.next(snapshot((view) => view.phase === 'preview'), 'started')
   host.socket.close() // the host's tab closes; the game must not stall
@@ -512,8 +512,8 @@ test('each shuffled game draws its own order', async (t) => {
   const firsts = new Set()
   for (let game = 0; game < 8; game += 1) {
     const { host, code } = await createRoom(port)
-    const ada = await join(port, code, 'Ada', '🐙')
-    const bo = await join(port, code, 'Bo', '🐠')
+    const ada = await join(port, code, 'Ada', '🐐')
+    const bo = await join(port, code, 'Bo', '🦙')
     host.send({ type: 'start' })
     firsts.add((await ada.next(snapshot((view) => view.phase === 'preview'), `game ${game + 1}`)).prompt)
     for (const client of [host, ada, bo]) client.socket.close()
@@ -525,8 +525,8 @@ test('Pause holds a reveal for the host, Resume restarts it, and Next skips it',
   const { app, port } = await startServer({ revealMs: 300, settings: { autoAdvance: true } })
   t.after(() => app.close())
   const { host, code } = await createRoom(port)
-  const ada = await join(port, code, 'Ada', '🐙')
-  const bo = await join(port, code, 'Bo', '🐠')
+  const ada = await join(port, code, 'Ada', '🐐')
+  const bo = await join(port, code, 'Bo', '🦙')
   host.send({ type: 'start' })
   const lockIn = async (round, [a, b]) => {
     for (const phone of [ada, bo]) await phone.next(snapshot((view) => view.phase === 'answer' && view.round === round))
@@ -610,8 +610,8 @@ test('semantic matching bypasses built-in packs even when configured', async (t)
     const { app, port } = await startServer({ pack, semantic: { retrieve: () => { called = true } } })
     try {
       const { host, code } = await createRoom(port)
-      const ada = await join(port, code, 'Ada', '🐙')
-      await join(port, code, 'Bo', '🐠')
+      const ada = await join(port, code, 'Ada', '🐐')
+      await join(port, code, 'Bo', '🦙')
       host.send({ type: 'start' })
       await ada.next(snapshot((view) => view.phase === 'answer'))
       ada.send({ type: 'submit', round: 0, text: 'far away guess', attempt: 1 })
@@ -634,8 +634,8 @@ test('semantic replies are private and discarded on editing, retry, reconnect an
   const { app, port } = await startServer({ demoPack: largePack(3), semantic, answerMs: 800 })
   t.after(() => app.close())
   const { host, code } = await createRoom(port)
-  let ada = await join(port, code, 'Ada', '🐙')
-  const bo = await join(port, code, 'Bo', '🐠')
+  let ada = await join(port, code, 'Ada', '🐐')
+  const bo = await join(port, code, 'Bo', '🦙')
   host.send({ type: 'start' })
   await ada.next(snapshot((view) => view.phase === 'answer'))
   const submit = (client, text, attempt) => {

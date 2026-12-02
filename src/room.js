@@ -3,6 +3,7 @@
 // clock locally, and sends commands. See server/index.js for the protocol.
 
 import { creatures } from './creatures.js'
+import { depthForPoints } from './game.js'
 import { tiers } from './prompts.js'
 
 const params = new URLSearchParams(location.search)
@@ -14,7 +15,8 @@ const ENDED = 4001 // the player left or the host closed the room; don't reconne
 const PEEK_EVERY = 3_000 // refresh taken creatures while the join form is open
 const PING_EVERY = 25_000 // keeps hosts that sleep quiet servers awake while anyone is connected
 const PONG_WITHIN = 10_000 // a connection that doesn't answer a ping by then is treated as lost
-const DENSE_AFTER = 12 // more divers than this switch the host chart to narrow lanes
+const DENSE_AFTER = 12 // more climbers than this switch the host chart to narrow lanes
+const TICK_METRES = 100 // one step of the phone's altitude ruler and scene camera
 
 const byId = (id) => document.getElementById(id)
 const roomEl = byId('room')
@@ -167,9 +169,9 @@ function receive(message) {
   } else if (message.type === 'room') {
     showRoomInfo(message)
   } else if (message.type === 'left') {
-    leaveForSurface()
+    leaveForBaseCamp()
   } else if (message.type === 'closed') {
-    if (view?.role === 'host' || mode === 'host') leaveForSurface()
+    if (view?.role === 'host' || mode === 'host') leaveForBaseCamp()
     else {
       ended = true
       saveSeat(null)
@@ -180,7 +182,7 @@ function receive(message) {
 }
 
 // Forget this tab's seat and go back to the menu.
-function leaveForSurface() {
+function leaveForBaseCamp() {
   ended = true
   saveSeat(null)
   location.assign('/')
@@ -204,7 +206,7 @@ function showRoomInfo({ code, open, full, taken: icons }) {
 
 const joinErrors = {
   'no-such-room': 'No room has that code. Check it with the host.',
-  closed: 'That dive has already started.',
+  closed: 'That climb has already started.',
   'name-required': 'Enter a name.',
   'name-too-long': 'Use a name of 24 characters or fewer.',
   'icon-required': 'Pick a creature.',
@@ -257,7 +259,7 @@ function showScreen(name) {
   shownScreen = name
 }
 
-function showError(text, href = '/', label = 'Back to the surface') {
+function showError(text, href = '/', label = 'Back to base camp') {
   cancelClock()
   showScreen('error')
   byId('error-text').textContent = text
@@ -270,6 +272,8 @@ function showError(text, href = '/', label = 'Back to the surface') {
 function render() {
   roomEl.dataset.role = view.role
   roomEl.dataset.phase = view.phase
+  roomEl.dataset.round = view.round
+  if (view.role === 'player') renderScene()
   const screen = view.phase === 'lobby' ? 'lobby' : view.phase === 'results' ? 'results' : 'round'
   showScreen(screen)
   if (screen === 'lobby') renderLobby()
@@ -307,6 +311,26 @@ function moveFocus() {
   else if (view.phase === 'reveal' && view.role === 'host') byId('advance').focus()
 }
 
+// The climbing scene behind a player's phone. As in the old solo game, the
+// climb happens at the reveal: while answering, a locked-in answer's metres are
+// held back from the scene, though the altitude readout already shows them.
+function renderScene() {
+  const { you } = view
+  const held = view.phase === 'answer' && you.result ? depthForPoints(you.result.points) : 0
+  const altitude = Math.max(0, you.depth - held)
+  roomEl.style.setProperty('--depth-intervals', altitude / TICK_METRES)
+  roomEl.dataset.zone = altitude > 900 ? 'summit' : altitude >= 500 ? 'alpine' : 'forest'
+  roomEl.dataset.climbing = String(altitude > 0)
+  // Keep the ruler at least 2 km above the climber.
+  const ticks = byId('depth-ticks')
+  for (let metres = ticks.children.length * TICK_METRES; metres <= altitude + 2_000; metres += TICK_METRES) {
+    const tick = document.createElement('span')
+    tick.className = 'depth-tick'
+    tick.textContent = `${metres.toLocaleString('en-US')}m`
+    ticks.append(tick)
+  }
+}
+
 function renderLobby() {
   if (view.role === 'host') {
     const link = `${location.origin}/room.html?join=${view.code}`
@@ -332,7 +356,7 @@ function renderLobby() {
     }))
     const start = byId('start')
     start.disabled = count < 2
-    start.textContent = count < 2 ? `Waiting for divers (${count}/2)` : `Start the dive (${count})`
+    start.textContent = count < 2 ? `Waiting for climbers (${count}/2)` : `Start the climb (${count})`
     renderSettingsForm()
   } else {
     byId('player-room-code').textContent = view.code
@@ -450,6 +474,9 @@ function renderChart() {
   const rows = view.players.map((player) => {
     const row = chartRow(player)
     row.item.style.setProperty('--depth', player.depth / scale)
+    // Altitude runs up the track. Answer tags sit above a climber, or below one
+    // in the upper half so they stay inside the chart.
+    row.item.classList.toggle('high', player.depth / scale >= .5)
     row.item.classList.toggle('locked', player.locked)
     row.item.classList.toggle('offline', !player.connected)
     row.icon.textContent = player.icon
@@ -468,7 +495,7 @@ function renderChart() {
 
   const locked = view.players.filter((player) => player.locked).length
   const status = {
-    preview: 'Divers are reading the prompt.',
+    preview: 'Climbers are reading the prompt.',
     answer: `${locked} of ${view.players.length} locked in`,
     reveal: 'Answers revealed.',
   }
@@ -500,17 +527,42 @@ function renderPlayerRound() {
     answerInput.removeAttribute('aria-invalid')
   }
 
+  // While answering, a locked-in answer shows in a panel; the reveal gets the
+  // full-screen tier, answer and climb.
+  const revealing = view.phase === 'reveal'
   const outcome = byId('player-outcome')
   const result = you.result ? outcomeLabel(resultAsAnswer(you.result)) : null
-  outcome.hidden = !result
-  if (result) {
-    byId('outcome-title').textContent = view.phase === 'answer' ? `Locked in: ${result.text}` : result.text
-    const wait = view.phase === 'answer' ? 'Waiting for the others…'
-      : view.paused ? 'Paused by the host.'
-        : view.revealDeadline ? 'Next prompt soon.' : 'Waiting for the host…'
-    byId('outcome-detail').textContent = `${result.detail} · now at ${you.depth.toLocaleString()} m. ${wait}`
+  outcome.hidden = !result || revealing
+  if (result && !revealing) {
+    byId('outcome-title').textContent = `Locked in: ${result.text}`
+    byId('outcome-detail').textContent = `${result.detail} · now at ${you.depth.toLocaleString()} m. Waiting for the others…`
     outcome.dataset.tier = result.tier
   }
+  byId('player-reveal').hidden = !revealing
+  if (revealing) renderPlayerReveal()
+}
+
+const REVEAL_NOTES = {
+  plankton: 'A well-trodden trail.',
+  schooler: 'A little farther from base camp.',
+  rare: 'An uncommon route to the top.',
+  'deep-cut': 'A route nobody else has climbed.',
+}
+
+function renderPlayerReveal() {
+  const { you } = view
+  const result = you.result
+  const accepted = result?.outcome === 'accepted'
+  byId('player-reveal').dataset.tier = accepted ? result.tier : 'miss'
+  byId('reveal-title').textContent = accepted ? tiers[result.tier].label : 'No foothold'
+  byId('reveal-answer').textContent = accepted ? `“${result.name}”`
+    : result?.outcome === 'invalid' ? `“${result.input}” isn’t on the list` : 'No answer in time'
+  byId('reveal-points').textContent = `+${result?.points ?? 0} pts`
+  byId('reveal-gain').textContent = accepted ? ` · climb ${depthForPoints(result.points).toLocaleString()} m` : ''
+  byId('reveal-note').textContent = accepted ? REVEAL_NOTES[result.tier] : ''
+  const last = view.round + 1 === view.roundCount
+  byId('reveal-wait').textContent = view.paused ? 'Paused by the host.'
+    : view.revealDeadline ? (last ? 'Results soon.' : 'Next prompt soon.') : 'Waiting for the host…'
 }
 
 // Player results carry the raw input; reuse the host's labelling.
@@ -687,7 +739,7 @@ suggestionButton.addEventListener('click', () => {
 byId('start').addEventListener('click', () => send({ type: 'start' }))
 byId('leave-room').addEventListener('click', () => {
   if (socket?.readyState === WebSocket.OPEN) send({ type: 'leave' })
-  else leaveForSurface()
+  else leaveForBaseCamp()
 })
 
 // The host leaving the lobby or results closes the room for everyone in it.
@@ -697,14 +749,14 @@ function closeRoom(event) {
   if (view?.phase === 'lobby' && players > 0
     && !confirm(`Close room ${view.code}? The ${players === 1 ? 'player' : `${players} players`} in the lobby will be sent back.`)) return
   if (socket?.readyState === WebSocket.OPEN) send({ type: 'close' })
-  else leaveForSurface()
+  else leaveForBaseCamp()
 }
 byId('close-room').addEventListener('click', closeRoom)
-byId('results-surface').addEventListener('click', (event) => {
+byId('results-base-camp').addEventListener('click', (event) => {
   if (view?.role === 'host') closeRoom(event)
   else {
     event.preventDefault()
-    leaveForSurface()
+    leaveForBaseCamp()
   }
 })
 byId('advance').addEventListener('click', () => send({ type: 'advance', round: view.round }))

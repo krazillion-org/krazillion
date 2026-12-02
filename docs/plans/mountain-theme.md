@@ -1,6 +1,6 @@
 # Mountain expedition theme and 3D host race
 
-**Status — Planned. Phase 1 (2D re-theme) is third in the [order of work](feature-overview.md#order-of-work), after the keepalive and room settings; phase 2 (3D host race) is fourth.** It covers features 1 and 2 in the [feature overview](feature-overview.md).
+**Status — Phase 1 (2D re-theme) implemented on `mountain-theme` on 2026-12-01, not yet merged; [evidence](../evidence/multiplayer.md#2026-12-01--mountain-theme-phase-1). Phase 1 now also removes solo play and moves its climbing scene onto players' phones (step 7). Phase 2 (3D host race) is fourth in the [order of work](feature-overview.md#order-of-work) and not started.** It covers features 1 and 2 in the [feature overview](feature-overview.md).
 
 Krazillion currently copies Krillion's underwater Daily Dive. This plan gives it a theme of its own, a mountain expedition, and makes the host screen a 3D mountain the camera slowly orbits while every player climbs.
 
@@ -40,8 +40,14 @@ Krazillion currently copies Krillion's underwater Daily Dive. This plan gives it
    - The menu shows peaks instead of sea.
 5. **Room settings screens.** Re-theme the host settings form, the players' settings summary and the reveal countdown with Pause and Next, which [room settings](room-settings.md) adds first.
 6. **Tests.** Update the text, role names ("Altitude chart") and emoji in `e2e/lobby.spec.js` and `e2e/multiplayer.spec.js`, and the emoji in `test/room*.test.js`.
+7. **Hosted games only** ([decision](../project-brief.md#decision-log), 2026-12-01). Solo play is removed, and its scene moves onto players' phones.
+   - The menu at `/` keeps the mountain scenery and offers only **Host room** and **Join room**. "How to play" describes a hosted game. `src/main.js` and the solo phase machine in `src/game.js` (`createGame`, `updateGame`, `phaseDeadline`, `totals`) and their tests go; the shared grading code and timings stay, because the server uses them.
+   - The player screen in `room.html` gets the mountainside from solo: sky zones, far peaks, the cloud layer, base camp, the pixel climber on its rope and the altitude ruler. It reads `you.depth` from each snapshot, and the camera scrolls up at the reveal when the player's altitude rises.
+   - The phone's reveal uses the solo layout: the flagged-peak emblem, the tier name, the answer, and "+60 pts · climb 600 m". A miss shows "No foothold". The waiting line ("Next prompt soon.", "Paused by the host.") stays under it.
+   - The prompt, readouts, answer box and the "Use [answer]" suggestion sit over the scene. Check the layout at 390 × 844 and on a short screen.
+   - The host screen keeps its chart. Its scene stays the plain dusk background.
 
-**Done when** all three checks pass, screenshots are taken at 390 × 844 and 1280 × 800 (solo, lobby, chart and results), and `docs/evidence/` has an entry.
+**Done when** all three checks pass, screenshots are taken at 390 × 844 and 1280 × 800 (menu, lobby, a phone during answer and reveal, chart and results), and `docs/evidence/` has an entry.
 
 ## Phase 2: 3D host race (host screen only)
 

@@ -73,7 +73,7 @@ function scriptFor(seat) {
 const seats = Array.from({ length: SEATS }, (_, seat) => {
   const script = scriptFor(seat)
   const points = script.reduce((sum, [, earned]) => sum + earned, 0)
-  return { seat, name: `Diver ${String(seat + 1).padStart(2, '0')}`, icon: creatures[seat], script, depth: points * METRES_PER_POINT }
+  return { seat, name: `Climber ${String(seat + 1).padStart(2, '0')}`, icon: creatures[seat], script, depth: points * METRES_PER_POINT }
 })
 for (const seat of seats) seat.rank = 1 + seats.filter((other) => other.depth > seat.depth).length
 

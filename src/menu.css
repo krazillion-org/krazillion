@@ -1,3 +1,17 @@
+/* The menu at `/`: Krazillion's title over an alpine dusk, with Join room and
+   Host room. Games run in rooms (room.html). */
+
+:root {
+  color-scheme: dark;
+  font-family: VT323, "Courier New", monospace;
+  color: #eef2f7;
+  background: #151827;
+}
+
+* { box-sizing: border-box; }
+body { margin: 0; min-height: 100vh; }
+h1, p { margin: 0; }
+
 @font-face {
   font-family: VT323;
   src: url("/fonts/vt323-latin.woff2") format("woff2");
@@ -5,24 +19,26 @@
 }
 
 .surface {
-  --surface-ink: #e5edff;
+  --surface-ink: #eef2f7;
   --surface-font: VT323, "Courier New", monospace;
-  --surface-cyan: #49ddf7;
+  --surface-pine: #78d69b;
+  --surface-sunset: #ff8a4c;
   position: relative;
   isolation: isolate;
   overflow: hidden;
   color: var(--surface-ink);
-  background: #0b1521;
+  background: #151827;
   font-family: var(--surface-font);
 }
 
+/* Alpine dusk: a violet sky over a sunset, with peaks and pines below. */
 .surface-sky {
   position: absolute;
   inset: 0;
   z-index: -1;
   background:
-    radial-gradient(ellipse at 42% 11%, #8ed0ea50, transparent 59%),
-    linear-gradient(180deg, #53a9ce 0%, #71b8d4 31%, #9cd7e5 46%, #15212e 59%, #0b1521 66%);
+    radial-gradient(ellipse at 78% 52%, #ffb36b66, transparent 42%),
+    linear-gradient(180deg, #23265a 0%, #4a3f7e 24%, #8a5f96 40%, #e48a74 54%, #ffb27a 60%, #151827 74%);
 }
 
 .surface-sky::after {
@@ -30,20 +46,56 @@
   position: absolute;
   inset: 0;
   background:
-    repeating-linear-gradient(180deg, #10283a1c 0 1px, transparent 1px 3px),
-    linear-gradient(180deg, transparent 44%, #0d162075 53%, #0d1620 65%, transparent 85%);
+    repeating-linear-gradient(180deg, #0b0d161c 0 1px, transparent 1px 3px),
+    linear-gradient(180deg, transparent 70%, #15182775 78%, #151827 90%);
 }
 
 .surface-sun {
   position: absolute;
-  top: 43%;
-  left: 84%;
+  top: 55%;
+  left: 78%;
   width: clamp(2.35rem, 10vw, 3.8rem);
   aspect-ratio: 1;
   transform: translate(-50%, -50%);
-  background: #ffe695;
-  box-shadow: 0 0 .8rem .3rem #ffeaa8a0, 0 0 1.8rem .75rem #fff4b170;
+  background: #ffc27a;
+  box-shadow: 0 0 .8rem .3rem #ffb36ba0, 0 0 1.8rem .75rem #ff9a5a70;
   border-radius: 40%;
+}
+
+.surface-peaks {
+  position: absolute;
+  inset-inline: 0;
+  background: linear-gradient(#eef2f8 0 var(--snowline), var(--rock) var(--snowline));
+}
+
+.surface-peaks-far {
+  --rock: #4d3f78;
+  --snowline: 18%;
+  top: 38%;
+  height: 28%;
+  clip-path: polygon(0 70%, 8% 46%, 14% 54%, 26% 6%, 34% 28%, 40% 20%, 52% 52%,
+    60% 38%, 72% 0, 81% 24%, 87% 16%, 100% 48%, 100% 100%, 0 100%);
+}
+
+.surface-peaks-near {
+  --rock: #2b2c52;
+  --snowline: 30%;
+  top: 50%;
+  height: 22%;
+  clip-path: polygon(0 60%, 12% 36%, 20% 48%, 36% 18%, 48% 50%, 58% 40%, 70% 62%,
+    84% 30%, 93% 44%, 100% 38%, 100% 100%, 0 100%);
+}
+
+/* A row of pixel pines along the foot of the range. */
+.surface-pines {
+  position: absolute;
+  inset: 64% 0 auto;
+  height: 7%;
+  background: #1c3527;
+  clip-path: polygon(0 100%, 0 60%, 2% 60%, 4% 0, 6% 60%, 8% 60%, 10% 20%, 12% 60%,
+    18% 60%, 20% 10%, 22% 60%, 26% 60%, 28% 30%, 30% 60%, 40% 60%, 42% 5%, 44% 60%,
+    52% 60%, 54% 25%, 56% 60%, 64% 60%, 66% 0, 68% 60%, 72% 60%, 74% 35%, 76% 60%,
+    86% 60%, 88% 12%, 90% 60%, 94% 60%, 96% 28%, 98% 60%, 100% 60%, 100% 100%);
 }
 
 .surface-cloud {
@@ -57,17 +109,18 @@
     88% 64%, 88% 76%, 96% 76%, 96% 86%, 100% 86%, 100% 96%, 4% 96%, 4% 90%, 0 90%
   );
   background:
-    linear-gradient(30deg, #dceaf0 0 39%, transparent 39%) 15% 100% / 45% 72% no-repeat,
-    linear-gradient(25deg, #d3e7ef 0 40%, transparent 40%) 90% 100% / 42% 57% no-repeat,
-    linear-gradient(#fffef4 0 66%, #e9f2f2 66% 84%, #c4dfeb 84%);
+    linear-gradient(30deg, #e6d2df 0 39%, transparent 39%) 15% 100% / 45% 72% no-repeat,
+    linear-gradient(25deg, #dcc5d9 0 40%, transparent 40%) 90% 100% / 42% 57% no-repeat,
+    linear-gradient(#fdf3f2 0 66%, #f2dfe4 66% 84%, #d5bccf 84%);
+  opacity: .9;
 }
 
-.surface-cloud-title { --cloud-width: min(32vw, 15rem); top: 21%; left: 10%; }
-.surface-cloud-high { --cloud-width: min(24vw, 11rem); top: 22%; right: 8%; transform: scaleX(-1); }
-.surface-cloud-left { --cloud-width: min(34vw, 17rem); top: 41%; left: 10%; }
-.surface-cloud-middle { --cloud-width: min(18vw, 9rem); top: 42%; left: 54%; transform: scaleX(-1); }
-.surface-cloud-low { --cloud-width: min(22vw, 12rem); top: 48%; left: 36%; }
-.surface-cloud-edge { --cloud-width: min(20vw, 10rem); top: 49%; right: -5%; transform: scaleX(-1); }
+.surface-cloud-title { --cloud-width: min(32vw, 15rem); top: 18%; left: 8%; }
+.surface-cloud-high { --cloud-width: min(24vw, 11rem); top: 12%; right: 8%; transform: scaleX(-1); }
+.surface-cloud-left { --cloud-width: min(34vw, 17rem); top: 33%; left: 4%; }
+.surface-cloud-middle { --cloud-width: min(18vw, 9rem); top: 30%; left: 54%; transform: scaleX(-1); }
+.surface-cloud-low { --cloud-width: min(22vw, 12rem); top: 44%; left: 30%; }
+.surface-cloud-edge { --cloud-width: min(20vw, 10rem); top: 41%; right: -5%; transform: scaleX(-1); }
 
 .surface-content {
   display: flex;
@@ -90,24 +143,24 @@
   font: 400 clamp(2.6rem, 16vw, 4.8rem)/.95 var(--surface-font);
   letter-spacing: .025em;
   text-transform: uppercase;
-  text-shadow: -3px 2px #f65b88, 3px -2px #40d7f1;
+  text-shadow: -3px 2px var(--surface-sunset), 3px -2px var(--surface-pine);
 }
 
 .surface-subtitle {
   margin: .55rem 0 .45rem;
-  color: #135471;
+  color: #ffd9b0;
   font-size: clamp(1rem, 5.4vw, 1.65rem);
   letter-spacing: .35em;
   line-height: 1.5;
   text-indent: .35em;
   text-transform: uppercase;
-  text-shadow: 1px 1px #76e1f2;
+  text-shadow: 1px 1px #3b2a5c;
 }
 
 .surface-summary {
   max-width: 22rem;
   margin: 0 auto;
-  color: #243e61;
+  color: #ece2f6;
   font-size: clamp(.95rem, 4vw, 1.1rem);
   letter-spacing: .105em;
   line-height: 1.55;
@@ -122,8 +175,8 @@
 .surface-instructions summary {
   width: fit-content;
   padding: .45rem .55rem;
-  color: #d7e8f7;
-  background: #132235dc;
+  color: #eef2f7;
+  background: #1d2233dc;
   cursor: pointer;
   font-size: .9rem;
   letter-spacing: .16em;
@@ -133,9 +186,9 @@
 .surface-instructions p {
   margin: .35rem 0 0;
   padding: .6rem .75rem;
-  border: 1px solid #415a74;
+  border: 1px solid #4d5670;
   color: var(--surface-ink);
-  background: #131e30;
+  background: #1d2233;
   line-height: 1.5;
 }
 
@@ -145,15 +198,15 @@
   justify-content: center;
   gap: clamp(.65rem, 4vw, 1.15rem);
   min-height: clamp(3.5rem, 11svh, 4.5rem);
-  margin-block-start: auto;
   padding: .65rem .5rem;
-  border: 3px solid var(--surface-cyan);
+  border: 3px solid var(--surface-sunset);
   border-radius: 0;
   color: var(--surface-ink);
-  background: #121a2b;
-  box-shadow: inset 0 0 0 2px #050b15, 0 5px #163044;
+  background: #1d2233;
+  box-shadow: inset 0 0 0 2px #0e1018, 0 5px #4a2410;
   font: 400 clamp(1.2rem, 5.9vw, 1.55rem)/1.2 var(--surface-font);
   letter-spacing: .155em;
+  text-decoration: none;
   text-transform: uppercase;
 }
 
@@ -161,34 +214,33 @@
   width: .65em;
   height: .62em;
   flex: none;
-  clip-path: polygon(0 0, 100% 0, 50% 100%);
+  clip-path: polygon(50% 0, 100% 100%, 0 100%);
   background: currentColor;
 }
 
 .surface-rooms {
   display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: .625rem;
-  margin-top: .75rem;
+  gap: .75rem;
+  margin-block-start: auto;
 }
 
-.surface-rooms a {
+.surface-host {
   display: grid;
   place-items: center;
   min-height: 2.9rem;
-  border: 2px solid #415a74;
+  border: 2px solid #4d5670;
   color: var(--surface-ink);
-  background: #121a2bdc;
-  box-shadow: inset 0 0 0 2px #050b15;
+  background: #1d2233dc;
+  box-shadow: inset 0 0 0 2px #0e1018;
   font-size: clamp(1rem, 4.6vw, 1.2rem);
   letter-spacing: .14em;
   text-decoration: none;
   text-transform: uppercase;
 }
 
-.surface-rooms a:hover { border-color: var(--surface-cyan); background: #1b2b42; }
+.surface-host:hover { border-color: var(--surface-pine); background: #2a3045; }
 
-.surface-start:hover { background: #1b2b42; }
+.surface-start:hover { background: #2a3045; }
 .surface-start:active { transform: translateY(2px); }
 
 .surface :focus-visible {
