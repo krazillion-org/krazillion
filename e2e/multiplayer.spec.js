@@ -68,9 +68,9 @@ test('one host and two phones play the fixture to 1,300 m and 900 m', async ({ b
     await expect(host.locator('#roster').getByRole('listitem')).toHaveText(['🐐 Ada', '🦙 Bo'])
     // The fixture's expected depths need its prompts in order, and this proof
     // checks that a reveal holds for the host, so it turns auto-advance off.
-    await host.getByRole('radio', { name: 'Pack order' }).check()
+    await host.getByRole('radio', { name: 'In order' }).check()
     await host.getByRole('switch', { name: 'Auto-advance' }).uncheck()
-    await expect(ada.locator('#settings-summary')).toHaveText('Starter pack · 3 rounds · 25 s to answer · host moves on')
+    await expect(ada.locator('#settings-summary')).toHaveText('Starter · 3 rounds · 25 s to answer · host moves on')
     await host.getByRole('button', { name: 'Start the climb (2)' }).click()
 
     // ---------- round 1: early close after two lock-ins ----------

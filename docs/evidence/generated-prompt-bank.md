@@ -136,3 +136,36 @@ The five packs total 250 prompts, 4,377 answers and about 1.3 MB of JSON.
 - `npm run test:multiplayer`: 9 browser tests pass.
 - `npm run test:classroom`: 30 players and 7 rounds match the fixture.
 - The server starts with each of the five packs ("… pack (50 prompts)").
+
+## 2026-12-02 · A3: every topic pack in the lobby, plus Random
+
+Milan and Claude, on branch `bank-generator`.
+
+**What changed**
+- **Starting with the packs.** `npm run start:bank` (`node server/index.js --content`) loads every pack in `content/packs/`.
+  - The lobby offers each one as a topic beside Starter and Classroom, plus **Random**, which draws from all of them.
+  - Random is the default unless `--pack` names another pack.
+  - Startup prints "5 topic packs (Books 50, Games 50, Geography 50, Movies & TV 50, Music 50) and Random".
+- **Variety rules for shuffled draws,** in `server/draw.js`:
+  - no prompt twice;
+  - no family twice until every family in the pool is used;
+  - topics spread evenly.
+
+  Built-in prompts have no family or topic, so their draw stays a plain random sample. `prepareRounds` now carries each prompt's `family` and `topic`.
+- **Lobby wording:**
+  - the "Pack" setting is labelled **Topic**;
+  - "Pack order" is now **In order**;
+  - the phone summary reads "Starter · 3 rounds · …" rather than "Starter pack · …".
+
+  `e2e/settings.spec.js`, `e2e/multiplayer.spec.js`, `e2e/host-race.spec.js` and `scripts/host-race-shots.js` follow the new labels.
+- **Deploying.** `render.yaml` starts with `npm run start:bank`, so the next manual deploy makes Random the live default. Classroom is still in the list.
+
+**Checks**
+- `npm test`: 77 tests pass, including:
+  - **3 new tests of the draw:** with seeded randomness over 50 seeds, 9 rounds from 3 topics × 2 families use all 6 families first and stay even across topics after every 3 rounds;
+  - **a new network test:** the host's choices list the topic packs and Random with their sizes, a 4-round Random game uses 4 families split 2 and 2 across topics, a topic game draws only that topic, and a repeated pack ID is refused.
+- `npm run test:multiplayer`: 9 browser tests pass with the new labels.
+- `npm run test:classroom`: 30 players and 7 rounds match the fixture.
+- **In the browser:** after `npm run build` and `npm run start:bank`, the host lobby showed the Topic label and the options Starter (3), Classroom (7), Books (50), Games (50), Geography (50), Movies & TV (50), Music (50) and Random (250), with Random selected and 10 rounds.
+
+**Next:** A2, the automatic checks and the LLM judge.

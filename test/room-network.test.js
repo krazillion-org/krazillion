@@ -4,6 +4,7 @@ import test from 'node:test'
 import { setTimeout as sleep } from 'node:timers/promises'
 import WebSocket from 'ws'
 import { createAppServer } from '../server/index.js'
+import { creatures } from '../src/creatures.js'
 import { packs } from '../src/packs.js'
 
 // Short preview so tests do not wait 3 s. Answer windows are long enough that
@@ -478,6 +479,55 @@ test('the host chooses packs and settings in the lobby, and players see them', a
   host.send({ type: 'configure', settings: { rounds: 1 } })
   assert.equal((await host.next(ofType('error'))).error, 'already-started')
   for (const client of [host, ada, bo]) client.socket.close()
+})
+
+// Two small generated topic packs, two families each.
+const topicPack = (id, name) => ({
+  id, version: 1, name,
+  prompts: ['x', 'y'].flatMap((family) => [1, 2].map((n) => ({
+    id: `${id}-${family}-${n}`, text: `Name a ${id} ${family}${n}`, source: 'test', topic: id, family: `${id}-${family}`,
+    answers: [{ id: `${id}-${family}-${n}-a`, name: `${id} ${family}${n} answer`, aliases: [], tier: 'plankton' }],
+  }))),
+})
+
+test('generated topic packs are offered beside the built-in ones, with Random drawing from all of them', async (t) => {
+  const { app, port } = await startServer({
+    contentPacks: [topicPack('movies', 'Movies & TV'), topicPack('music', 'Music')],
+    settings: { pack: 'mixed', order: 'shuffled' },
+  })
+  t.after(() => app.close())
+  const { host, code } = await createRoom(port)
+  const lobby = await host.next(snapshot(), 'lobby')
+  assert.deepEqual(lobby.choices.packs, [
+    { id: 'fixture', name: 'Starter', size: 3 },
+    { id: 'classroom', name: 'Classroom', size: 7 },
+    { id: 'movies', name: 'Movies & TV', size: 4 },
+    { id: 'music', name: 'Music', size: 4 },
+    { id: 'mixed', name: 'Random', size: 8 },
+  ])
+  assert.deepEqual([lobby.settings.pack, lobby.settings.packName, lobby.settings.rounds], ['mixed', 'Random', 8])
+
+  host.send({ type: 'configure', settings: { rounds: 4 } })
+  await host.next(snapshot((view) => view.settings.rounds === 4), 'four rounds')
+  await join(port, code, 'Ada', creatures[0])
+  await join(port, code, 'Bo', creatures[1])
+  host.send({ type: 'start' })
+  await host.next(snapshot((view) => view.phase === 'preview'), 'preview')
+  const drawn = app.rooms.get(code).room.rounds
+  assert.equal(new Set(drawn.map(({ family }) => family)).size, 4, 'four rounds, four families')
+  assert.deepEqual(drawn.map(({ topic }) => topic).sort(), ['movies', 'movies', 'music', 'music'])
+
+  // A topic draws only from its own pack.
+  const second = await createRoom(port)
+  await second.host.next(snapshot(), 'second lobby')
+  second.host.send({ type: 'configure', settings: { pack: 'music' } })
+  await second.host.next(snapshot((view) => view.settings.pack === 'music'), 'music topic')
+  await join(port, second.code, 'Cy', creatures[0])
+  await join(port, second.code, 'Di', creatures[1])
+  second.host.send({ type: 'start' })
+  await second.host.next(snapshot((view) => view.phase === 'preview'), 'music preview')
+  assert.ok(app.rooms.get(second.code).room.rounds.every(({ topic }) => topic === 'music'))
+  assert.throws(() => createAppServer({ contentPacks: [topicPack('music', 'A'), topicPack('music', 'B')] }), /already in use/)
 })
 
 test('a shuffled, auto-advancing game reaches results with no host at all', async (t) => {

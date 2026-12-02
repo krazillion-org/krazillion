@@ -109,7 +109,7 @@ try {
   await host.goto(`http://127.0.0.1:${port}/room.html?host${CHART ? `&chart=${CHART}` : ''}`)
   await host.locator('#room-code').filter({ hasText: /^[A-Z]{6}$/ }).waitFor()
   const code = await host.locator('#room-code').textContent()
-  await host.getByRole('radio', { name: 'Pack order' }).check()
+  await host.getByRole('radio', { name: 'In order' }).check()
   await host.getByRole('switch', { name: 'Auto-advance' }).uncheck()
   const players = Array.from({ length: PLAYERS }, (_, index) => seat(port, code, index))
   await host.getByRole('button', { name: `Start the climb (${PLAYERS})` }).click({ timeout: 10_000 })

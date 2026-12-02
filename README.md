@@ -43,7 +43,15 @@ npm run build && npm run start:classroom
 
 `npm start -- --pack classroom` does the same thing. Without `--pack`, the server uses the three-round fixture pack.
 
-The pack the server starts with is only the default. In the lobby the host chooses the pack (any built-in pack, plus a `--demo-pack`), the number of rounds, shuffled or pack order, the answer time (15, 25 or 40 s), auto-advance and the reveal length (5–20 s, 10 s by default). Shuffled games draw a fresh selection each time. With auto-advance on, each reveal counts down and the next prompt opens by itself, so the host can press Start on the big screen and play from a phone. **Pause** holds the game at a reveal without changing the answer clock, and **Next** skips the countdown. The rules are in [`docs/plans/room-settings.md`](docs/plans/room-settings.md).
+To play the generated topic packs (see [Generated prompt bank](#generated-prompt-bank)), run:
+
+```sh
+npm run build && npm run start:bank
+```
+
+This is `npm start -- --content`: every pack in `content/packs/` becomes a topic, plus **Random**, which draws from all of them and is the default. `--content <dir>` reads another folder, and `--pack classroom` makes that pack the default instead.
+
+The pack the server starts with is only the default. In the lobby the host chooses the topic (any built-in pack, each generated topic pack and Random, or a `--demo-pack`), the number of rounds, shuffled or in order, the answer time (15, 25 or 40 s), auto-advance and the reveal length (5–20 s, 10 s by default). Shuffled games draw a fresh selection each time, never repeating a prompt. A shuffled draw from generated packs also avoids two prompts of the same family (two "films by director" prompts) until every family has been used, and Random spreads its rounds evenly across topics (`server/draw.js`). With auto-advance on, each reveal counts down and the next prompt opens by itself, so the host can press Start on the big screen and play from a phone. **Pause** holds the game at a reveal without changing the answer clock, and **Next** skips the countdown. The rules are in [`docs/plans/room-settings.md`](docs/plans/room-settings.md).
 
 For UI work you can keep `npm start` running and use `npm run dev` in a second terminal. Vite forwards the `/room` socket to port 3000.
 
@@ -59,7 +67,7 @@ The code is in `src/host-scene.js` (the scene), `src/mountain-layout.js` (positi
 
 ## Deploy
 
-The public server is live at <https://krazillion.onrender.com>. Hosts open <https://krazillion.onrender.com/room.html?host>, and players join from the surface menu on any network. It runs on [Render](https://render.com) from [`render.yaml`](render.yaml). It builds with `npm ci && npm run build` and starts the classroom pack. It must stay one instance because rooms live in memory, and every deploy or restart ends the rooms that are open.
+The public server is live at <https://krazillion.onrender.com>. Hosts open <https://krazillion.onrender.com/room.html?host>, and players join from the surface menu on any network. It runs on [Render](https://render.com) from [`render.yaml`](render.yaml). It builds with `npm ci && npm run build` and starts with every generated topic pack, with Random as the default topic; the built-in Starter and Classroom packs stay in the list. It must stay one instance because rooms live in memory, and every deploy or restart ends the rooms that are open.
 
 **Deploys are manual.** Merging to `main` doesn't change the live site. To deploy the latest `main`, wait until no games are running, then open the `krazillion` service in the Render dashboard and choose **Manual Deploy → Deploy latest commit**. Afterwards, open the live site once to check that the new version loaded. **Clear build cache & deploy** in the same menu helps if a build misbehaves, and **Restart service** restarts without rebuilding. Render can also give a secret deploy hook URL (Settings → Deploy Hook) that deploys on a POST request. Keep it out of the repository.
 
@@ -123,9 +131,8 @@ no requests and writes identical files. Add `--offline` to fail instead of
 fetching, and delete the cache to pick up newer data. Queries go to the
 QLever Wikidata endpoint; set `KRAZILLION_SPARQL_ENDPOINT` to use another.
 The fixed rules (topics, tier split, which redirects count as aliases) are
-in `pipeline/rules.js`. Play a generated pack with, for example,
-`npm start -- --demo-pack content/packs/movies.json`. Until step A3, the
-server loads one pack at a time.
+in `pipeline/rules.js`. Play the generated packs with `npm run start:bank`
+(see [Play a multiplayer room](#play-a-multiplayer-room)).
 
 ### Large multiplayer packs
 
