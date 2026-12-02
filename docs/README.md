@@ -1,10 +1,10 @@
 # Project docs
 
-Read in this order: the [status page](status.md) for what's true now and who owns what, the newest [handoff](handoffs/) for context, then the relevant stage of the [roadmap](roadmap.md) and the [brief and decision log](project-brief.md).
+Read in this order: the [status page](status.md) for what's true now and who owns what, the [feature overview](plans/feature-overview.md) for planned features and the order of work, the plan for your task, then the [brief and decision log](project-brief.md). The [roadmap](roadmap.md) holds the course stages. Read the newest [handoff](handoffs/) when work changes hands between partners.
 
 | Where | What it holds | How it changes |
 | --- | --- | --- |
-| [`status.md`](status.md) | Latest checkpoint, next action, task table, link to the newest handoff | Live. Keep it short: current state only. |
+| [`status.md`](status.md) | Latest checkpoint, next action and task table | Live. Keep it short: current state only. |
 | [`roadmap.md`](roadmap.md) | Build order and the completion check for each stage | Live. Edit when the order or checks change. |
 | [`project-brief.md`](project-brief.md) | Scope, host and player walkthrough, risks, decision log | Live. Edit when scope or rules change, and log why. |
 | [`handoffs/`](handoffs/) | Notes from one partner to the next, named `YYYY-MM-DD-to-<name>.md` | Frozen once shared. Write a new one rather than editing an old one. |
@@ -16,9 +16,9 @@ Read in this order: the [status page](status.md) for what's true now and who own
 ## Current files
 
 - Handoffs: [to Milan, 2026-11-25](handoffs/2026-11-25-to-milan.md) · [to Jason, 2026-11-26](handoffs/2026-11-26-to-jason.md) (newest)
-- Plans: [solo loop](plans/solo-loop.md) (done) · [visual polish](plans/visual-polish.md) (done) · [multiplayer implementation](plans/multiplayer-implementation.md) (done) · [close-answer suggestions](plans/close-answer-suggestions.md) (implemented, live evaluation pending) · [feature overview](plans/feature-overview.md) (living list and order of work) · [keepalive](plans/keepalive.md) (planned) · [room settings and auto-advance](plans/room-settings.md) (planned) · [mountain theme and 3D host](plans/mountain-theme.md) (planned) · [sound and sharing](plans/sound-and-sharing.md) (planned)
-- Evidence: [solo game](evidence/solo.md) · [multiplayer](evidence/multiplayer.md)
+- Plans: [solo loop](plans/solo-loop.md) (done) · [visual polish](plans/visual-polish.md) (done) · [multiplayer implementation](plans/multiplayer-implementation.md) (done) · [close-answer suggestions](plans/close-answer-suggestions.md) (implemented, live evaluation pending) · [feature overview](plans/feature-overview.md) (living list and order of work) · [keepalive](plans/keepalive.md) (planned) · [room settings and auto-advance](plans/room-settings.md) (planned) · [mountain theme and 3D host](plans/mountain-theme.md) (next) · [sound and sharing](plans/sound-and-sharing.md) (planned)
+- Evidence: [solo game](evidence/solo.md) · [multiplayer](evidence/multiplayer.md) · [close-answer suggestions](evidence/close-answer-suggestions.md)
 - Reference: [Krillion Daily Dive notes](reference/reference-game.md)
 - Course: [initial proposal](course/proposal-draft.md)
 
-When you add a handoff or plan, also list it here and link the newest handoff from the status page.
+When you add a handoff or plan, also list it here. Add each new plan to the [feature overview](plans/feature-overview.md) too.

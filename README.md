@@ -1,6 +1,6 @@
 # Krazillion
 
-A course project exploring a live, multiplayer version of Krillion's Daily Dive. A three-round solo dive is playable locally.
+A course project exploring a live, multiplayer version of Krillion's Daily Dive. It's live at <https://krazillion.onrender.com>: a host opens a room and players join from their phones. A three-round solo dive also runs locally.
 
 Start with [the project brief](docs/project-brief.md). [The reference-game notes](docs/reference/reference-game.md) separate observed Krillion behavior from our proposed changes. [The proposal draft](docs/course/proposal-draft.md) is the submission working copy. Course requirements are in `project-guidelines/`.
 
