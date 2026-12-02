@@ -1,6 +1,6 @@
 # Keepalive for quiet lobbies
 
-**Status — Planned. First in the [order of work](feature-overview.md#order-of-work). Small enough to run in its own worktree alongside other work.** It covers feature 4 in the [feature overview](feature-overview.md).
+**Status — Implemented on `keepalive`, not yet merged. The 20-minute quiet-lobby check on the live site runs after merging.** It was first in the [order of work](feature-overview.md#order-of-work). It covers feature 4 in the [feature overview](feature-overview.md).
 
 ## Why
 

@@ -53,7 +53,7 @@ First-time setup:
 2. Whoever hosts signs in to Render with GitHub and makes a **Blueprint** from this repository's `main` branch. Render reads `render.yaml` and creates the `krazillion` web service.
 3. Open `https://<service>.onrender.com/room.html?host` and check that a phone on mobile data can join with the code.
 
-The free plan sleeps after 15 minutes without traffic and takes about a minute to wake, and Render may restart it at any time. Open the site well before a demo, or switch `plan` to a paid one such as `0.5c-512mb` for that week. On demo day, set `autoDeployTrigger` to `'off'` (or turn off auto-deploy in the dashboard) so a merge can't end a live game. Demo packs and Jev need extra files and a `TYPESAFE_API_KEY` secret, so they are not deployed yet.
+The free plan sleeps after 15 minutes without traffic and takes about a minute to wake, and Render may restart it at any time. While anyone has the site open, their page sends a small ping every 25 seconds, so a quiet lobby doesn't let it sleep. Pings don't count as room activity, so an abandoned room still expires. Open the site well before a demo, or switch `plan` to a paid one such as `0.5c-512mb` for that week. On demo day, set `autoDeployTrigger` to `'off'` (or turn off auto-deploy in the dashboard) so a merge can't end a live game. Demo packs and Jev need extra files and a `TYPESAFE_API_KEY` secret, so they are not deployed yet.
 
 ## Tests
 

@@ -12,6 +12,8 @@ const SEAT_KEY = 'krazillion-seat'
 const REPLACED = 4000
 const ENDED = 4001 // the player left or the host closed the room; don't reconnect
 const PEEK_EVERY = 3_000 // refresh taken creatures while the join form is open
+const PING_EVERY = 25_000 // keeps hosts that sleep quiet servers awake while anyone is connected
+const PONG_WITHIN = 10_000 // a connection that doesn't answer a ping by then is treated as lost
 const DENSE_AFTER = 12 // more divers than this switch the host chart to narrow lanes
 
 const byId = (id) => document.getElementById(id)
@@ -79,8 +81,24 @@ function send(message) {
 
 function connect() {
   const protocol = location.protocol === 'https:' ? 'wss' : 'ws'
-  socket = new WebSocket(`${protocol}://${location.host}/room`)
-  socket.addEventListener('open', () => {
+  const ws = new WebSocket(`${protocol}://${location.host}/room`)
+  socket = ws
+
+  // A phone that changes network can keep a socket that never closes. Give up
+  // on one that stops answering pings, and reconnect without waiting for it.
+  let pongTimer = null
+  const pinger = setInterval(() => {
+    if (ws.readyState !== WebSocket.OPEN) return
+    ws.send(JSON.stringify({ type: 'ping' }))
+    pongTimer ??= setTimeout(() => {
+      if (ws !== socket || ended) return
+      socket = null
+      ws.close()
+      reconnect()
+    }, PONG_WITHIN)
+  }, PING_EVERY)
+
+  ws.addEventListener('open', () => {
     retries = 0
     if (seat) send({ type: 'resume', code: seat.code, token: seat.token })
     else if (mode === 'host') send({ type: 'create' })
@@ -90,20 +108,34 @@ function connect() {
       peek()
     }
   })
-  socket.addEventListener('message', (event) => receive(JSON.parse(event.data)))
-  socket.addEventListener('close', (event) => {
+  ws.addEventListener('message', (event) => {
+    if (ws !== socket) return
+    const message = JSON.parse(event.data)
+    if (message.type !== 'pong') return receive(message)
+    clearTimeout(pongTimer)
+    pongTimer = null
+  })
+  ws.addEventListener('close', (event) => {
+    clearInterval(pinger)
+    clearTimeout(pongTimer)
+    if (ws !== socket) return // already given up on
     clearSuggestion()
     if (ended || event.code === ENDED) return
     if (event.code === REPLACED) {
       showError('This seat was opened in another tab. Keep playing there.')
       return
     }
-    reconnecting = true
-    setConnection('Connection lost. Reconnecting…')
-    const delay = Math.min(500 * 2 ** retries, 5_000)
-    retries += 1
-    setTimeout(connect, delay)
+    reconnect()
   })
+}
+
+function reconnect() {
+  clearSuggestion()
+  reconnecting = true
+  setConnection('Connection lost. Reconnecting…')
+  const delay = Math.min(500 * 2 ** retries, 5_000)
+  retries += 1
+  setTimeout(connect, delay)
 }
 
 function setConnection(text) {
