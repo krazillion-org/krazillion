@@ -47,6 +47,16 @@ The pack the server starts with is only the default. In the lobby the host choos
 
 For UI work you can keep `npm start` running and use `npm run dev` in a second terminal. Vite forwards the `/room` socket to port 3000.
 
+### The host's 3D race
+
+Once the game starts, the host screen shows a low-poly 3D mountain that the camera slowly orbits, with every climber on its slopes and a ranking panel beside it. Climbers can pass behind the peak, so the ranking always lists everyone with their altitude, and their answers at each reveal. At the results the camera rises to the summit, where the podium stands. It's drawn with [three.js](https://threejs.org) (`three`, pinned in `package.json`), which only the host downloads, after the lobby. Phones keep their 2D climbing scene. The design is phase 2 of the [mountain theme plan](docs/plans/mountain-theme.md#phase-2-3d-host-race-host-screen-only).
+
+- **2D chart instead.** Add `&chart=2d` to the host address (`/room.html?host&chart=2d`) to get the 2D lane chart, for an old laptop or a projector that struggles. The host also falls back to it on its own if WebGL can't start or the scene fails.
+- **Reduced motion.** If the host's system asks for reduced motion, the camera holds still and climbers move without animating.
+- **Screenshots and frame rate.** `node scripts/host-race-shots.js --players 30` (after `npm run build`) seats scripted players, plays the three-round Starter pack, saves screenshots to `test-results/host-race/` and prints the host page's frame rate. Add `--reduced-motion`, `--chart 2d` or `--headed`.
+
+The code is in `src/host-scene.js` (the scene), `src/mountain-layout.js` (positions, scale and ranks, unit-tested) and `src/altitude.js` (the altitude bands both screens share).
+
 ## Deploy
 
 The public server is live at <https://krazillion.onrender.com>. Hosts open <https://krazillion.onrender.com/room.html?host>, and players join from the surface menu on any network. It runs on [Render](https://render.com) from [`render.yaml`](render.yaml). It builds with `npm ci && npm run build` and starts the classroom pack. It must stay one instance because rooms live in memory, and every deploy or restart ends the rooms that are open.
@@ -70,7 +80,7 @@ The free plan sleeps after 15 minutes without traffic and takes about a minute t
   npm run test:multiplayer
   ```
 
-  This builds the site and runs both browser tests. The lobby check takes about 5 s. The one-laptop proof, `e2e/multiplayer.spec.js`, plays the three-round Ada/Bo fixture at normal timings in about 40 s. It uses one 1280 × 800 host and two separate 390 × 844 phones, and expects final altitudes of 1,300 m and 900 m. Open the evidence with:
+  This builds the site and runs the browser tests. The lobby check takes about 5 s. `e2e/host-race.spec.js` checks the host's 3D race: the WebGL canvas and ranking, `?chart=2d`, both fallbacks, and that phones never download `three`. The one-laptop proof, `e2e/multiplayer.spec.js`, plays the three-round Ada/Bo fixture at normal timings in about 40 s. It uses one 1280 × 800 host and two separate 390 × 844 phones, and expects final altitudes of 1,300 m and 900 m. Open the evidence with:
 
   ```sh
   npx playwright show-report

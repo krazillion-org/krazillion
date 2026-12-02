@@ -2,13 +2,18 @@
 // state; this page renders the latest role-scoped snapshot, animates the
 // clock locally, and sends commands. See server/index.js for the protocol.
 
+import { bandFor } from './altitude.js'
 import { creatures } from './creatures.js'
 import { depthForPoints } from './game.js'
+import { rankPlayers } from './mountain-layout.js'
 import { tiers } from './prompts.js'
 
 const params = new URLSearchParams(location.search)
 const mode = params.has('host') ? 'host' : 'join'
 const urlCode = (params.get('join') ?? '').trim().toUpperCase()
+// The host shows the 3D race unless the URL asks for the 2D chart, WebGL
+// can't start, or the scene fails (see the stage section below).
+const wants3d = params.get('chart') !== '2d'
 const SEAT_KEY = 'krazillion-seat'
 const REPLACED = 4000
 const ENDED = 4001 // the player left or the host closed the room; don't reconnect
@@ -52,6 +57,9 @@ let frame = null
 let ended = false
 let taken = new Set()
 const chartRows = new Map()
+const stage = byId('stage')
+let stageState = 'off' // off → loading → ready, or failed (the 2D chart for good)
+let hostScene = null
 
 function loadSeat() {
   try {
@@ -184,6 +192,7 @@ function receive(message) {
 // Forget this tab's seat and go back to the menu.
 function leaveForBaseCamp() {
   ended = true
+  disposeStage()
   saveSeat(null)
   location.assign('/')
 }
@@ -261,6 +270,7 @@ function showScreen(name) {
 
 function showError(text, href = '/', label = 'Back to base camp') {
   cancelClock()
+  disposeStage()
   showScreen('error')
   byId('error-text').textContent = text
   const link = screens.error.querySelector('a')
@@ -276,9 +286,11 @@ function render() {
   if (view.role === 'player') renderScene()
   const screen = view.phase === 'lobby' ? 'lobby' : view.phase === 'results' ? 'results' : 'round'
   showScreen(screen)
+  if (view.role === 'host') prepareStage(screen)
   if (screen === 'lobby') renderLobby()
   if (screen === 'round') renderRound()
   if (screen === 'results') renderResults()
+  if (view.role === 'host' && screen !== 'lobby') updateStage()
 
   const key = `${view.phase}:${view.round}`
   if (key !== shownRound) {
@@ -318,19 +330,12 @@ let sceneAltitude = null
 let hikeTimer = null
 const HIKE_MS = 1_300 // as long as the scene's climb transition, plus a beat
 
-function zoneFor(altitude) {
-  if (altitude >= 2_000) return 'summit'
-  if (altitude >= 1_200) return 'snow'
-  if (altitude >= 500) return 'rock'
-  return 'meadow'
-}
-
 function renderScene() {
   const { you } = view
   const held = view.phase === 'answer' && you.result ? depthForPoints(you.result.points) : 0
   const altitude = Math.max(0, you.depth - held)
   roomEl.style.setProperty('--depth-intervals', altitude / TICK_METRES)
-  roomEl.dataset.zone = zoneFor(altitude)
+  roomEl.dataset.zone = bandFor(altitude).id
   // The climber walks while the scene scrolls up, then stands still.
   if (sceneAltitude !== null && altitude > sceneAltitude) {
     roomEl.classList.add('hiking')
@@ -443,8 +448,11 @@ function renderRound() {
     answer: 'Time left',
     reveal: last ? 'Results in' : 'Next prompt in',
   }[view.phase]
-  if (view.role === 'host') renderChart()
-  else renderPlayerRound()
+  if (view.role === 'host') {
+    renderChart() // always, so the hidden chart stays a full text version
+    renderHostControls()
+    if (show3d()) renderRanking()
+  } else renderPlayerRound()
 }
 
 function outcomeLabel(answer) {
@@ -487,7 +495,6 @@ function renderChart() {
   // tier colours (explained by the legend) stand in for the points text.
   const dense = view.players.length > DENSE_AFTER
   chart.classList.toggle('dense', dense)
-  byId('tier-legend').hidden = !(dense && view.phase === 'reveal')
   const rows = view.players.map((player) => {
     const row = chartRow(player)
     row.item.style.setProperty('--depth', player.depth / scale)
@@ -509,7 +516,14 @@ function renderChart() {
     return row.item
   })
   chart.replaceChildren(...rows)
+}
 
+// The clock is in the round header; status, legend, Pause and Next sit under
+// the race in both chart modes.
+function renderHostControls() {
+  const dense = view.players.length > DENSE_AFTER
+  // Tier colours stand in for points text in a dense chart and on the 3D tags.
+  byId('tier-legend').hidden = !((dense || show3d()) && view.phase === 'reveal')
   const locked = view.players.filter((player) => player.locked).length
   const status = {
     preview: 'Climbers are reading the prompt.',
@@ -528,6 +542,102 @@ function renderChart() {
   advance.hidden = view.phase !== 'reveal'
   advance.textContent = view.round + 1 === view.roundCount ? 'Show results' : 'Next prompt'
 }
+
+// The ranking beside the 3D race: everyone, in altitude order, so a climber
+// behind the peak can always be read. Answers show with their tier at reveals.
+function renderRanking() {
+  const ranking = byId('ranking')
+  // Two columns above the dense-chart size; fixed for the game, so the canvas never jumps.
+  ranking.classList.toggle('dense', view.players.length > DENSE_AFTER)
+  ranking.style.setProperty('--rows', Math.ceil(view.players.length / 2))
+  ranking.replaceChildren(...rankPlayers(view.players).map((player) => {
+    const item = document.createElement('li')
+    item.classList.toggle('offline', !player.connected)
+    item.classList.toggle('locked', view.phase === 'answer' && player.locked)
+    const rank = document.createElement('span')
+    rank.className = 'ranking-rank'
+    rank.textContent = ordinal(player.rank)
+    const icon = document.createElement('span')
+    icon.className = 'creature'
+    icon.setAttribute('aria-hidden', 'true')
+    icon.textContent = player.icon
+    const name = document.createElement('span')
+    name.className = 'ranking-name'
+    name.textContent = player.name
+    const depth = document.createElement('span')
+    depth.className = 'ranking-depth'
+    depth.textContent = `${player.depth.toLocaleString()} m`
+    item.append(rank, icon, name, depth)
+    if (view.phase === 'answer' && player.locked) name.append(' ', Object.assign(document.createElement('span'), { className: 'lane-lock', textContent: '✓' }))
+    const label = view.phase === 'reveal' ? outcomeLabel(player.answer) : null
+    if (label) {
+      const answer = document.createElement('span')
+      answer.className = 'ranking-answer'
+      answer.dataset.tier = label.tier
+      answer.append(Object.assign(document.createElement('strong'), { textContent: label.text }), ' ',
+        Object.assign(document.createElement('small'), { textContent: label.detail }))
+      item.append(answer)
+    }
+    return item
+  }))
+}
+
+// ---------- 3D stage ----------
+
+// The 3D race needs `three`, so it loads only for the host once the room
+// leaves the lobby. Until it is ready the stage is empty beside the ranking;
+// if WebGL or the scene fails, the host switches to the 2D chart for good.
+const show3d = () => wants3d && stageState !== 'failed'
+
+function prepareStage(screen) {
+  roomEl.dataset.chart = show3d() ? '3d' : '2d'
+  if (!show3d() || screen === 'lobby') return
+  // One canvas follows the game from the round screen onto the results.
+  const slot = byId(screen === 'results' ? 'stage-slot-results' : 'stage-slot-round')
+  if (stage.parentElement !== slot) slot.append(stage)
+  if (stageState !== 'off') return
+  stageState = 'loading'
+  import('./host-scene.js')
+    .then(({ createHostScene }) => {
+      if (stageState !== 'loading') return
+      hostScene = createHostScene(stage, { onError: fallBackTo2d })
+      stageState = 'ready'
+      stageResize.observe(stage)
+      updateStage()
+    })
+    .catch(fallBackTo2d)
+}
+
+function updateStage() {
+  if (!hostScene || !view) return
+  try {
+    hostScene.update(view)
+  } catch (error) {
+    fallBackTo2d(error)
+  }
+}
+
+const stageResize = new ResizeObserver(() => hostScene?.resize())
+
+function fallBackTo2d(error) {
+  console.warn('The 3D race is unavailable, so the host shows the 2D chart.', error)
+  disposeStage()
+  stageState = 'failed'
+  if (view && !ended) render()
+}
+
+function disposeStage() {
+  stageResize.disconnect()
+  try {
+    hostScene?.dispose()
+  } catch {
+    // Already broken; the page is leaving or falling back anyway.
+  }
+  hostScene = null
+  if (stageState !== 'failed') stageState = 'off'
+}
+
+addEventListener('pagehide', disposeStage)
 
 function renderPlayerRound() {
   const { you } = view

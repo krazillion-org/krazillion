@@ -50,11 +50,12 @@ test('a host and two phones meet in the lobby and see the same first prompt', as
   await expect(host.getByText('Prompt 1 of 3')).toBeVisible()
   const first = await prompt.textContent()
   expect(FIXTURE_PROMPTS).toContain(first)
-  for (const page of [host, ada, bo]) {
+  // The preview lasts 3 s, so check the three pages at once rather than in turn.
+  await Promise.all([host, ada, bo].map(async (page) => {
     await expect(page.getByRole('heading', { level: 1, name: first })).toBeVisible()
     await expect(page.getByText('Prompt 1 of 3')).toBeVisible()
     await expect(page.getByLabel('Your answer')).toBeHidden()
-  }
+  }))
 
   // When entry opens only the phones get an answer field.
   for (const phone of [ada, bo]) {

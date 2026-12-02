@@ -5,8 +5,12 @@ const page = (name) => fileURLToPath(new URL(name, import.meta.url))
 
 export default defineConfig({
   build: {
+    // The host-only `three` chunk is about 550 kB (136 kB gzipped); phones never load it.
+    chunkSizeWarningLimit: 600,
     rolldownOptions: {
       input: { main: page('index.html'), room: page('room.html') },
+      // `three` gets a chunk of its own, loaded only by the host's 3D race.
+      output: { codeSplitting: { groups: [{ name: 'three', test: /node_modules[\\/]three[\\/]/ }] } },
     },
   },
   server: {

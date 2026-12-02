@@ -210,3 +210,48 @@ Dated results for this workstream, oldest first. Add new entries at the end and 
 - **Screenshots.** A throwaway Playwright script took Ada's phone at 390 × 844 through 850 m (rock), 1,450 m (snow) and 2,050 m (summit), with one frame mid-climb at each reveal and the snow and summit reveals at 1,280 × 800. Bo, on a 375 × 600 phone, stayed in the meadow and missed round 2.
   - The review moved the sun, which had been hidden behind the prompt card on phones, down to sit partly behind the far peaks.
   - Not checked: real phones, Safari and Firefox. Safari before 16.4 and Firefox before 128 don't support `@property`, so the colours switch at once instead of blending.
+
+### 2026-12-01 · Mountain theme, phase 2: the 3D host race
+
+- Milan and Claude, on `claude/3d-host-409cb9` from `main` at `6fedcc2`, following [phase 2 of the mountain theme plan](../plans/mountain-theme.md#phase-2-3d-host-race-host-screen-only). Only the host screen changed: phones, the server, the protocol and scoring are untouched.
+- **Loading.** `three` 0.187.0 is pinned exactly in `package.json`. `src/room.js` imports `src/host-scene.js`, which imports `three`, only when the role is host and the room has left the lobby. `vite.config.js` puts `three` in its own chunk:
+  - `three-*.js`: 550.6 kB minified, **136.3 kB gzipped** (Vite's report). `host-scene-*.js`: 15.3 kB, 6.8 kB gzipped. The room page's own script is 23.3 kB, 8.9 kB gzipped.
+  - `room.html` has no preload link for either chunk, and the new e2e spec checks that neither phone requests them.
+  - `chunkSizeWarningLimit` is raised to 600 kB, because the `three` chunk is expected to be that size and only the host loads it.
+- **Shared bands.** `src/altitude.js` holds the four bands (meadow 0, rock 500, snow 1,200, summit 2,000 m) with their ground colours from `scene.css`, and `bandFor()`. The phone's `renderScene()` now uses it instead of `zoneFor()`, and the 3D mountain paints its faces with it.
+- **Layout.** `src/mountain-layout.js` is pure and unit-tested in `test/mountain-layout.test.js` (7 tests): the scale `max(2500, ceil(top / 500) * 500)`, heights and band edges, start angles spread evenly in join order (and unchanged when a player disconnects), a quarter-turn spiral up the slope that stays on the same surface function the mesh is built from, and ranks with ties checked against the server's `rank()`.
+- **Scene** (`src/host-scene.js`, `createHostScene(container)` → `{ update, resize, dispose }`):
+  - A flat-shaded mountain of 28 rings by 60 segments (3,420 triangles), painted by band and repainted when the scale grows, with a flat top for the podium and a flag. 280 instanced pines (130 on the meadow band, 150 round the base) and 70 instanced boulders on the rock band. About 8,200 triangles in the mountain, trees and boulders, plus a sky dome, ground and 16 far hills. No model files.
+  - A dusk sky dome and fog. The sun sinks and warms each round, to golden hour on the last round and the results. Clouds drift beyond the camera's orbit so they never cover a climber.
+  - Climbers are emoji sprites with name tags drawn on canvases, at a fixed size on screen. The climber sprite is depth-tested, so the peak hides it. Its labels are drawn on top and fade out when a ray from the camera hits the mountain first (checked every 4 frames), so the slope never cuts a label in half. A gold flag marks a lock-in while answering, and a disconnected climber is greyed out.
+  - A lock-in moves the climber at once (0.9 s ease). Climbs that first appear with the reveal, which are the buzzer-graded drafts, start one after another, all within 3.2 s.
+  - Answer tags appear above each climber at the reveal, bordered in the CSS tier colour, which the scene reads from the page. In rooms of more than 12, the tag shows the answer in its tier colour without points, as the dense 2D chart does.
+  - Camera: a 75 s orbit with gentle height drift while the prompt is up; at the reveal a lower, closer sweep that makes a full turn in the reveal's length, held between 14 and 40 s (40 s when the host advances by hand), because a 5 or 10 s turn was too fast to read on a big screen; at the results it rises to the summit and orbits slowly. The podium (everyone with `podium` in `standings`) stands in a row on the summit facing the camera, first place in front, with their places above them.
+  - Pixel ratio capped at 2. The loop pauses while the tab is hidden, and `dispose()` frees geometries, materials, textures and the WebGL context when the host leaves, closes the room, hits an error screen or falls back.
+- **Nothing hidden.**
+  - A ranking panel beside the canvas lists everyone by altitude, with rank, creature, name, altitude, a ✓ for a lock-in, and at the reveal each answer with its tier colour and points. Above 12 players it uses two narrower columns, decided by the room's size so the canvas never changes width mid-game; the tier legend shows at every 3D reveal.
+  - Status, the legend, Pause/Resume and Next moved out of `renderChart()` into `renderHostControls()`, which runs in both modes.
+  - `#chart` keeps rendering in 3D mode, visually hidden with `clip-path`, so the Ada and Bo proof still reads its lanes.
+  - The same canvas moves onto the results screen beside the podium and standings.
+- **Fallback to the 2D chart** for `?chart=2d`, when the renderer can't be created, or when the scene throws while running. The page logs a warning, frees the scene and stays on the 2D chart. **Reduced motion:** a fixed three-quarter view (a still summit view at the results), climbers jump to their altitude, and the clouds stay still.
+- **Tests.**
+  - `npm test` passed 63 tests (56 plus the 7 layout tests).
+  - `npm run test:multiplayer` passed 9 browser tests. The 1,300 m / 900 m proof (47.1 s) passed unchanged against the hidden chart in 3D mode. The new `e2e/host-race.spec.js` has four tests: the host mounts a WebGL canvas with no console errors, the ranking lists both players with the right altitudes, ranks, lock-in and reveal answers, the canvas moves onto the results, and only the host requests the `three` chunk; `?chart=2d` shows the lane chart and loads no chunk; a page where WebGL can't start falls back; and a scene whose drawing starts throwing mid-round falls back. It attaches answer, reveal and results screenshots.
+  - `npm run test:classroom` passed with 30 players and 7 of 7 rounds.
+  - **Flaky check found and fixed.** In one of five full browser runs, `e2e/lobby.spec.js` failed: it checked the host and both phones one after another during the 3 s preview, and with the host now drawing WebGL on the CPU beside three other test workers, the answer box had opened on Bo's phone before his turn came. The three pages are now checked at once, with the same assertions. Three full runs since then passed 9 of 9, the proof taking 44.5–46.3 s.
+- **Screenshots and frame rate.** `scripts/host-race-shots.js` (new, documented in the README) seats scripted players over WebSockets and plays the three-round Starter pack at 1280 × 800 in Playwright's Chromium, with round 2 closed by the buzzer. Headless Chromium draws WebGL with SwiftShader, a software renderer on the CPU, so these rates are a floor for a laptop with a GPU. Frames per second over 4 s:
+
+  | Players | Answer | Reveal (after the buzzer round) | Results | Console errors |
+  | --- | --- | --- | --- | --- |
+  | 3 | 60.2 | 58.0 | 60.2 | none |
+  | 12 | 59.7 | 59.7 | 59.7 | none |
+  | 30 | 60.2 | 60.2 | 60.3 | none |
+  | 30, reduced motion | 60.2 | 60.0 | 59.7 | none |
+
+  The rate is held at the display's 60 Hz in every case, so the scene isn't the limit even on the CPU renderer. Each run saved answer, three reveals and results; they're kept outside the repo with the session notes, and `scripts/host-race-shots.js` reproduces them.
+
+  - The review of earlier passes moved the clouds out beyond the camera (they had drifted across climbers), replaced a screen-space sky gradient with a dome (its horizon didn't meet the ground when the camera looked down at the summit), put the podium in a row facing the camera with places above (their tags had overlapped), and tightened the ranking's rows so a 12-player reveal fits one column (it had overflowed). Two columns from 9 players were tried and dropped: at 12 they left the panel mostly empty while answering and narrowed the canvas.
+  - At 30 players the reveal's answer tags still overlap where climbers bunch together; the ranking panel is the readable record, as the plan intends.
+  - At 1280 × 800 the ranking shows every row without scrolling at 3, 12 and 30 players, at the reveal too. With 30 players the results' full standings scroll inside their panel beside the summit view.
+  - Reduced motion holds the three-quarter view through the round and cuts to a still summit view at the results.
+- **Not checked:** a real projector or laptop GPU (only SwiftShader), Safari and Firefox, a laptop without WebGL outside the simulated test, and a host on a phone-sized screen beyond the narrow-layout CSS.
