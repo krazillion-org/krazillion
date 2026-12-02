@@ -255,3 +255,18 @@ Dated results for this workstream, oldest first. Add new entries at the end and 
   - At 1280 × 800 the ranking shows every row without scrolling at 3, 12 and 30 players, at the reveal too. With 30 players the results' full standings scroll inside their panel beside the summit view.
   - Reduced motion holds the three-quarter view through the round and cuts to a still summit view at the results.
 - **Not checked:** a real projector or laptop GPU (only SwiftShader), Safari and Firefox, a laptop without WebGL outside the simulated test, and a host on a phone-sized screen beyond the narrow-layout CSS.
+
+### 2026-12-02 · Splash page polish
+
+Milan and Claude, on `splash-polish`. Milan chose layout fixes, gentle motion, how-to-play steps, a game preview, a favicon and link-preview tags; no footer.
+
+- **Before** (390 × 844 and 1280 × 800): clouds sat on the title and summary, How to play floated over the mountains, a dark empty band sat under the buttons, the sun was hidden behind the peaks, and the text stayed small on a wide screen.
+- **Layout.** `index.html` and `src/menu.css` only. The scene fills the first screen (`100svh`) and the buttons sit at its foot, just below the pines. Clouds keep to the top corners and low over the range on phones, and move into the margins on wide screens. The sun sets between peaks. Above 48 rem wide and 600 px tall the title, subtitle and summary grow for a projector.
+- **Game preview, then removed.** A first draft put a small reveal card under the summary ("Name a planet" with three answers in tier colours). Milan removed it because it cluttered the page. What stays is three creatures (🦙 🦊 🐐) standing on the near slope as scenery, hidden from screen readers.
+- **How to play** became four numbered steps (Host, Join, Answer, Climb). It first sat under Host room and opened below the first screen, but then the page had to scroll. At Milan's request it now sits under the summary, in the open sky, and its steps open as a panel over the scenery. Nothing moves and the page never scrolls: with the panel open, the page stays one screen tall at 375 × 667, 390 × 844 and 1280 × 800, and the panel ends above Join room at each size.
+- **Motion,** CSS only and only under `prefers-reduced-motion: no-preference`: clouds drift a few vw over 30–52 s, the sun's glow breathes, the climbers step in place. A staggered fade-in of the draft card was dropped first, because a paused or throttled page left its text invisible.
+- **Extras.** `public/favicon.svg` (a 16 × 16 pixel peak at dusk), a description, Open Graph title, description and URL, and a `summary` Twitter card. No preview image yet. `room.html` has no favicon link, since another branch is editing it.
+- The page is still script-free. Join room and Host room keep their wording, so `e2e/lobby.spec.js` is unchanged.
+- **Screenshots** at both sizes, before and after, plus How to play open at all three sizes, are kept outside the repo with the session notes.
+- **Tests on the final page,** run on `splash-polish`: `npm test` passed 63 of 63. `npm run test:multiplayer` passed 9 of 9 in 45.3 s. `npm run test:classroom` passed with all seats, rounds, standings and private ranks matching the fixture. On an earlier draft, with the machine under load, two tests that don't touch the menu timed out once: `host-race` and the 1,300 m / 900 m proof. Both passed when re-run.
+- **Not checked:** Safari, Firefox and a real phone; a reduced-motion browser (the motion is gated only by the `@media` rule); how the link preview looks when shared in a chat app.
