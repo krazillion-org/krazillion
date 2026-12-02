@@ -4,7 +4,15 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="theme-color" content="#1b1d3a">
-    <title>Krazillion</title>
+    <title>Krazillion · The Summit Race</title>
+    <meta name="description" content="A live answer race for a room full of phones. Rarer answers climb higher.">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="Krazillion">
+    <meta property="og:title" content="Krazillion · The Summit Race">
+    <meta property="og:description" content="One big screen, everyone answers on their phone, and rarer answers climb higher.">
+    <meta property="og:url" content="https://krazillion.onrender.com/">
+    <meta name="twitter:card" content="summary">
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml">
     <link rel="stylesheet" href="/src/menu.css">
   </head>
   <body>
@@ -19,6 +27,9 @@
           <span class="surface-cloud surface-cloud-edge"></span>
           <span class="surface-peaks surface-peaks-far"></span>
           <span class="surface-peaks surface-peaks-near"></span>
+          <span class="surface-climber surface-climber-low">🦙</span>
+          <span class="surface-climber surface-climber-mid">🦊</span>
+          <span class="surface-climber surface-climber-top">🐐</span>
           <span class="surface-pines"></span>
         </div>
         <div class="surface-content">
@@ -30,10 +41,14 @@
           </header>
           <details class="surface-instructions">
             <summary>How to play</summary>
-            <p>The host opens a room on a big screen, and everyone joins on their phone with the
-              room code. Each prompt gives you <strong>3 seconds</strong> to read it, then time to
-              answer privately. Try another answer if your first guess doesn’t count. Rarer answers
-              earn more points and take you higher. The highest climber wins.</p>
+            <ol>
+              <li><strong>Host</strong> opens a room on a big screen.</li>
+              <li><strong>Join</strong> on your phone with the room code and pick a creature.</li>
+              <li><strong>Answer</strong> each prompt privately, and try again if a guess doesn’t
+                count.</li>
+              <li><strong>Climb</strong>: rarer answers earn more and take you higher. The highest
+                climber wins.</li>
+            </ol>
           </details>
           <nav class="surface-rooms" aria-label="Play">
             <a class="surface-start" href="/room.html?join">
