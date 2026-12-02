@@ -1,6 +1,6 @@
 # Mountain expedition theme and 3D host race
 
-**Status — Active. Phase 1 (2D re-theme) is next. Phase 2 (3D host race) follows.** It covers features 1 and 2 in the [feature overview](feature-overview.md).
+**Status — Planned. Phase 1 (2D re-theme) is third in the [order of work](feature-overview.md#order-of-work), after the keepalive and room settings; phase 2 (3D host race) is fourth.** It covers features 1 and 2 in the [feature overview](feature-overview.md).
 
 Krazillion currently copies Krillion's underwater Daily Dive. This plan gives it a theme of its own, a mountain expedition, and makes the host screen a 3D mountain the camera slowly orbits while every player climbs.
 
@@ -38,7 +38,8 @@ Krazillion currently copies Krillion's underwater Daily Dive. This plan gives it
    - New colour tokens in `src/room.css`, `src/menu.css` and `src/style.css`: alpine dusk sky, snow, pine green, sunset orange, slate. Tier colours change to match.
    - The solo CSS scene (`src/style.css:49-334`) becomes a mountainside. Zones `shallows`, `twilight`, `abyss` become `forest`, `alpine`, `summit`. The krill mascot becomes a climber, the boat becomes a ⛺ base camp, and the camera scrolls up instead of down.
    - The menu shows peaks instead of sea.
-5. **Tests.** Update the text, role names ("Altitude chart") and emoji in `e2e/lobby.spec.js` and `e2e/multiplayer.spec.js`, and the emoji in `test/room*.test.js`.
+5. **Room settings screens.** Re-theme the host settings form, the players' settings summary and the reveal countdown with Pause and Next, which [room settings](room-settings.md) adds first.
+6. **Tests.** Update the text, role names ("Altitude chart") and emoji in `e2e/lobby.spec.js` and `e2e/multiplayer.spec.js`, and the emoji in `test/room*.test.js`.
 
 **Done when** all three checks pass, screenshots are taken at 390 × 844 and 1280 × 800 (solo, lobby, chart and results), and `docs/evidence/` has an entry.
 

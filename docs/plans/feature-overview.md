@@ -8,15 +8,27 @@ This page lists every feature we want to add after the public deploy at <https:/
 
 | # | Feature | Why | State | Plan | Depends on | Main files touched |
 | --- | --- | --- | --- | --- | --- | --- |
-| 1 | Mountain theme (2D re-theme) | Give Krazillion its own identity instead of copying Krillion's ocean dive | **Active**: phase 1 next | [mountain-theme.md](mountain-theme.md) | none | `index.html`, `room.html`, `src/main.js`, `src/room.js`, `src/*.css`, `src/creatures.js`, `src/prompts.js` (labels), e2e specs |
-| 2 | 3D host race | Make the host screen a slowly orbiting 3D mountain where every player climbs | **Active**: phase 2, after 1 | [mountain-theme.md](mountain-theme.md) | 1 | `src/room.js`, `room.html`, `src/room.css`, new `src/host-scene.js` and `src/mountain-layout.js`, `package.json` (`three`) |
-| 3 | User-submitted prompts | Let the prompt library grow without the team writing every prompt | Design only, [below](#user-submitted-prompts) | `user-prompts.md` when started | 6, a storage choice | `server/`, a new database layer, a submission page, an admin review page |
-| 4 | Keepalive for quiet lobbies | Render's free plan sleeps after 15 minutes without incoming traffic. Phones waiting in a lobby send nothing, so a long lobby could end its room | Next small task | none yet | none | `server/index.js`, connection code in `src/room.js`, `test/room-network.test.js` |
-| 5 | Host leaves mid-game | Phones wait at "Waiting for the host…" until the room expires | Deferred, with a design on the [status page](../status.md) | none yet | none | `server/index.js`, `server/room.js`, `src/room.js`, brief |
-| 6 | Host picks pack and rounds per room | Today every room on a server plays the pack chosen at startup | Idea | none yet | none | `server/index.js`, host lobby in `src/room.js` and `room.html` |
-| 7 | Big-screen spectator view | Show the 3D race on a projector while the host controls the game from a phone | Idea | none yet | 2 | `src/room.js`, `server/index.js` (a spectator role) |
-| 8 | Sound, music and a shareable results card | Make reveals and results feel bigger, and give players something to keep | Idea | none yet | 1 | `src/room.js`, `src/main.js`, assets |
+| 1 | Mountain theme (2D re-theme) | Give Krazillion its own identity instead of copying Krillion's ocean dive | Planned, third | [mountain-theme.md](mountain-theme.md) | 6 and 7 merged first | `index.html`, `room.html`, `src/main.js`, `src/room.js`, `src/*.css`, `src/creatures.js`, `src/prompts.js` (labels), e2e specs |
+| 2 | 3D host race | Make the host screen a slowly orbiting 3D mountain where every player climbs | Planned, fourth | [mountain-theme.md](mountain-theme.md) | 1 | `src/room.js`, `room.html`, `src/room.css`, new `src/host-scene.js` and `src/mountain-layout.js`, `package.json` (`three`) |
+| 3 | User-submitted prompts | Let the prompt library grow without the team writing every prompt | **On hold.** Milan felt it works against the randomness of prompts; revisit later. [Design kept below](#user-submitted-prompts) | none | 6, a storage choice | `server/`, a database layer, submission and review pages |
+| 4 | Keepalive for quiet lobbies | Render's free plan sleeps after 15 minutes without incoming traffic, and a quiet lobby could end its room | Planned, first | [keepalive.md](keepalive.md) | none | `server/index.js`, connection code in `src/room.js`, `test/room-network.test.js` |
+| 5 | Host leaves mid-game | Phones wait at "Waiting for the host…" until the room expires | Mostly solved by auto-advance (7). Revisit after it | [status page](../status.md) | 7 | `server/index.js`, `server/room.js`, `src/room.js` |
+| 6 | Host picks pack, rounds and timing per room | Every room plays the server's startup pack in a fixed order at a fixed time | Planned, second | [room-settings.md](room-settings.md) | none | `server/room.js`, `server/index.js`, host lobby in `room.html` and `src/room.js`, tests |
+| 7 | Auto-advance with Pause and Next | Manual advancing means whoever runs the game can't play. With auto-advance, they press Start on the big screen and play from a phone | Planned, second | [room-settings.md](room-settings.md) | none | same as 6 |
+| 8 | Sound and shareable results | Make reveals and the finish feel bigger, and give players a spoiler-free result to share | Planned, last | [sound-and-sharing.md](sound-and-sharing.md) | 1 (tier names and colours) | new `src/sound.js` and `src/share.js`, host and results screens |
 | 9 | Custom domain | A memorable address instead of `krazillion.onrender.com` | Deferred, per the [status page](../status.md) | none | none | Render settings and DNS only |
+
+Feature 7 replaces the earlier idea of a separate big-screen spectator role. With auto-advance, the host page *is* the big screen, and the person running the game plays on a phone.
+
+Later room settings, after 6: a player limit below 32, joining after the game has started, spelling suggestions on or off, showing tiers without answer text on the big screen, and "Play again" with the same players and room code.
+
+## Order of work
+
+1. [Keepalive](keepalive.md). It's small and can run in its own worktree beside step 2, because it only touches connection code.
+2. [Room settings and auto-advance](room-settings.md). These change the server rules and the host lobby.
+3. [Mountain theme, phase 1](mountain-theme.md): the 2D re-theme, which reskins the finished lobby and reveal controls.
+4. [Mountain theme, phase 2](mountain-theme.md): the 3D host race.
+5. [Sound and sharing](sound-and-sharing.md), which uses the theme's tier names and colours.
 
 ## Working approach: one at a time or in parallel
 
@@ -29,7 +41,7 @@ This page lists every feature we want to add after the public deploy at <https:/
 
 ## User-submitted prompts
 
-This is a design, not a commitment. Turn it into `user-prompts.md` when the feature starts.
+**On hold since 2026-12-01.** Milan felt that players submitting prompts works against the randomness of the questions. This design is kept so we can revisit it. If the feature restarts, it becomes `user-prompts.md`.
 
 ### Memory and storage
 
