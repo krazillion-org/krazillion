@@ -1,6 +1,6 @@
 # Mountain expedition theme and 3D host race
 
-**Status — Phase 1 (2D re-theme) implemented on `mountain-theme` on 2026-12-01, not yet merged; [evidence](../evidence/multiplayer.md#2026-12-01--mountain-theme-phase-1). Phase 1 now also removes solo play and moves its climbing scene onto players' phones (step 7). Phase 2 (3D host race) is fourth in the [order of work](feature-overview.md#order-of-work) and not started.** It covers features 1 and 2 in the [feature overview](feature-overview.md).
+**Status — Next. Phase 1 (2D re-theme) is third in the [order of work](feature-overview.md#order-of-work), and both earlier features are merged. Phase 2 (3D host race) is fourth.** It covers features 1 and 2 in the [feature overview](feature-overview.md).
 
 Krazillion currently copies Krillion's underwater Daily Dive. This plan gives it a theme of its own, a mountain expedition, and makes the host screen a 3D mountain the camera slowly orbits while every player climbs.
 

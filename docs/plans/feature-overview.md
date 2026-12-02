@@ -8,11 +8,11 @@ This page lists every feature we want to add after the public deploy at <https:/
 
 | # | Feature | Why | State | Plan | Depends on | Main files touched |
 | --- | --- | --- | --- | --- | --- | --- |
-| 1 | Mountain theme (2D re-theme), hosted games only | Give Krazillion its own identity instead of copying Krillion's ocean dive. Solo play is removed, and its climbing scene moves onto players' phones | In progress on `mountain-theme`, not yet merged | [mountain-theme.md](mountain-theme.md) | 6 and 7 merged first | `index.html`, `room.html`, `src/main.js` (removed), `src/game.js`, `src/room.js`, `src/*.css`, `src/creatures.js`, `src/prompts.js` (labels), tests and e2e specs |
+| 1 | Mountain theme (2D re-theme) | Give Krazillion its own identity instead of copying Krillion's ocean dive | **Next** | [mountain-theme.md](mountain-theme.md) | 6 and 7 merged first | `index.html`, `room.html`, `src/main.js`, `src/room.js`, `src/*.css`, `src/creatures.js`, `src/prompts.js` (labels), e2e specs |
 | 2 | 3D host race | Make the host screen a slowly orbiting 3D mountain where every player climbs | Planned, fourth | [mountain-theme.md](mountain-theme.md) | 1 | `src/room.js`, `room.html`, `src/room.css`, new `src/host-scene.js` and `src/mountain-layout.js`, `package.json` (`three`) |
 | 3 | User-submitted prompts | Let the prompt library grow without the team writing every prompt | **On hold.** Milan felt it works against the randomness of prompts; revisit later. [Design kept below](#user-submitted-prompts) | none | 6, a storage choice | `server/`, a database layer, submission and review pages |
 | 4 | Keepalive for quiet lobbies | Render's free plan sleeps after 15 minutes without incoming traffic, and a quiet lobby could end its room | Merged in `44965c2`; live check pending | [keepalive.md](keepalive.md) | none | `server/index.js`, connection code in `src/room.js`, `test/room-network.test.js` |
-| 5 | Host leaves mid-game | Phones wait at "Waiting for the host…" until the room expires | Mostly solved by auto-advance (7). Revisit after it | [status page](../status.md) | 7 | `server/index.js`, `server/room.js`, `src/room.js` |
+| 5 | Host leaves mid-game | Phones wait at "Waiting for the host…" until the room expires | Mostly solved by auto-advance (7): the game plays on to results. Still open: a host who paused and left | [status page](../status.md) | 7 | `server/index.js`, `server/room.js`, `src/room.js` |
 | 6 | Host picks pack, rounds and timing per room | Every room plays the server's startup pack in a fixed order at a fixed time | Implemented on `room-settings` | [room-settings.md](room-settings.md) | none | `server/room.js`, `server/index.js`, host lobby in `room.html` and `src/room.js`, tests |
 | 7 | Auto-advance with Pause and Next | Manual advancing means whoever runs the game can't play. With auto-advance, they press Start on the big screen and play from a phone | Implemented on `room-settings` | [room-settings.md](room-settings.md) | none | same as 6 |
 | 8 | Sound and shareable results | Make reveals and the finish feel bigger, and give players a spoiler-free result to share | Planned, last | [sound-and-sharing.md](sound-and-sharing.md) | 1 (tier names and colours) | new `src/sound.js` and `src/share.js`, host and results screens |
@@ -35,7 +35,7 @@ Later room settings, after 6: a player limit below 32, joining after the game ha
 - **Sequential when features share files.** The theme's phase 1 and phase 2 both change `src/room.js`, `room.html` and `src/room.css`, so they run one after the other.
 - **In parallel with worktrees only when the files don't overlap.**
   - Each worktree gets its own branch and PR from `main`.
-  - PRs merge one at a time, because each merge redeploys Render and ends any open rooms.
+  - PRs merge one at a time. Merging doesn't deploy; the live site updates only when someone deploys by hand from Render.
   - Example: the keepalive (4) can run beside theme phase 1 if it changes only `server/index.js`, its tests and the connection code in `src/room.js`, not the screens phase 1 re-themes.
 - **Before starting, check the "Main files touched" column.** If two active features share a file, finish one first or agree which sections each one owns.
 

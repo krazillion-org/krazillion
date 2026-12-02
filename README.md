@@ -1,6 +1,6 @@
 # Krazillion
 
-A course project exploring a live, multiplayer answer game based on Krillion's Daily Dive, re-themed as a mountain expedition: rarer answers climb higher. It runs hosted games only: a host screen shows the room, and players answer and watch their climb on their phones.
+A course project exploring a live, multiplayer version of Krillion's Daily Dive. It's live at <https://krazillion.onrender.com>: a host opens a room and players join from their phones. A three-round solo dive also runs locally.
 
 Start with [the project brief](docs/project-brief.md). [The reference-game notes](docs/reference/reference-game.md) separate observed Krillion behavior from our proposed changes. [The proposal draft](docs/course/proposal-draft.md) is the submission working copy. Course requirements are in `project-guidelines/`.
 
@@ -49,7 +49,9 @@ For UI work you can keep `npm start` running and use `npm run dev` in a second t
 
 ## Deploy
 
-The public server is live at <https://krazillion.onrender.com>. Hosts open <https://krazillion.onrender.com/room.html?host>, and players join from the menu on any network. It runs on [Render](https://render.com) from [`render.yaml`](render.yaml). It builds with `npm ci && npm run build`, starts the classroom pack, and redeploys whenever `main` changes. It must stay one instance because rooms live in memory, and every deploy or restart ends the rooms that are open.
+The public server is live at <https://krazillion.onrender.com>. Hosts open <https://krazillion.onrender.com/room.html?host>, and players join from the surface menu on any network. It runs on [Render](https://render.com) from [`render.yaml`](render.yaml). It builds with `npm ci && npm run build` and starts the classroom pack. It must stay one instance because rooms live in memory, and every deploy or restart ends the rooms that are open.
+
+**Deploys are manual.** Merging to `main` doesn't change the live site. To deploy the latest `main`, wait until no games are running, then open the `krazillion` service in the Render dashboard and choose **Manual Deploy → Deploy latest commit**. Afterwards, open the live site once to check that the new version loaded. **Clear build cache & deploy** in the same menu helps if a build misbehaves, and **Restart service** restarts without rebuilding. Render can also give a secret deploy hook URL (Settings → Deploy Hook) that deploys on a POST request. Keep it out of the repository.
 
 First-time setup:
 
@@ -57,7 +59,7 @@ First-time setup:
 2. Whoever hosts signs in to Render with GitHub and makes a **Blueprint** from this repository's `main` branch. Render reads `render.yaml` and creates the `krazillion` web service.
 3. Open `https://<service>.onrender.com/room.html?host` and check that a phone on mobile data can join with the code.
 
-The free plan sleeps after 15 minutes without traffic and takes about a minute to wake, and Render may restart it at any time. While anyone has the site open, their page sends a small ping every 25 seconds, so a quiet lobby doesn't let it sleep. Pings don't count as room activity, so an abandoned room still expires. Open the site well before a demo, or switch `plan` to a paid one such as `0.5c-512mb` for that week. On demo day, set `autoDeployTrigger` to `'off'` (or turn off auto-deploy in the dashboard) so a merge can't end a live game. Demo packs and Jev need extra files and a `TYPESAFE_API_KEY` secret, so they are not deployed yet.
+The free plan sleeps after 15 minutes without traffic and takes about a minute to wake, and Render may restart it at any time. While anyone has the site open, their page sends a small ping every 25 seconds, so a quiet lobby doesn't let it sleep. Pings don't count as room activity, so an abandoned room still expires. Open the site well before a demo, or switch `plan` to a paid one such as `0.5c-512mb` for that week. Demo packs and Jev need extra files and a `TYPESAFE_API_KEY` secret, so they are not deployed yet.
 
 ## Tests
 
