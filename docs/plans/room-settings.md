@@ -1,6 +1,6 @@
 # Room settings and auto-advance
 
-**Status — Planned. Second in the [order of work](feature-overview.md#order-of-work), after the keepalive and before the mountain theme.** It covers features 6 and 7 in the [feature overview](feature-overview.md).
+**Status — Implemented on `room-settings`, not yet merged. Second in the [order of work](feature-overview.md#order-of-work), after the keepalive and before the mountain theme.** One change from this plan: the host's resume command is `unpause`, because `resume` already means reconnecting to a seat. It covers features 6 and 7 in the [feature overview](feature-overview.md).
 
 ## Why
 

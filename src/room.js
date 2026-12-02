@@ -231,6 +231,8 @@ function handleError({ error, command }) {
       joinFeedback.textContent = joinErrors['no-such-room']
       joinFeedback.dataset.fromPeek = 'yes'
     }
+  } else if (command === 'configure' && view?.phase === 'lobby') {
+    renderSettingsForm() // put back the room's real settings
   } else if (command === 'join') {
     pendingJoin = null
     if (error === 'icon-taken') peek()
@@ -279,8 +281,23 @@ function render() {
     shownRound = key
     moveFocus()
   }
-  if (['preview', 'answer'].includes(view.phase)) startClock()
+  if (clockRunning()) startClock()
   else cancelClock()
+}
+
+// The clock counts down the preview and answer phases, and a reveal that
+// advances on its own.
+const clockRunning = () => ['preview', 'answer'].includes(view.phase) || Boolean(view.revealDeadline)
+
+const seconds = (ms) => `${Math.round(ms / 1_000)} s`
+
+function settingsSummary({ packName, rounds, order, answerMs, autoAdvance, revealMs }) {
+  return [
+    `${packName} pack`,
+    `${rounds} ${rounds === 1 ? 'round' : 'rounds'}${order === 'shuffled' ? ', shuffled' : ''}`,
+    `${seconds(answerMs)} to answer`,
+    autoAdvance ? `next prompt after ${seconds(revealMs)}` : 'host moves on',
+  ].join(' · ')
 }
 
 function moveFocus() {
@@ -316,18 +333,75 @@ function renderLobby() {
     const start = byId('start')
     start.disabled = count < 2
     start.textContent = count < 2 ? `Waiting for divers (${count}/2)` : `Start the dive (${count})`
+    renderSettingsForm()
   } else {
     byId('player-room-code').textContent = view.code
     byId('you-icon').textContent = view.you.icon
     byId('you-name').textContent = view.you.name
+    byId('settings-summary').textContent = settingsSummary(view.settings)
   }
+}
+
+function fillSelect(select, options, value) {
+  const wanted = options.map(([key, label]) => `${key}=${label}`).join('|')
+  if (select.dataset.options !== wanted) {
+    select.replaceChildren(...options.map(([key, label]) => new Option(label, key)))
+    select.dataset.options = wanted
+  }
+  select.value = String(value)
+}
+
+// A row of radio buttons drawn as pixel buttons; one name per group.
+function fillSegments(group, name, options, value, disabled = false) {
+  const wanted = options.map(([key, label]) => `${key}=${label}`).join('|')
+  if (group.dataset.options !== wanted) {
+    group.replaceChildren(...options.map(([key, label]) => {
+      const item = document.createElement('label')
+      const input = document.createElement('input')
+      input.type = 'radio'
+      input.name = name
+      input.value = String(key)
+      const face = document.createElement('span')
+      face.textContent = label
+      item.append(input, face)
+      return item
+    }))
+    group.dataset.options = wanted
+  }
+  for (const input of group.querySelectorAll('input')) {
+    input.checked = input.value === String(value)
+    input.disabled = disabled
+  }
+  group.toggleAttribute('aria-disabled', disabled)
+}
+
+const ORDER_LABELS = { shuffled: 'Shuffled', pack: 'Pack order' }
+
+// The server echoes every change, so the form always shows the room's settings.
+function renderSettingsForm() {
+  const { settings, choices } = view
+  const pack = choices.packs.find(({ id }) => id === settings.pack)
+  fillSelect(byId('setting-pack'), choices.packs.map(({ id, name, size }) => [id, `${name} (${size})`]), settings.pack)
+  byId('setting-rounds').textContent = settings.rounds
+  byId('rounds-down').disabled = settings.rounds <= 1
+  byId('rounds-up').disabled = settings.rounds >= pack.size
+  fillSegments(byId('setting-order'), 'order', choices.orders.map((order) => [order, ORDER_LABELS[order]]), settings.order)
+  fillSegments(byId('setting-answer'), 'answerMs', choices.answerMs.map((ms) => [ms, seconds(ms)]), settings.answerMs)
+  byId('setting-auto').checked = settings.autoAdvance
+  fillSegments(byId('setting-reveal'), 'revealMs', choices.revealMs.map((ms) => [ms, seconds(ms)]), settings.revealMs,
+    !settings.autoAdvance)
 }
 
 function renderRound() {
   byId('round-label').textContent = `Prompt ${view.round + 1} of ${view.roundCount}`
   byId('prompt').textContent = view.prompt
-  byId('clock').hidden = view.phase === 'reveal'
-  byId('clock-label').textContent = view.phase === 'preview' ? 'Get ready' : 'Time left'
+  byId('clock').hidden = view.phase === 'reveal' && !view.revealDeadline
+  const last = view.round + 1 === view.roundCount
+  byId('clock-label').textContent = {
+    preview: 'Get ready',
+    answer: 'Time left',
+    reveal: last ? 'Results in' : 'Next prompt in',
+  }[view.phase]
   if (view.role === 'host') renderChart()
   else renderPlayerRound()
 }
@@ -398,7 +472,14 @@ function renderChart() {
     answer: `${locked} of ${view.players.length} locked in`,
     reveal: 'Answers revealed.',
   }
-  byId('host-status').textContent = status[view.phase]
+  const held = view.paused && view.phase === 'reveal' ? 'Paused. Resume to count down, or move on now.'
+    : view.paused ? `${status[view.phase]} Paused: the game will hold at the reveal.` : status[view.phase]
+  byId('host-status').textContent = held
+  // Pause only matters when reveals move on by themselves.
+  const pauseButton = byId('pause')
+  pauseButton.hidden = !view.settings.autoAdvance
+  pauseButton.textContent = view.paused ? 'Resume' : 'Pause'
+  pauseButton.setAttribute('aria-pressed', String(view.paused))
   const advance = byId('advance')
   advance.hidden = view.phase !== 'reveal'
   advance.textContent = view.round + 1 === view.roundCount ? 'Show results' : 'Next prompt'
@@ -424,7 +505,9 @@ function renderPlayerRound() {
   outcome.hidden = !result
   if (result) {
     byId('outcome-title').textContent = view.phase === 'answer' ? `Locked in: ${result.text}` : result.text
-    const wait = view.phase === 'answer' ? 'Waiting for the others…' : 'Waiting for the host…'
+    const wait = view.phase === 'answer' ? 'Waiting for the others…'
+      : view.paused ? 'Paused by the host.'
+        : view.revealDeadline ? 'Next prompt soon.' : 'Waiting for the host…'
     byId('outcome-detail').textContent = `${result.detail} · now at ${you.depth.toLocaleString()} m. ${wait}`
     outcome.dataset.tier = result.tier
   }
@@ -512,13 +595,13 @@ function cancelClock() {
 
 function drawClock() {
   frame = null
-  if (!view || !['preview', 'answer'].includes(view.phase)) return
+  if (!view || !clockRunning()) return
   const serverNow = performance.now() + clockOffset
-  const deadline = view.phase === 'preview' ? view.previewDeadline : view.answerDeadline
+  const deadline = { preview: view.previewDeadline, answer: view.answerDeadline, reveal: view.revealDeadline }[view.phase]
   const remaining = Math.max(0, deadline - serverNow)
   byId('clock-seconds').textContent = Math.ceil(remaining / 1_000)
-  const answerWindow = view.answerDeadline - view.previewDeadline
-  const fraction = view.phase === 'answer' ? remaining / answerWindow : 1
+  const fraction = view.phase === 'answer' ? remaining / (view.answerDeadline - view.previewDeadline)
+    : view.phase === 'reveal' ? remaining / view.settings.revealMs : 1
   byId('clock-fill').style.width = `${fraction * 100}%`
   roomEl.classList.toggle('urgent', view.phase === 'answer' && remaining <= 5_000)
   frame = requestAnimationFrame(drawClock)
@@ -625,6 +708,18 @@ byId('results-surface').addEventListener('click', (event) => {
   }
 })
 byId('advance').addEventListener('click', () => send({ type: 'advance', round: view.round }))
+byId('pause').addEventListener('click', () => send({ type: view.paused ? 'unpause' : 'pause' }))
+
+// Each change goes to the server, which checks it and echoes the room's settings.
+byId('settings-form').addEventListener('change', (event) => {
+  const { name, value, checked, type } = event.target
+  const parsed = type === 'checkbox' ? checked : ['rounds', 'answerMs', 'revealMs'].includes(name) ? Number(value) : value
+  send({ type: 'configure', settings: { [name]: parsed } })
+})
+byId('settings-form').addEventListener('submit', (event) => event.preventDefault())
+for (const [id, step] of [['rounds-down', -1], ['rounds-up', 1]]) {
+  byId(id).addEventListener('click', () => send({ type: 'configure', settings: { rounds: view.settings.rounds + step } }))
+}
 
 document.title = mode === 'host' ? 'Krazillion · Host' : 'Krazillion · Join'
 byId('join-code').value = urlCode

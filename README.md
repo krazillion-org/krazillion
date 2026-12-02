@@ -41,6 +41,8 @@ npm run build && npm run start:classroom
 
 `npm start -- --pack classroom` does the same thing. Without `--pack`, the server uses the three-round fixture pack.
 
+The pack the server starts with is only the default. In the lobby the host chooses the pack (any built-in pack, plus a `--demo-pack`), the number of rounds, shuffled or pack order, the answer time (15, 25 or 40 s), auto-advance and the reveal length (5–20 s, 10 s by default). Shuffled games draw a fresh selection each time. With auto-advance on, each reveal counts down and the next prompt opens by itself, so the host can press Start on the big screen and play from a phone. **Pause** holds the game at a reveal without changing the answer clock, and **Next** skips the countdown. The rules are in [`docs/plans/room-settings.md`](docs/plans/room-settings.md).
+
 For UI work you can keep `npm start` running and use `npm run dev` in a second terminal. Vite forwards the `/room` socket to port 3000.
 
 ## Deploy
@@ -71,7 +73,7 @@ The free plan sleeps after 15 minutes without traffic and takes about a minute t
   ```
 
   The report has labelled screenshots of the live host chart, both phones at that moment, the buzzer reveal and the final standings, plus a table of expected and observed totals for each round. To use an installed Google Chrome instead of downloading Chromium, set `PLAYWRIGHT_CHANNEL=chrome`. Reports and traces go to the ignored `playwright-report/` and `test-results/` folders.
-- `npm run test:classroom` rehearses the class demo at normal timings in under a minute. It starts the real server with the classroom pack, connects one host and 30 scripted players over WebSockets, and plays all seven prompts. One round closes at the buzzer, one player disconnects across that deadline, and the host reloads during a reveal. The script prints each player's expected and observed rank and depth, and exits with a failure on any mismatch.
+- `npm run test:classroom` rehearses the class demo at normal timings in under a minute. It starts the real server with the classroom pack, connects one host and 30 scripted players over WebSockets, and plays all seven prompts. One round closes at the buzzer, one player disconnects across that deadline, and the host reloads during a reveal. The script prints each player's expected and observed rank and depth, and exits with a failure on any mismatch. It plays the pack in order with the host advancing each reveal. `npm run test:classroom -- --auto-advance` plays the same game with 5-second reveals that move on by themselves.
 
 ### Large multiplayer packs
 

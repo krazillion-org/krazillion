@@ -4,11 +4,15 @@ import test from 'node:test'
 import { setTimeout as sleep } from 'node:timers/promises'
 import WebSocket from 'ws'
 import { createAppServer } from '../server/index.js'
+import { packs } from '../src/packs.js'
 
 // Short preview so tests do not wait 3 s. Answer windows are long enough that
 // rounds here close by lock-in unless a test is specifically about the buzzer.
-async function startServer(options = {}) {
-  const app = createAppServer({ previewMs: 50, answerMs: 5_000, ...options })
+// Rooms play the pack in order and wait for the host unless a test changes that.
+async function startServer({ settings, ...options } = {}) {
+  const app = createAppServer({
+    previewMs: 50, answerMs: 5_000, ...options, settings: { order: 'pack', autoAdvance: false, ...settings },
+  })
   const port = await app.listen(0, '127.0.0.1')
   return { app, port }
 }
@@ -432,6 +436,125 @@ test('the server drops a connection that stops answering its pings', async (t) =
   await sleep(200)
   assert.equal(host.socket.readyState, WebSocket.OPEN, 'a client that answers pings stays connected')
   host.socket.close()
+})
+
+test('the host chooses packs and settings in the lobby, and players see them', async (t) => {
+  const { app, port } = await startServer({ pack: packs.classroom })
+  t.after(() => app.close())
+  const { host, code } = await createRoom(port)
+  const lobby = await host.next(snapshot((view) => view.phase === 'lobby'), 'host lobby')
+  assert.deepEqual(lobby.choices.packs, [
+    { id: 'fixture', name: 'Starter', size: 3 }, { id: 'classroom', name: 'Classroom', size: 7 },
+  ])
+  assert.deepEqual(lobby.choices.answerMs, [5_000, 15_000, 25_000, 40_000], 'the test timing is offered too')
+  assert.deepEqual(lobby.settings, {
+    pack: 'classroom', packName: 'Classroom', rounds: 7, order: 'pack', answerMs: 5_000, autoAdvance: false, revealMs: 10_000,
+  })
+  assert.equal(lobby.roundCount, 7)
+
+  const ada = await join(port, code, 'Ada', '🐙')
+  const seen = await ada.next(snapshot(), 'player lobby')
+  assert.equal(seen.settings.packName, 'Classroom')
+  assert.equal(seen.choices, undefined, 'only the host gets the choices')
+  ada.send({ type: 'configure', settings: { rounds: 2 } })
+  assert.equal((await ada.next(ofType('error'))).error, 'forbidden')
+
+  // Switching pack resets rounds to the new pack's size, capped at 10.
+  host.send({ type: 'configure', settings: { pack: 'fixture', answerMs: 15_000 } })
+  const changed = await ada.next(snapshot((view) => view.settings.pack === 'fixture'), 'player sees the change')
+  assert.deepEqual([changed.settings.rounds, changed.settings.answerMs, changed.roundCount], [3, 15_000, 3])
+
+  for (const settings of [{ rounds: 4 }, { rounds: 0 }, { answerMs: 1_234 }, { order: 'random' }, { autoAdvance: 'yes' },
+    { pack: 'nope' }, { extra: 1 }, 'fixture', null]) {
+    host.send({ type: 'configure', settings })
+    assert.equal((await host.next(ofType('error'), JSON.stringify(settings))).error, 'bad-settings', JSON.stringify(settings))
+  }
+
+  const bo = await join(port, code, 'Bo', '🐠')
+  host.send({ type: 'start' })
+  const first = await bo.next(snapshot((view) => view.phase === 'preview'), 'preview')
+  assert.equal(first.prompt, packs.fixture[0].text)
+  assert.equal(Math.round(first.answerDeadline - first.previewDeadline), 15_000, 'clock times are fractional milliseconds')
+  host.send({ type: 'configure', settings: { rounds: 1 } })
+  assert.equal((await host.next(ofType('error'))).error, 'already-started')
+  for (const client of [host, ada, bo]) client.socket.close()
+})
+
+test('a shuffled, auto-advancing game reaches results with no host at all', async (t) => {
+  const { app, port } = await startServer({ pack: packs.classroom, answerMs: 300, revealMs: 100 })
+  t.after(() => app.close())
+  const { host, code } = await createRoom(port)
+  host.send({ type: 'configure', settings: { order: 'shuffled', rounds: 5, autoAdvance: true } })
+  await host.next(snapshot((view) => view.settings.rounds === 5), 'configured')
+  const ada = await join(port, code, 'Ada', '🐙')
+  await join(port, code, 'Bo', '🐠')
+  host.send({ type: 'start' })
+  await host.next(snapshot((view) => view.phase === 'preview'), 'started')
+  host.socket.close() // the host's tab closes; the game must not stall
+
+  const prompts = []
+  for (;;) {
+    const view = await ada.next(snapshot((v) => ['preview', 'reveal', 'results'].includes(v.phase)), 'next phase', 3_000)
+    if (view.phase === 'results') break
+    if (view.phase === 'preview') prompts.push(view.prompt)
+    if (view.phase === 'reveal') assert.ok(view.revealDeadline > view.serverNow, 'players see the countdown')
+  }
+  const texts = packs.classroom.map(({ text }) => text)
+  assert.equal(prompts.length, 5)
+  assert.equal(new Set(prompts).size, 5, 'no prompt repeats')
+  assert.ok(prompts.every((prompt) => texts.includes(prompt)), 'every prompt comes from the chosen pack')
+})
+
+test('each shuffled game draws its own order', async (t) => {
+  const { app, port } = await startServer({ pack: packs.classroom, settings: { order: 'shuffled' } })
+  t.after(() => app.close())
+  // Eight games all opening on the same one of seven prompts has odds near one in a million.
+  const firsts = new Set()
+  for (let game = 0; game < 8; game += 1) {
+    const { host, code } = await createRoom(port)
+    const ada = await join(port, code, 'Ada', '🐙')
+    const bo = await join(port, code, 'Bo', '🐠')
+    host.send({ type: 'start' })
+    firsts.add((await ada.next(snapshot((view) => view.phase === 'preview'), `game ${game + 1}`)).prompt)
+    for (const client of [host, ada, bo]) client.socket.close()
+  }
+  assert.ok(firsts.size > 1, `every game opened on “${[...firsts][0]}”`)
+})
+
+test('Pause holds a reveal for the host, Resume restarts it, and Next skips it', async (t) => {
+  const { app, port } = await startServer({ revealMs: 300, settings: { autoAdvance: true } })
+  t.after(() => app.close())
+  const { host, code } = await createRoom(port)
+  const ada = await join(port, code, 'Ada', '🐙')
+  const bo = await join(port, code, 'Bo', '🐠')
+  host.send({ type: 'start' })
+  const lockIn = async (round, [a, b]) => {
+    for (const phone of [ada, bo]) await phone.next(snapshot((view) => view.phase === 'answer' && view.round === round))
+    ada.send({ type: 'submit', round, text: a })
+    bo.send({ type: 'submit', round, text: b })
+    return host.next(snapshot((view) => view.phase === 'reveal' && view.round === round), `reveal ${round + 1}`)
+  }
+
+  const reveal = await lockIn(0, ['Mars', 'Venus'])
+  assert.ok(reveal.revealDeadline !== null && !reveal.paused)
+  host.send({ type: 'pause' })
+  const held = await bo.next(snapshot((view) => view.paused), 'players see the pause')
+  assert.deepEqual([held.phase, held.revealDeadline], ['reveal', null])
+  ada.send({ type: 'pause' })
+  assert.equal((await ada.next(ofType('error'))).error, 'forbidden')
+  await sleep(600)
+  assert.equal(app.rooms.get(code).room.phase, 'reveal', 'a paused reveal waits past its length')
+
+  host.send({ type: 'unpause' })
+  const resumed = await host.next(snapshot((view) => !view.paused), 'resumed')
+  assert.ok(resumed.revealDeadline - resumed.serverNow > 250, 'Resume gives a full countdown')
+  await bo.next(snapshot((view) => view.phase === 'preview' && view.round === 1), 'auto-advance after resume')
+
+  await lockIn(1, ['Pacific', 'Arctic'])
+  host.send({ type: 'advance', round: 1 })
+  const skipped = await bo.next(snapshot((view) => view.phase === 'preview' && view.round === 2), 'Next skips the countdown')
+  assert.equal(skipped.revealDeadline, undefined)
+  for (const client of [host, ada, bo]) client.socket.close()
 })
 
 test('pages are revalidated on every load while hashed assets cache for good', async (t) => {
