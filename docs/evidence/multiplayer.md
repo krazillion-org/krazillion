@@ -192,3 +192,21 @@ Dated results for this workstream, oldest first. Add new entries at the end and 
   - The review caught a grey "No foothold" over a snow cap, so the reveal now sits on a translucent panel. It also caught the room's own background peaks showing through the dimmed results scene, so players no longer get them.
   - On the 375 × 600 phone the answer box, the Climb button and "Use Mars" all fit below the scene's ground line.
   - Not checked: real phones, Safari and Firefox.
+
+### 2026-12-01 · A grounded climber: meadow, rock, snow and summit
+
+- Milan and Claude, on `mountain-theme`, after `4e5c3e6` was pushed. Milan found that the climber looked as if he were floating on a rope. Once base camp slid below the screen, the climber hung in empty sky. Milan suggested showing height through the mountain's climate instead, from grassy and sunny to winter.
+- **Change.** Everything is in `src/scene.css`, the scene markup in `room.html` and `renderScene()` in `src/room.js`.
+  - The rope is gone. A ridge stays at the ground line, so the climber always stands on it, and its ground texture scrolls down as the player climbs. Base camp (tent and two pines) still falls away below, and the cloud layer and far peaks still pass at their own speeds.
+  - There are four bands instead of three, with new thresholds to suit real games (a three-round game reaches about 2,500 m, and the class rehearsal reached 4,150 m): meadow below 500 m, rock to 1,200 m, snow to 2,000 m, then the summit.
+  - The ground, the objects on the crest (pines, boulders, a snowy pine and drifts, a summit flag), the sky, the sun, the stars and falling snow all change with the band.
+  - The colours are registered custom properties (`@property`), so the sky and ground blend from one band to the next during the 1.2 s climb instead of switching.
+  - The climber takes two-frame steps while the scene climbs. Reduced motion turns off the steps, the blending and the falling snow.
+  - The base of the mountain is now a sunny day. The menu and the host screen keep the dusk sky.
+- Gate:
+  - `npm test` passed 56 tests.
+  - `npm run test:multiplayer` passed 5 browser tests (proof 40.3 s).
+  - `npm run test:classroom` passed with 30 players and 7 of 7 rounds.
+- **Screenshots.** A throwaway Playwright script took Ada's phone at 390 × 844 through 850 m (rock), 1,450 m (snow) and 2,050 m (summit), with one frame mid-climb at each reveal and the snow and summit reveals at 1,280 × 800. Bo, on a 375 × 600 phone, stayed in the meadow and missed round 2.
+  - The review moved the sun, which had been hidden behind the prompt card on phones, down to sit partly behind the far peaks.
+  - Not checked: real phones, Safari and Firefox. Safari before 16.4 and Firefox before 128 don't support `@property`, so the colours switch at once instead of blending.

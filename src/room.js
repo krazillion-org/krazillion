@@ -314,13 +314,30 @@ function moveFocus() {
 // The climbing scene behind a player's phone. As in the old solo game, the
 // climb happens at the reveal: while answering, a locked-in answer's metres are
 // held back from the scene, though the altitude readout already shows them.
+let sceneAltitude = null
+let hikeTimer = null
+const HIKE_MS = 1_300 // as long as the scene's climb transition, plus a beat
+
+function zoneFor(altitude) {
+  if (altitude >= 2_000) return 'summit'
+  if (altitude >= 1_200) return 'snow'
+  if (altitude >= 500) return 'rock'
+  return 'meadow'
+}
+
 function renderScene() {
   const { you } = view
   const held = view.phase === 'answer' && you.result ? depthForPoints(you.result.points) : 0
   const altitude = Math.max(0, you.depth - held)
   roomEl.style.setProperty('--depth-intervals', altitude / TICK_METRES)
-  roomEl.dataset.zone = altitude > 900 ? 'summit' : altitude >= 500 ? 'alpine' : 'forest'
-  roomEl.dataset.climbing = String(altitude > 0)
+  roomEl.dataset.zone = zoneFor(altitude)
+  // The climber walks while the scene scrolls up, then stands still.
+  if (sceneAltitude !== null && altitude > sceneAltitude) {
+    roomEl.classList.add('hiking')
+    clearTimeout(hikeTimer)
+    hikeTimer = setTimeout(() => roomEl.classList.remove('hiking'), HIKE_MS)
+  }
+  sceneAltitude = altitude
   // Keep the ruler at least 2 km above the climber.
   const ticks = byId('depth-ticks')
   for (let metres = ticks.children.length * TICK_METRES; metres <= altitude + 2_000; metres += TICK_METRES) {
