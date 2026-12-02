@@ -16,7 +16,7 @@ Read the newest handoff in `docs/handoffs/` when work changes hands between part
 
 - **Claim one bounded task** in the status table with the partner responsible and the working branch. Coordinate overlapping files or rule changes with the other owner. The overview's "Main files touched" column shows which features can run in parallel.
 - **Branch from the latest `main`**, one branch per feature. Open a pull request into `main` on `krazillion-org/krazillion`.
-- **Merging to `main` redeploys the live site** from [`render.yaml`](render.yaml), which ends any open rooms. Don't merge during a live game.
+- **Merging to `main` doesn't deploy.** Auto-deploy is off in [`render.yaml`](render.yaml). Milan deploys from the Render dashboard when no games are running, because a deploy ends every open room. Don't change `autoDeployTrigger` without asking.
 - **Before opening a pull request,** run `npm test`, `npm run test:multiplayer` and `npm run test:classroom`, and say in the pull request which ones ran.
 - **Rebuild and restart before checking the UI.** The room server serves the built `dist/` and caches its file list when it starts, so run `npm run build` and restart `npm start` after any UI change.
 - **Plan large features before coding them.** Plan a large feature in `docs/plans/` before writing code, and give each plan a status line. Plans are working documents for features still to come. Once a feature is merged, leave its plan and overview row as they are; don't spend effort updating them. The status page and evidence record what landed.
