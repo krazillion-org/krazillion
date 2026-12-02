@@ -73,7 +73,7 @@ The free plan sleeps after 15 minutes without traffic and takes about a minute t
 
 ## Tests
 
-- `npm test` runs the Node tests in `test/`: answer grading, the room rules, and the room protocol against a real server.
+- `npm test` runs the Node tests in `test/`: answer grading, the room rules, the room protocol against a real server, and the prompt-bank generator, including a check that every pack in `content/packs/` is valid.
 - Browser tests in `e2e/` use Playwright against the built site and a server the test starts on port 4173. One-time setup after `npm ci` is `npx playwright install chromium`, which downloads Playwright's Chromium. Then run:
 
   ```sh
@@ -88,6 +88,44 @@ The free plan sleeps after 15 minutes without traffic and takes about a minute t
 
   The report has labelled screenshots of the live host chart, both phones at that moment, the buzzer reveal and the final standings, plus a table of expected and observed totals for each round. To use an installed Google Chrome instead of downloading Chromium, set `PLAYWRIGHT_CHANNEL=chrome`. Reports and traces go to the ignored `playwright-report/` and `test-results/` folders.
 - `npm run test:classroom` rehearses the class demo at normal timings in under a minute. It starts the real server with the classroom pack, connects one host and 30 scripted players over WebSockets, and plays all seven prompts. One round closes at the buzzer, one player disconnects across that deadline, and the host reloads during a reveal. The script prints each player's expected and observed rank and depth, and exits with a failure on any mismatch. It plays the pack in order with the host advancing each reveal. `npm run test:classroom -- --auto-advance` plays the same game with 5-second reveals that move on by themselves.
+
+### Generated prompt bank
+
+`npm run bank:generate -- all` generates every prompt family from Wikidata and
+English Wikipedia, following the
+[generated prompt bank plan](docs/plans/generated-prompt-bank.md). Name one or
+more families instead of `all` to regenerate only those:
+
+| Family | Topic pack | Prompt |
+| --- | --- | --- |
+| `films-by-director` | `movies` | Name a feature film directed by … |
+| `albums-by-artist` | `music` | Name a studio album by … |
+| `novels-by-author` | `books` | Name a novel by … |
+| `countries-bordering` | `geography` | Name a country that shares a land border with … |
+| `games-in-series` | `games` | Name a game in the … series |
+
+Each run writes three committed files per topic:
+
+- `content/packs/<topic>.json`: a demo pack in the format below, with `topic`,
+  `family` and `popularity` (Wikipedia language editions) added. Tiers come
+  from popularity rank within each prompt.
+- `content/reports/<topic>.json`: every rejected candidate and why.
+- `content/labels/<topic>.json`: labelled test guesses for
+  `npm run eval:suggestions`.
+
+A family is a short file in `pipeline/families/` that calls `defineFamily`
+(see `pipeline/families/define.js`): the Wikidata property linking an answer
+to the prompt's subject, the kinds of item that count, the wording, and
+optional clean-ups. List a new family in `pipeline/families/index.js`.
+
+Every response is cached in the ignored `pipeline/.cache/`, so a rerun makes
+no requests and writes identical files. Add `--offline` to fail instead of
+fetching, and delete the cache to pick up newer data. Queries go to the
+QLever Wikidata endpoint; set `KRAZILLION_SPARQL_ENDPOINT` to use another.
+The fixed rules (topics, tier split, which redirects count as aliases) are
+in `pipeline/rules.js`. Play a generated pack with, for example,
+`npm start -- --demo-pack content/packs/movies.json`. Until step A3, the
+server loads one pack at a time.
 
 ### Large multiplayer packs
 

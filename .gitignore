@@ -5,3 +5,6 @@ playwright-report/
 
 *.suggestions.bin
 *.suggestions.bin.*.tmp
+
+# Generator response cache (see pipeline/sources.js)
+pipeline/.cache/

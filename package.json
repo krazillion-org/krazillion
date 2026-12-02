@@ -15,7 +15,8 @@
     "start:classroom": "node server/index.js --pack classroom",
     "test:classroom": "node scripts/classroom-rehearsal.js",
     "prepare:suggestions": "node scripts/prepare-suggestions.js",
-    "eval:suggestions": "node scripts/eval-suggestions.js"
+    "eval:suggestions": "node scripts/eval-suggestions.js",
+    "bank:generate": "node pipeline/generate.js"
   },
   "devDependencies": {
     "@playwright/test": "^1.65.1",

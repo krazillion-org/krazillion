@@ -1,0 +1,54 @@
+{
+  "families": {
+    "films-by-director": {
+      "asOf": "2026-12-01",
+      "endpoint": "https://qlever.cs.uni-freiburg.de/api/wikidata",
+      "candidates": 397,
+      "kept": 50,
+      "rejected": [],
+      "notes": [
+        {
+          "prompt": "films-by-director-q7374",
+          "merged": [
+            "Q506625 into Q486826"
+          ],
+          "droppedAliases": 0,
+          "unnamed": 0
+        },
+        {
+          "prompt": "films-by-director-q36970",
+          "merged": [],
+          "droppedAliases": 2,
+          "unnamed": 0
+        },
+        {
+          "prompt": "films-by-director-q4465",
+          "merged": [],
+          "droppedAliases": 0,
+          "unnamed": 1
+        },
+        {
+          "prompt": "films-by-director-q53001",
+          "merged": [],
+          "droppedAliases": 0,
+          "unnamed": 4
+        },
+        {
+          "prompt": "films-by-director-q55415",
+          "merged": [],
+          "droppedAliases": 0,
+          "unnamed": 1
+        },
+        {
+          "prompt": "films-by-director-q53009",
+          "merged": [
+            "Q23708590 into Q124697",
+            "Q23708591 into Q124697"
+          ],
+          "droppedAliases": 0,
+          "unnamed": 0
+        }
+      ]
+    }
+  }
+}

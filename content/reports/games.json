@@ -1,0 +1,206 @@
+{
+  "families": {
+    "games-in-series": {
+      "asOf": "2026-12-01",
+      "endpoint": "https://qlever.cs.uni-freiburg.de/api/wikidata",
+      "candidates": 66,
+      "kept": 50,
+      "rejected": [],
+      "notes": [
+        {
+          "prompt": "games-in-series-q71910",
+          "merged": [
+            "Q4050885 into Q7706791",
+            "Q131386411 into Q7706791",
+            "Q67387713 into Q7706791",
+            "Q88654473 into Q7706791"
+          ],
+          "droppedAliases": 0,
+          "unnamed": 0
+        },
+        {
+          "prompt": "games-in-series-q132730",
+          "merged": [],
+          "droppedAliases": 2,
+          "unnamed": 0
+        },
+        {
+          "prompt": "games-in-series-q12393",
+          "merged": [
+            "Q140140365 into Q213911",
+            "Q61745904 into Q1060323",
+            "Q127685047 into Q111584942"
+          ],
+          "droppedAliases": 0,
+          "unnamed": 0
+        },
+        {
+          "prompt": "games-in-series-q55679",
+          "merged": [
+            "Q1880781 into Q220365"
+          ],
+          "droppedAliases": 0,
+          "unnamed": 0
+        },
+        {
+          "prompt": "games-in-series-q241163",
+          "merged": [
+            "Q2074880 into Q150294"
+          ],
+          "droppedAliases": 0,
+          "unnamed": 0
+        },
+        {
+          "prompt": "games-in-series-q420292",
+          "merged": [],
+          "droppedAliases": 2,
+          "unnamed": 0
+        },
+        {
+          "prompt": "games-in-series-q4897444",
+          "merged": [
+            "Q10695807 into Q184816",
+            "Q56345668 into Q185482",
+            "Q65174930 into Q182771",
+            "Q65173757 into Q951415",
+            "Q65174699 into Q182771",
+            "Q65175221 into Q182771",
+            "Q65175405 into Q182771",
+            "Q97184717 into Q257816",
+            "Q97204213 into Q185482",
+            "Q97206812 into Q18281074",
+            "Q97315277 into Q18281074",
+            "Q97344157 into Q185482",
+            "Q65172578 into Q185482",
+            "Q97190444 into Q1989054"
+          ],
+          "droppedAliases": 0,
+          "unnamed": 0
+        },
+        {
+          "prompt": "games-in-series-q236821",
+          "merged": [
+            "Q114770599 into Q752835"
+          ],
+          "droppedAliases": 0,
+          "unnamed": 0
+        },
+        {
+          "prompt": "games-in-series-q168562",
+          "merged": [
+            "Q113081779 into Q5152074"
+          ],
+          "droppedAliases": 0,
+          "unnamed": 0
+        },
+        {
+          "prompt": "games-in-series-q4802838",
+          "merged": [],
+          "droppedAliases": 4,
+          "unnamed": 0
+        },
+        {
+          "prompt": "games-in-series-q216655",
+          "merged": [
+            "Q2600361 into Q6582527"
+          ],
+          "droppedAliases": 0,
+          "unnamed": 0
+        },
+        {
+          "prompt": "games-in-series-q219623",
+          "merged": [
+            "Q56863114 into Q1142893"
+          ],
+          "droppedAliases": 0,
+          "unnamed": 0
+        },
+        {
+          "prompt": "games-in-series-q249854",
+          "merged": [
+            "Q917647 into Q7798922"
+          ],
+          "droppedAliases": 0,
+          "unnamed": 0
+        },
+        {
+          "prompt": "games-in-series-q2515184",
+          "merged": [
+            "Q2453573 into Q1043375"
+          ],
+          "droppedAliases": 3,
+          "unnamed": 0
+        },
+        {
+          "prompt": "games-in-series-q288035",
+          "merged": [],
+          "droppedAliases": 2,
+          "unnamed": 0
+        },
+        {
+          "prompt": "games-in-series-q507898",
+          "merged": [
+            "Q134993296 into Q2291321",
+            "Q109784464 into Q719176"
+          ],
+          "droppedAliases": 4,
+          "unnamed": 0
+        },
+        {
+          "prompt": "games-in-series-q1868663",
+          "merged": [
+            "Q134510229 into Q368286"
+          ],
+          "droppedAliases": 0,
+          "unnamed": 0
+        },
+        {
+          "prompt": "games-in-series-q188196",
+          "merged": [],
+          "droppedAliases": 2,
+          "unnamed": 0
+        },
+        {
+          "prompt": "games-in-series-q216572",
+          "merged": [
+            "Q137825983 into Q532912"
+          ],
+          "droppedAliases": 6,
+          "unnamed": 0
+        },
+        {
+          "prompt": "games-in-series-q652928",
+          "merged": [
+            "Q1152420 into Q944320"
+          ],
+          "droppedAliases": 0,
+          "unnamed": 0
+        },
+        {
+          "prompt": "games-in-series-q5170139",
+          "merged": [
+            "Q17183048 into Q170003"
+          ],
+          "droppedAliases": 0,
+          "unnamed": 0
+        },
+        {
+          "prompt": "games-in-series-q655219",
+          "merged": [
+            "Q513867 into Q189784"
+          ],
+          "droppedAliases": 0,
+          "unnamed": 0
+        },
+        {
+          "prompt": "games-in-series-q1501747",
+          "merged": [
+            "Q139683849 into Q1326889"
+          ],
+          "droppedAliases": 0,
+          "unnamed": 0
+        }
+      ]
+    }
+  }
+}
