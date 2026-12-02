@@ -17,6 +17,7 @@ This page lists every feature we want to add after the public deploy at <https:/
 | 7 | Auto-advance with Pause and Next | Manual advancing means whoever runs the game can't play. With auto-advance, they press Start on the big screen and play from a phone | Implemented on `room-settings` | [room-settings.md](room-settings.md) | none | same as 6 |
 | 8 | Sound and shareable results | Make reveals and the finish feel bigger, and give players a spoiler-free result to share | Planned, last | [sound-and-sharing.md](sound-and-sharing.md) | 1 (tier names and colours) | new `src/sound.js` and `src/share.js`, host and results screens |
 | 9 | Custom domain | A memorable address instead of `krazillion.onrender.com` | Deferred, per the [status page](../status.md) | none | none | Render settings and DNS only |
+| 10 | Generated prompt bank | Hundreds, then thousands, of prompts with real answer lists, generated from open data (Wikidata first) and checked automatically, so nobody writes or approves prompts by hand. Hosts choose a topic or Random, not individual prompts | Planned 2026-12-02: Stage A (generated packs, smarter spelling suggestions) for the demo, Stage B (meaning-based suggestions, Postgres, play data) later | [generated-prompt-bank.md](generated-prompt-bank.md) | 6 | Stage A: new `pipeline/` and `content/`, `server/index.js` (loading packs, Mixed, variety rules), `server/suggestions.js`, the host lobby's Topic label in `room.html` and `src/room.js`, `render.yaml` (`startCommand`), tests |
 
 Feature 7 replaces the earlier idea of a separate big-screen spectator role. With auto-advance, the host page *is* the big screen, and the person running the game plays on a phone.
 
@@ -29,6 +30,7 @@ Later room settings, after 6: a player limit below 32, joining after the game ha
 3. [Mountain theme, phase 1](mountain-theme.md): the 2D re-theme, which reskins the finished lobby and reveal controls.
 4. [Mountain theme, phase 2](mountain-theme.md): the 3D host race.
 5. [Sound and sharing](sound-and-sharing.md), which uses the theme's tier names and colours.
+6. [Generated prompt bank](generated-prompt-bank.md), Stage A first: the generator for one family, automatic checks, several packs plus Mixed, smarter spelling suggestions, then a few hundred prompts and an audit. Stage B follows when needed. Stage A shares `room.html` and `src/room.js` with sound and sharing, but only the host lobby's settings, while sound and sharing changes the reveal and results screens. The two can run side by side in separate worktrees if each keeps to its own section.
 
 ## Working approach: one at a time or in parallel
 
