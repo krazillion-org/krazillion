@@ -35,7 +35,7 @@ Later room settings, after 6: a player limit below 32, joining after the game ha
 - **Sequential when features share files.** The theme's phase 1 and phase 2 both change `src/room.js`, `room.html` and `src/room.css`, so they run one after the other.
 - **In parallel with worktrees only when the files don't overlap.**
   - Each worktree gets its own branch and PR from `main`.
-  - PRs merge one at a time, because each merge redeploys Render and ends any open rooms.
+  - PRs merge one at a time. Merging doesn't deploy; the live site updates only when someone deploys by hand from Render.
   - Example: the keepalive (4) can run beside theme phase 1 if it changes only `server/index.js`, its tests and the connection code in `src/room.js`, not the screens phase 1 re-themes.
 - **Before starting, check the "Main files touched" column.** If two active features share a file, finish one first or agree which sections each one owns.
 

@@ -1,13 +1,14 @@
 # Render Blueprint for the public Krazillion server. See "Deploy" in README.md.
 # Rooms live in this one process's memory, so it must stay a single instance,
-# and every deploy or restart ends the rooms that are open.
+# and every deploy or restart ends the rooms that are open. Deploys are manual
+# (see "Deploy" in README.md), so merging to main never ends a live game.
 services:
   - type: web
     name: krazillion
     runtime: node # Node version comes from "engines" in package.json
     plan: free # sleeps after 15 idle minutes; use a paid plan for demo day
     branch: main
-    autoDeployTrigger: commit # set to 'off' on demo day so a merge can't end a live game
+    autoDeployTrigger: 'off' # deploy from the dashboard when no games are running
     numInstances: 1
     # Vite is a dev dependency, so keep NODE_ENV unset during the build.
     buildCommand: npm ci && npm run build
