@@ -113,6 +113,10 @@
         </header>
 
         <div class="host-only chart-wrap">
+          <div class="race">
+            <div id="stage-slot-round" class="stage-slot"><div id="stage" class="stage" aria-hidden="true"></div></div>
+            <ol id="ranking" class="ranking" aria-label="Ranking"></ol>
+          </div>
           <ol id="chart" class="chart" aria-label="Altitude chart"></ol>
           <div class="host-controls">
             <p id="host-status" class="muted" role="status"></p>
@@ -165,12 +169,15 @@
           <p class="eyebrow">Krazillion</p>
           <h1 id="results-heading" tabindex="-1">Summit push complete</h1>
         </header>
-        <div class="host-only">
-          <ol id="podium" class="podium" aria-label="Podium"></ol>
-          <details class="panel standings-panel" open>
-            <summary>Full standings</summary>
-            <ol id="standings" class="standings"></ol>
-          </details>
+        <div class="host-only results-host">
+          <div id="stage-slot-results" class="stage-slot"></div>
+          <div class="results-side">
+            <ol id="podium" class="podium" aria-label="Podium"></ol>
+            <details class="panel standings-panel" open>
+              <summary>Full standings</summary>
+              <ol id="standings" class="standings"></ol>
+            </details>
+          </div>
         </div>
         <div class="player-only panel final-card">
           <p class="eyebrow">Your finish</p>

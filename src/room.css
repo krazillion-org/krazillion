@@ -676,6 +676,129 @@ input::placeholder { color: #a3acc0; opacity: .7; }
 .final-depth { color: var(--pine); font-size: 30px; }
 #screen-results > .action { align-self: center; }
 
+/* ---------- 3D race (host-scene.js) ---------- */
+
+/* The host's round screen fills the window: header, then the mountain beside
+   the ranking, then the controls. In 2D mode (?chart=2d, or no WebGL) none of
+   this shows and the lane chart above is used. */
+.race, .stage-slot { display: none; }
+
+.room[data-role="host"][data-chart="3d"] #screen-round { height: 100svh; min-height: 0; }
+.room[data-chart="3d"] .chart-wrap { min-height: 0; }
+
+.room[data-chart="3d"] .race {
+  display: grid;
+  flex: 1;
+  grid-template-columns: minmax(0, 1fr) clamp(15rem, 24vw, 21rem);
+  gap: 12px;
+  min-height: 0;
+}
+.room[data-chart="3d"] .race:has(.ranking.dense) { grid-template-columns: minmax(0, 1fr) clamp(19rem, 34vw, 27rem); }
+
+.room[data-chart="3d"] .stage-slot {
+  display: block;
+  position: relative;
+  min-height: 0;
+  overflow: hidden;
+  background: #171a2ab8;
+  clip-path: var(--steps);
+}
+.stage { position: absolute; inset: 0; }
+.stage-canvas { display: block; width: 100%; height: 100%; }
+
+/* #chart keeps rendering in 3D mode, visually hidden: screen readers keep a
+   full text version, and the browser proof reads its lanes. */
+.room[data-chart="3d"] #chart {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+
+.ranking {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  padding: 10px 10px;
+  overflow-y: auto;
+  background: var(--scanlines), var(--panel);
+  clip-path: var(--steps);
+  font-size: 21px;
+}
+.ranking li {
+  display: grid;
+  grid-template-columns: 2.7rem 1.9rem minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 0 6px;
+  padding: 2px 4px;
+  line-height: 1;
+}
+.ranking li:nth-child(-n + 3) .ranking-rank { color: var(--gold); }
+.ranking-rank { color: var(--muted); }
+.ranking .creature { font-size: 22px; text-align: center; }
+.ranking-name { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.ranking-depth { color: var(--pine); font-variant-numeric: tabular-nums; }
+.ranking .offline { opacity: .5; }
+.ranking-answer {
+  grid-column: 2 / -1;
+  overflow: hidden;
+  margin: 1px 0 0;
+  padding-left: 6px;
+  border-left: 3px solid var(--tier);
+  color: var(--tier);
+  font-size: 17px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.ranking-answer strong { color: var(--ink); font-weight: 400; }
+.ranking-answer small { font-size: 15px; letter-spacing: .08em; text-transform: uppercase; }
+
+/* Class-sized rooms: two columns, filled top to bottom. */
+.ranking.dense {
+  display: grid;
+  grid-template-rows: repeat(var(--rows, 15), auto);
+  grid-auto-flow: column;
+  grid-auto-columns: minmax(0, 1fr);
+  align-content: start;
+  gap: 0 10px;
+  padding-block: 8px;
+  font-size: 17px;
+}
+.ranking.dense li { grid-template-columns: 2.1rem 1.3rem minmax(0, 1fr) auto; gap: 0 4px; padding: 1px 2px; line-height: 1; }
+.ranking.dense .creature { font-size: 16px; }
+.ranking.dense .ranking-answer { margin: 0 0 1px; font-size: 14px; line-height: 1; }
+.ranking.dense .ranking-answer small { display: none; }
+.ranking.dense .ranking-answer strong { color: var(--tier); }
+
+/* Results: the camera rises to the summit beside the podium and standings. */
+.room[data-role="host"][data-chart="3d"] #screen-results { height: 100svh; min-height: 0; }
+.room[data-chart="3d"] .results-host {
+  display: grid;
+  flex: 1;
+  grid-template-columns: minmax(0, 1fr) clamp(17rem, 28vw, 24rem);
+  gap: 16px;
+  min-height: 0;
+}
+.room[data-chart="3d"] .results-side { display: flex; flex-direction: column; gap: 12px; min-height: 0; overflow-y: auto; }
+.room[data-chart="3d"] .podium { flex-direction: column; flex-wrap: nowrap; align-items: stretch; gap: 8px; }
+.room[data-chart="3d"] .podium li {
+  grid-template-columns: 3rem 2.6rem minmax(0, 1fr) auto;
+  align-items: center;
+  justify-items: start;
+  width: auto;
+  padding: 10px 16px;
+}
+.room[data-chart="3d"] .podium [data-rank="1"] { padding-block: 14px; }
+.room[data-chart="3d"] .podium .creature { font-size: 32px; }
+
+@media (max-width: 52rem) {
+  .room[data-role="host"][data-chart="3d"] :is(#screen-round, #screen-results) { height: auto; min-height: 100svh; }
+  .room[data-chart="3d"] :is(.race, .results-host) { grid-template-columns: minmax(0, 1fr); }
+  .room[data-chart="3d"] .stage-slot { height: 52svh; }
+}
+
 @media (max-width: 52rem) {
   .room[data-role="host"] #screen-lobby { grid-template-columns: 1fr; }
 }
