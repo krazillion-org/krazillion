@@ -55,3 +55,12 @@ and 0.90 cutoff to favor fewer misleading suggestions.
 The 50 calls took 85–156 ms each and used 28,796 input tokens. This measured
 the judge with supplied candidates. Next, evaluate fresh Demo pack guesses
 with embedding retrieval included.
+
+## 2026-12-03 · Demo startup and manual check
+
+Jason and Codex ran the five-round Demo build, which prepared 892 answer
+vectors. Two players joined a local room with Demo and Pack order selected.
+On “Name a programming language.” a player submitted “the one with goroutines”.
+With the server key and default settings, the game offered **Use Go**.
+Confirming it locked in Go for 30 points. With the same key and `--no-jev`,
+the same submission returned ordinary retry feedback without a suggestion.

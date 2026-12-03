@@ -10,6 +10,7 @@
     "dev": "vite",
     "test": "node --test --test-timeout=60000 test/*.test.js",
     "build": "vite build",
+    "build:demo": "npm run build && npm run prepare:suggestions -- content/packs/professor-demo.json",
     "start": "node server/index.js",
     "test:multiplayer": "npm run build && playwright test",
     "start:classroom": "node server/index.js --pack classroom",

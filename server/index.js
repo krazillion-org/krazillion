@@ -511,14 +511,17 @@ if (process.argv[1] === fileURLToPath(import.meta.url)) {
   }
   let semantic
   let shortlist
-  if (process.argv.includes('--jev')) {
-    if (!demoPack || !process.env.TYPESAFE_API_KEY) {
-      console.warn('Jev requires --demo-pack and TYPESAFE_API_KEY. Using local spelling.')
+  if (demoPack && !process.argv.includes('--no-jev')) {
+    if (!process.env.TYPESAFE_API_KEY) {
+      console.warn('TYPESAFE_API_KEY is missing. Using local spelling.')
     } else {
       try {
         const threshold = jevThreshold(process.env.KRAZILLION_JEV_THRESHOLD)
         shortlist = startShortlist(demoPack, loadVectors(process.argv[demoFlag + 1], demoPack))
-        shortlist.ready.catch((error) => console.warn(`Shortlist worker unavailable: ${error.message}. Using local spelling.`))
+        shortlist.ready.then(
+          () => console.log(`Jev suggestions ready for ${demoPack.id} (threshold ${threshold}).`),
+          (error) => console.warn(`Shortlist worker unavailable: ${error.message}. Using local spelling.`),
+        )
         semantic = { retrieve: shortlist.retrieve, threshold, choose: createJev({ apiKey: process.env.TYPESAFE_API_KEY }) }
       } catch (error) {
         console.warn(`Cannot load suggestions: ${error.message}. Run npm run prepare:suggestions for this pack. Using local spelling.`)

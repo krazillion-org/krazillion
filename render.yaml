@@ -11,6 +11,11 @@ services:
     autoDeployTrigger: 'off' # deploy from the dashboard when no games are running
     numInstances: 1
     # Vite is a dev dependency, so keep NODE_ENV unset during the build.
-    buildCommand: npm ci && npm run build
+    envVars:
+      - key: TYPESAFE_API_KEY
+        sync: false
+      - key: KRAZILLION_MODEL_CACHE
+        value: ./node_modules/.cache/krazillion-models
+    buildCommand: npm ci && npm run build:demo
     startCommand: npm run start:demo
     healthCheckPath: /
