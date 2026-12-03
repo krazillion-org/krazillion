@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#101830">
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="/src/room.css">
+    <link rel="stylesheet" href="/src/submission.css">
+    <script type="module" src="/src/submit.js"></script>
+    <title>Krazillion · Submit a prompt</title>
+  </head>
+  <body class="submission-page">
+    <main class="submission-content">
+      <a class="back-link" href="/">Back to base camp</a>
+      <h1>Submit a prompt</h1>
+      <form id="submission-form" class="panel submission-form">
+        <label for="submission-idea">What should players name?</label>
+        <input id="submission-idea" name="idea" type="text" placeholder="e.g. coding languages" maxlength="200" required>
+        <button class="action primary" type="submit">Generate prompt</button>
+      </form>
+      <section id="submission-result" class="panel submission-result" aria-label="Submission progress" aria-live="polite" hidden>
+        <h2 id="submission-question" hidden></h2>
+        <p id="submission-status"></p>
+        <a id="submission-host" class="action" href="/room.html?host" hidden>Host a room</a>
+      </section>
+    </main>
+  </body>
+</html>

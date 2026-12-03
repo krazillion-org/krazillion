@@ -7,10 +7,12 @@ import { creatures } from './creatures.js'
 import { depthForPoints } from './game.js'
 import { rankPlayers } from './mountain-layout.js'
 import { tiers } from './prompts.js'
+import { submissionLabels } from './submission-metadata.js'
 
 const params = new URLSearchParams(location.search)
 const mode = params.has('host') ? 'host' : 'join'
 const urlCode = (params.get('join') ?? '').trim().toUpperCase()
+let suggestedPrompt = params.get('prompt')
 // The host shows the 3D race unless the URL asks for the 2D chart, WebGL
 // can't start, or the scene fails (see the stage section below).
 const wants3d = params.get('chart') !== '2d'
@@ -41,6 +43,10 @@ const answerFeedback = byId('answer-feedback')
 const joinForm = byId('join-form')
 const joinFeedback = byId('join-feedback')
 const connection = byId('connection')
+const communityPicker = byId('community-prompts')
+const communityChoice = byId('community-choice')
+const communityUse = byId('community-use')
+const communityFeedback = byId('community-feedback')
 
 let socket = null
 let seat = loadSeat()
@@ -49,6 +55,8 @@ let clockOffset = 0 // server clock minus local performance.now()
 let retries = 0
 let reconnecting = false
 let pendingJoin = null
+let pendingCommunity = null
+let communityLoad
 let lastSubmitted = ''
 let attempt = 0
 let shownScreen = null
@@ -141,6 +149,7 @@ function connect() {
 
 function reconnect() {
   clearSuggestion()
+  pendingCommunity = null
   reconnecting = true
   setConnection('Connection lost. Reconnecting…')
   const delay = Math.min(500 * 2 ** retries, 5_000)
@@ -242,6 +251,11 @@ function handleError({ error, command }) {
       joinFeedback.textContent = joinErrors['no-such-room']
       joinFeedback.dataset.fromPeek = 'yes'
     }
+  } else if (command === 'select-community' || (command === 'start' && error === 'community-pending')) {
+    pendingCommunity = null
+    communityFeedback.textContent = error === 'community-pending' ? 'Wait for the prompt to load, then start.'
+      : 'That prompt could not be selected. Try again.'
+    if (view?.phase === 'lobby') renderLobby()
   } else if (command === 'configure' && view?.phase === 'lobby') {
     renderSettingsForm() // put back the room's real settings
   } else if (command === 'join') {
@@ -307,10 +321,10 @@ const clockRunning = () => ['preview', 'answer'].includes(view.phase) || Boolean
 
 const seconds = (ms) => `${Math.round(ms / 1_000)} s`
 
-function settingsSummary({ packName, rounds, order, answerMs, autoAdvance, revealMs }) {
+function settingsSummary({ packName, communityId, rounds, order, answerMs, autoAdvance, revealMs }) {
   return [
-    `${packName} pack`,
-    `${rounds} ${rounds === 1 ? 'round' : 'rounds'}${order === 'shuffled' ? ', shuffled' : ''}`,
+    communityId ? packName : `${packName} pack`,
+    `${rounds} ${rounds === 1 ? 'round' : 'rounds'}${order === 'shuffled' && rounds > 1 ? ', shuffled' : ''}`,
     `${seconds(answerMs)} to answer`,
     autoAdvance ? `next prompt after ${seconds(revealMs)}` : 'host moves on',
   ].join(' · ')
@@ -377,9 +391,16 @@ function renderLobby() {
       return item
     }))
     const start = byId('start')
-    start.disabled = count < 2
+    if (pendingCommunity && view.settings.communityId === pendingCommunity) {
+      pendingCommunity = null
+      communityFeedback.textContent = 'Prompt selected.'
+    }
+    start.disabled = count < 2 || Boolean(pendingCommunity)
     start.textContent = count < 2 ? `Waiting for climbers (${count}/2)` : `Start the climb (${count})`
     renderSettingsForm()
+    communityPicker.hidden = !view.choices.community
+    if (view.choices.community && suggestedPrompt && !communityPicker.open) communityPicker.open = true
+    communityUse.disabled = Boolean(pendingCommunity) || !communityChoice.value
   } else {
     byId('player-room-code').textContent = view.code
     byId('you-icon').textContent = view.you.icon
@@ -426,16 +447,45 @@ const ORDER_LABELS = { shuffled: 'Shuffled', pack: 'Pack order' }
 // The server echoes every change, so the form always shows the room's settings.
 function renderSettingsForm() {
   const { settings, choices } = view
-  const pack = choices.packs.find(({ id }) => id === settings.pack)
-  fillSelect(byId('setting-pack'), choices.packs.map(({ id, name, size }) => [id, `${name} (${size})`]), settings.pack)
+  const packs = [...choices.packs]
+  if (settings.communityId) packs.push({ id: settings.pack, name: settings.packName, size: 1 })
+  const pack = packs.find(({ id }) => id === settings.pack)
+  fillSelect(byId('setting-pack'), packs.map(({ id, name, size }) => [id, `${name} (${size})`]), settings.pack)
   byId('setting-rounds').textContent = settings.rounds
   byId('rounds-down').disabled = settings.rounds <= 1
   byId('rounds-up').disabled = settings.rounds >= pack.size
-  fillSegments(byId('setting-order'), 'order', choices.orders.map((order) => [order, ORDER_LABELS[order]]), settings.order)
+  fillSegments(byId('setting-order'), 'order', choices.orders.map((order) => [order, ORDER_LABELS[order]]), settings.order,
+    Boolean(settings.communityId))
   fillSegments(byId('setting-answer'), 'answerMs', choices.answerMs.map((ms) => [ms, seconds(ms)]), settings.answerMs)
   byId('setting-auto').checked = settings.autoAdvance
   fillSegments(byId('setting-reveal'), 'revealMs', choices.revealMs.map((ms) => [ms, seconds(ms)]), settings.revealMs,
     !settings.autoAdvance)
+}
+
+async function loadCommunity() {
+  if (!communityPicker.open || view?.phase !== 'lobby' || view.role !== 'host') return
+  const request = {}
+  communityLoad = request
+  try {
+    const response = await fetch('/api/submissions', { cache: 'no-store' })
+    if (!response.ok) throw new Error('Could not load prompts')
+    const prompts = await response.json()
+    if (communityLoad !== request) return
+    const options = prompts.map(({ id, text, method }) => [id, `${text} · ${submissionLabels[method]}`])
+    const preferred = suggestedPrompt ?? (communityChoice.value || view.settings.communityId)
+    const selection = options.some(([id]) => id === preferred) ? preferred : options[0]?.[0] ?? ''
+    suggestedPrompt = null
+    fillSelect(communityChoice, options, selection)
+    communityChoice.disabled = !options.length
+    communityUse.disabled = Boolean(pendingCommunity) || !selection
+    if (!options.length) communityFeedback.textContent = 'No prompts are ready yet.'
+    else if (!pendingCommunity && /^(No prompts|Could not load)/.test(communityFeedback.textContent)) {
+      communityFeedback.textContent = ''
+    }
+  } catch {
+    if (communityLoad !== request || pendingCommunity) return
+    communityFeedback.textContent = 'Could not load prompts. Retrying…'
+  }
 }
 
 function renderRound() {
@@ -892,10 +942,24 @@ byId('pause').addEventListener('click', () => send({ type: view.paused ? 'unpaus
 // Each change goes to the server, which checks it and echoes the room's settings.
 byId('settings-form').addEventListener('change', (event) => {
   const { name, value, checked, type } = event.target
+  if (name === 'pack' && pendingCommunity) {
+    pendingCommunity = null
+    communityFeedback.textContent = ''
+  }
   const parsed = type === 'checkbox' ? checked : ['rounds', 'answerMs', 'revealMs'].includes(name) ? Number(value) : value
   send({ type: 'configure', settings: { [name]: parsed } })
 })
 byId('settings-form').addEventListener('submit', (event) => event.preventDefault())
+communityPicker.addEventListener('toggle', () => void loadCommunity())
+if (mode === 'host') setInterval(() => void loadCommunity(), 3_000)
+communityUse.addEventListener('click', () => {
+  if (socket?.readyState !== WebSocket.OPEN || !communityChoice.value) return
+  if (view?.settings.communityId === communityChoice.value && !pendingCommunity) return
+  pendingCommunity = communityChoice.value
+  communityFeedback.textContent = 'Selecting prompt…'
+  renderLobby()
+  send({ type: 'select-community', id: pendingCommunity })
+})
 for (const [id, step] of [['rounds-down', -1], ['rounds-up', 1]]) {
   byId(id).addEventListener('click', () => send({ type: 'configure', settings: { rounds: view.settings.rounds + step } }))
 }

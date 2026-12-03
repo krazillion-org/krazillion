@@ -38,6 +38,8 @@ import { createJev, jevThreshold } from './jev.js'
 import { createSemanticSuggestions } from './semantic-suggestions.js'
 import { startShortlist } from './shortlist-client.js'
 import { loadDemoPack, prepareRounds, validateDemoPack } from './demo-pack.js'
+import { handleSubmissionRequest, isSubmissionId } from './submission-http.js'
+import { startSubmissionRuntime } from './submission-runtime.js'
 import { packs } from '../src/packs.js'
 import {
   REVEAL_MS, addPlayer, advance, configure, createRoom, depthOf, draft, nextDeadline, pause, reconcile,
@@ -136,7 +138,7 @@ function playerView(entry, playerId) {
 // the choices, so tests can use short ones. `settings` overrides other defaults.
 export function createAppServer({
   pack = packs.fixture, demoPack, semantic, previewMs, answerMs = ANSWER_MS, revealMs = REVEAL_MS,
-  settings: settingDefaults = {}, distDir,
+  settings: settingDefaults = {}, distDir, submissions,
   maxRooms = 200, // `create` fails with server-busy beyond this
   emptyRoomMs = 30 * MINUTE, // close a room after this long with no one connected
   idleRoomMs = 120 * MINUTE, // close a room after this long with no commands
@@ -161,18 +163,20 @@ export function createAppServer({
     orders: ORDERS,
     answerMs: [...new Set([answerMs, ...ANSWER_CHOICES])].sort(byNumber),
     revealMs: [...new Set([revealMs, ...REVEAL_CHOICES])].sort(byNumber),
+    ...(submissions ? { community: true } : {}),
   }
   const defaultRounds = (id) => Math.min(catalog.get(id).rounds.length, DEFAULT_MAX_ROUNDS)
 
   // Merge a host's changes into the current settings, or refuse them all.
-  function checkSettings(current, changes) {
+  function checkSettings(current, changes, community) {
     if (!changes || typeof changes !== 'object' || Array.isArray(changes)) return { error: 'bad-settings' }
     const next = { ...current, ...changes }
+    const selected = next.pack === community?.id ? community : catalog.get(next.pack)
     if (changes.pack !== undefined && changes.pack !== current.pack && changes.rounds === undefined
-        && catalog.has(next.pack)) next.rounds = defaultRounds(next.pack)
+        && selected) next.rounds = Math.min(selected.rounds.length, DEFAULT_MAX_ROUNDS)
     const ok = Object.keys(next).length === 6
-      && catalog.has(next.pack)
-      && Number.isInteger(next.rounds) && next.rounds >= 1 && next.rounds <= catalog.get(next.pack).rounds.length
+      && selected
+      && Number.isInteger(next.rounds) && next.rounds >= 1 && next.rounds <= selected.rounds.length
       && ORDERS.includes(next.order)
       && choices.answerMs.includes(next.answerMs)
       && typeof next.autoAdvance === 'boolean'
@@ -197,7 +201,8 @@ export function createAppServer({
 
   function applySettings(entry, { shuffle }) {
     const { answerMs: answer, revealMs: reveal, autoAdvance } = entry.settings
-    return configure(entry.room, { rounds: selectRounds(entry.settings, shuffle), answerMs: answer, revealMs: reveal, autoAdvance })
+    const rounds = entry.settings.pack === entry.community?.id ? entry.community.rounds : selectRounds(entry.settings, shuffle)
+    return configure(entry.room, { rounds, answerMs: answer, revealMs: reveal, autoAdvance })
   }
   const rooms = new Map()
   const dist = distDir ?? fileURLToPath(new URL('../dist', import.meta.url))
@@ -210,6 +215,7 @@ export function createAppServer({
   const serveStatic = existsSync(dist) ? sirv(dist, { etag: true, setHeaders: cacheHeaders }) : null
 
   const http = createServer((req, res) => {
+    if (handleSubmissionRequest(req, res, submissions)) return
     if (serveStatic) return serveStatic(req, res, () => { res.statusCode = 404; res.end('Not found') })
     res.statusCode = 503
     res.end('Run `npm run build` before `npm start` so there is a site to serve.')
@@ -304,7 +310,12 @@ export function createAppServer({
         timer: null,
         settings,
         choices,
-        settingsView: () => ({ ...entry.settings, packName: catalog.get(entry.settings.pack).name }),
+        settingsView: () => ({
+          ...entry.settings,
+          ...(entry.settings.pack === entry.community?.id
+            ? { packName: entry.community.name, communityId: entry.community.submissionId }
+            : { packName: catalog.get(entry.settings.pack).name }),
+        }),
       }
       rooms.set(code, entry)
       bind(entry.host, socket)
@@ -381,8 +392,9 @@ export function createAppServer({
     }
     if (message.type === 'configure') {
       if (room.phase !== 'lobby') return { error: 'already-started' }
-      const checked = checkSettings(entry.settings, message.settings)
+      const checked = checkSettings(entry.settings, message.settings, entry.community)
       if (checked.error) return checked
+      if (message.settings.pack !== undefined) entry.pendingCommunity = null
       entry.settings = checked.settings
       applySettings(entry, { shuffle: false })
       broadcast(entry)
@@ -398,6 +410,7 @@ export function createAppServer({
     const text = String(message.text ?? '').slice(0, MAX_TEXT)
     let outcome
     if (message.type === 'start') {
+      if (entry.pendingCommunity) return { error: 'community-pending' }
       // Shuffled packs draw a fresh selection at the moment the dive starts.
       if (room.phase === 'lobby') applySettings(entry, { shuffle: true })
       outcome = start(room, at)
@@ -433,6 +446,34 @@ export function createAppServer({
     return outcome.ok ? null : outcome
   }
 
+  async function selectCommunity(socket, session, id) {
+    const { entry, role } = session
+    const fail = (error) => send(socket, { type: 'error', error, command: 'select-community' })
+    if (!entry || role !== 'host' || entry.host.socket !== socket || entry.room.phase !== 'lobby') return fail('bad-settings')
+    if (!submissions || !isSubmissionId(id)) return fail('community-unavailable')
+    const request = {}
+    entry.pendingCommunity = request
+    const current = () => entry.pendingCommunity === request && entry.host.socket === socket
+      && !entry.closed && entry.room.phase === 'lobby'
+    try {
+      const pack = await submissions.readyPack(id)
+      if (!current()) return
+      if (!pack) return fail('community-unavailable')
+      validateDemoPack(pack)
+      if (pack.id !== `community-${id}` || pack.prompts.length !== 1) return fail('community-unavailable')
+      const [round] = prepareRounds(pack.prompts)
+      entry.community = { id: pack.id, submissionId: id, name: round.text, rounds: [round] }
+      entry.settings = { ...entry.settings, pack: pack.id, rounds: 1 }
+      applySettings(entry, { shuffle: false })
+      touch(entry)
+      broadcast(entry)
+    } catch {
+      if (current()) fail('community-unavailable')
+    } finally {
+      if (entry.pendingCommunity === request) entry.pendingCommunity = null
+    }
+  }
+
   // A connection that hasn't answered the previous protocol ping is gone.
   const heartbeat = setInterval(() => {
     for (const client of wss.clients) {
@@ -462,6 +503,7 @@ export function createAppServer({
       }
       // Answered before a room sees it, so pings never count as room activity.
       if (message.type === 'ping') return send(socket, { type: 'pong' })
+      if (message.type === 'select-community') return void selectCommunity(socket, session, message.id)
       const failure = session.entry ? command(socket, message, session) : bindFresh(socket, message, session)
       if (failure?.error) send(socket, { type: 'error', error: failure.error, command: message.type })
     })
@@ -525,7 +567,13 @@ if (process.argv[1] === fileURLToPath(import.meta.url)) {
       }
     }
   }
-  const app = createAppServer({ pack: packs[packName], demoPack, semantic })
+  let submissionRuntime
+  try {
+    submissionRuntime = await startSubmissionRuntime(process.env)
+  } catch {
+    console.warn('Prompt submissions are unavailable. Check the submission model and database settings.')
+  }
+  const app = createAppServer({ pack: packs[packName], demoPack, semantic, submissions: submissionRuntime?.store })
   const port = await app.listen(Number(process.env.PORT ?? 3000))
   console.log(`Krazillion is running at http://localhost:${port} with the ${demoPack?.id ?? packName} pack (${(demoPack?.prompts ?? packs[packName]).length} prompts)`)
   // Phones join through the host page's link, so open it with an address they can reach.

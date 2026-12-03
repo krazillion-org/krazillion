@@ -384,7 +384,7 @@ input::placeholder { color: #a3acc0; opacity: .7; }
 
 /* Pack list: a themed box everywhere, and a themed open list where the
    browser supports customizable selects (Chrome and Edge 135+). */
-.settings-form select {
+.settings-form select, .community-prompts select {
   justify-self: start;
   min-width: min(12em, 100%);
   max-width: 100%;
@@ -398,6 +398,20 @@ input::placeholder { color: #a3acc0; opacity: .7; }
   font: inherit;
   text-transform: uppercase;
   letter-spacing: .08em;
+}
+
+.community-prompts {
+  margin-block: 1rem;
+}
+
+.community-prompts summary {
+  cursor: pointer;
+}
+
+.community-prompts label, .community-prompts select {
+  display: block;
+  max-width: 100%;
+  margin-block: .5rem;
 }
 @supports (appearance: base-select) {
   .settings-form select, .settings-form select::picker(select) { appearance: base-select; }

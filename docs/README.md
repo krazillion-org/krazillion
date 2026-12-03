@@ -15,9 +15,10 @@ Read in this order: the [status page](status.md) for what's true now and who own
 
 ## Current files
 
-- Handoffs: [to Milan, 2026-11-25](handoffs/2026-11-25-to-milan.md) · [to Jason, 2026-11-26](handoffs/2026-11-26-to-jason.md) (newest)
+- Handoffs: [to Milan, 2026-11-25](handoffs/2026-11-25-to-milan.md) · [to Jason, 2026-11-26](handoffs/2026-11-26-to-jason.md) · [to Milan, 2026-12-02, player-submitted rounds](handoffs/2026-12-02-to-milan.md)
 - Plans: [solo loop](plans/solo-loop.md) (done) · [visual polish](plans/visual-polish.md) (done) · [multiplayer implementation](plans/multiplayer-implementation.md) (done) · [close-answer suggestions](plans/close-answer-suggestions.md) (implemented, live evaluation pending) · [feature overview](plans/feature-overview.md) (living list and order of work) · [keepalive](plans/keepalive.md) (planned) · [room settings and auto-advance](plans/room-settings.md) (planned) · [mountain theme and 3D host](plans/mountain-theme.md) (next) · [sound and sharing](plans/sound-and-sharing.md) (planned) · [generated prompt bank](plans/generated-prompt-bank.md) (planned)
-- Evidence: [solo game](evidence/solo.md) · [multiplayer](evidence/multiplayer.md) · [close-answer suggestions](evidence/close-answer-suggestions.md)
+- Evidence: [solo game](evidence/solo.md) · [multiplayer](evidence/multiplayer.md) · [close-answer suggestions](evidence/close-answer-suggestions.md) · [player-submitted prompts](evidence/player-submissions.md)
+- Showcase plan: [player-submitted prompts](plans/user-prompts.md)
 - Reference: [Krillion Daily Dive notes](reference/reference-game.md)
 - Course: [initial proposal](course/proposal-draft.md)
 

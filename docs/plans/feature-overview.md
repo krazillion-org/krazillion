@@ -10,14 +10,14 @@ This page lists every feature we want to add after the public deploy at <https:/
 | --- | --- | --- | --- | --- | --- | --- |
 | 1 | Mountain theme (2D re-theme) | Give Krazillion its own identity instead of copying Krillion's ocean dive | **Next** | [mountain-theme.md](mountain-theme.md) | 6 and 7 merged first | `index.html`, `room.html`, `src/main.js`, `src/room.js`, `src/*.css`, `src/creatures.js`, `src/prompts.js` (labels), e2e specs |
 | 2 | 3D host race | Make the host screen a slowly orbiting 3D mountain where every player climbs | Implemented on `claude/3d-host-409cb9`, not yet merged ([evidence](../evidence/multiplayer.md)) | [mountain-theme.md](mountain-theme.md) | 1 | `src/room.js`, `room.html`, `src/room.css`, new `src/host-scene.js`, `src/mountain-layout.js` and `src/altitude.js`, `package.json` (`three`) |
-| 3 | User-submitted prompts | Let the prompt library grow without the team writing every prompt | **On hold.** Milan felt it works against the randomness of prompts; revisit later. [Design kept below](#user-submitted-prompts) | none | 6, a storage choice | `server/`, a database layer, submission and review pages |
+| 3 | User-submitted prompts | Let anyone turn a topic into one playable round | Implemented on `player-submissions`, live run pending | [user-prompts.md](user-prompts.md) | 6, Postgres for hosted submissions | Submission modules in `server/`, public submission page, host lobby |
 | 4 | Keepalive for quiet lobbies | Render's free plan sleeps after 15 minutes without incoming traffic, and a quiet lobby could end its room | Merged in `44965c2`; live check pending | [keepalive.md](keepalive.md) | none | `server/index.js`, connection code in `src/room.js`, `test/room-network.test.js` |
 | 5 | Host leaves mid-game | Phones wait at "Waiting for the host…" until the room expires | Mostly solved by auto-advance (7): the game plays on to results. Still open: a host who paused and left | [status page](../status.md) | 7 | `server/index.js`, `server/room.js`, `src/room.js` |
 | 6 | Host picks pack, rounds and timing per room | Every room plays the server's startup pack in a fixed order at a fixed time | Implemented on `room-settings` | [room-settings.md](room-settings.md) | none | `server/room.js`, `server/index.js`, host lobby in `room.html` and `src/room.js`, tests |
 | 7 | Auto-advance with Pause and Next | Manual advancing means whoever runs the game can't play. With auto-advance, they press Start on the big screen and play from a phone | Implemented on `room-settings` | [room-settings.md](room-settings.md) | none | same as 6 |
 | 8 | Sound and shareable results | Make reveals and the finish feel bigger, and give players a spoiler-free result to share | Planned, last | [sound-and-sharing.md](sound-and-sharing.md) | 1 (tier names and colours) | new `src/sound.js` and `src/share.js`, host and results screens |
 | 9 | Custom domain | A memorable address instead of `krazillion.onrender.com` | Deferred, per the [status page](../status.md) | none | none | Render settings and DNS only |
-| 10 | Generated prompt bank | Hundreds, then thousands, of prompts with real answer lists, generated from open data (Wikidata first) and checked automatically, so nobody writes or approves prompts by hand. Hosts choose a topic or Random, not individual prompts | Planned 2026-12-02: Stage A (generated packs, smarter spelling suggestions) for the demo, Stage B (meaning-based suggestions, Postgres, play data) later | [generated-prompt-bank.md](generated-prompt-bank.md) | 6 | Stage A: new `pipeline/` and `content/`, `server/index.js` (loading packs, Mixed, variety rules), `server/suggestions.js`, the host lobby's Topic label in `room.html` and `src/room.js`, `render.yaml` (`startCommand`), tests |
+| 10 | Generated prompt bank | Grow the library with answer lists generated from open data, starting with Wikidata | Offline packs and Topic/Random picker on `bank-generator`. Adoption follows the player-submission showcase. | [generated-prompt-bank.md](generated-prompt-bank.md) | 6 | Stage A: `pipeline/`, `content/`, server pack loading and suggestions, host lobby, tests |
 
 Feature 7 replaces the earlier idea of a separate big-screen spectator role. With auto-advance, the host page *is* the big screen, and the person running the game plays on a phone.
 
@@ -30,7 +30,8 @@ Later room settings, after 6: a player limit below 32, joining after the game ha
 3. [Mountain theme, phase 1](mountain-theme.md): the 2D re-theme, which reskins the finished lobby and reveal controls.
 4. [Mountain theme, phase 2](mountain-theme.md): the 3D host race.
 5. [Sound and sharing](sound-and-sharing.md), which uses the theme's tier names and colours.
-6. [Generated prompt bank](generated-prompt-bank.md), Stage A first: the generator for one family, automatic checks, several packs plus Mixed, smarter spelling suggestions, then a few hundred prompts and an audit. Stage B follows when needed. Stage A shares `room.html` and `src/room.js` with sound and sharing, but only the host lobby's settings, while sound and sharing changes the reveal and results screens. The two can run side by side in separate worktrees if each keeps to its own section.
+6. [User-submitted prompts](user-prompts.md). Ship the submission and host picker from `main` as the priority for the showcase.
+7. [Generated prompt bank](generated-prompt-bank.md). Revisit adding its generated packs after the submission showcase. Adopt its content within the player-submission branch's host selection flow if the two are integrated.
 
 ## Working approach: one at a time or in parallel
 
@@ -43,7 +44,7 @@ Later room settings, after 6: a player limit below 32, joining after the game ha
 
 ## User-submitted prompts
 
-**On hold since 2026-12-01.** Milan felt that players submitting prompts works against the randomness of the questions. This design is kept so we can revisit it. If the feature restarts, it becomes `user-prompts.md`.
+**December 1 proposal.** The current opt-in showcase follows [the player-submitted prompts plan](user-prompts.md).
 
 ### Memory and storage
 

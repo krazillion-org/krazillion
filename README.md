@@ -71,6 +71,21 @@ First-time setup:
 
 The free plan sleeps after 15 minutes without traffic and takes about a minute to wake, and Render may restart it at any time. While anyone has the site open, their page sends a small ping every 25 seconds, so a quiet lobby doesn't let it sleep. Pings don't count as room activity, so an abandoned room still expires. Open the site well before a demo, or switch `plan` to a paid one such as `0.5c-512mb` for that week. Demo packs and Jev need extra files and a `TYPESAFE_API_KEY` secret, so they are not deployed yet.
 
+### Player-submitted prompts
+
+Build with `npm run build` and start the server with these settings. Use the repository's SOPS and `with-secrets` workflow for the model key and database credentials.
+
+| Setting | Value |
+| --- | --- |
+| `KRAZILLION_SUBMISSIONS_DATABASE_URL` | Postgres connection string. The database role needs permission to create and use the `prompt_submissions` table. |
+| `KRAZILLION_SUBMISSIONS_MODEL_URL` | Full HTTPS Chat Completions endpoint. HTTP is supported for local fixtures. |
+| `KRAZILLION_SUBMISSIONS_MODEL_KEY` | Bearer API key for that endpoint. |
+| `KRAZILLION_SUBMISSIONS_MODEL` | Model identifier supporting Chat Completions JSON mode. |
+
+Open **Submit a prompt** from base camp or **Player-submitted prompts** in the host lobby. Each ready selection is a one-round game. The submission page reports when generation is unavailable and regular room hosting can continue. [Chat Completions JSON mode](https://developers.openai.com/api/docs/guides/structured-outputs?api-mode=chat)
+
+Set `TEST_SUBMISSIONS_DATABASE_URL` to a test database with schema creation privileges to include the Postgres and submission browser fixtures in `npm test` and `npm run test:multiplayer`. Both use isolated schemas, and the browser fixture runs a local model stub.
+
 ## Tests
 
 - `npm test` runs the Node tests in `test/`: answer grading, the room rules, and the room protocol against a real server.

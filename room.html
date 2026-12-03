@@ -97,6 +97,13 @@
             <span id="reveal-label" class="setting-label">Reveal length</span>
             <div id="setting-reveal" class="segments" role="radiogroup" aria-labelledby="reveal-label"></div>
           </form>
+          <details id="community-prompts" class="community-prompts" hidden>
+            <summary>Player-submitted prompts</summary>
+            <label for="community-choice">Ready prompts</label>
+            <select id="community-choice" disabled></select>
+            <button id="community-use" class="action" type="button" disabled>Use this prompt</button>
+            <p id="community-feedback" class="muted" role="status"></p>
+          </details>
           <div class="lobby-actions">
             <button id="start" class="action primary" type="button" disabled>Start the climb</button>
             <button id="close-room" class="action" type="button">Close room · back to base camp</button>
