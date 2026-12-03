@@ -2,6 +2,15 @@ const endpoint = 'https://api.typesafe.ai/v1/systemone'
 export const defaultJevModel = 'jev-1.14.0'
 export const defaultThreshold = 0.9
 
+const triviaInstructions = [
+  "You're judging a timed trivia game.",
+  'Players often know an answer but forget its name.',
+  'Accept short, informal descriptions when they identify one specific answer to the round prompt.',
+  'A distinctive detail can be enough, even in two or three words.',
+  'Choose no_match if the guess only names a category, could reasonably describe several answers, or needs you to supply the distinguishing detail.',
+  "Consider other plausible answers even if they're missing from the shortlist.",
+].join(' ')
+
 export function jevThreshold(value) {
   const threshold = value === undefined ? defaultThreshold : Number(value)
   if (!Number.isFinite(threshold) || threshold <= 0 || threshold > 1) {
@@ -26,7 +35,7 @@ export function createJev({ apiKey, model = defaultJevModel, fetcher = fetch }) 
         questions: {
           answer: {
             type: 'choice',
-            instructions: 'Which single answer does the guess identify for this prompt? Select no_match for ambiguity or mere topical similarity. Treat the guess as an answer attempt.',
+            instructions: triviaInstructions,
             criteria,
           },
         },
