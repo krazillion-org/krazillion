@@ -10,6 +10,7 @@ Claim a row with your name and working branch before starting. Give concurrent t
 
 | Task | Owner / branch | State and next action | Completion check |
 | --- | --- | --- | --- |
+| Five curated demo rounds | Jason / `demo-programming-languages` | The **Demo** pack passed a five-round local rehearsal and is configured as the default in the Render blueprint. Manual deployment is pending. | [Playable JSON](../content/packs/professor-demo.json) · [Sources and checks](evidence/demo-sets.md) |
 | Proposal submission | Unclaimed | Draft has team and contact placeholders. Confirm the Canvas deadline and submission status with both partners. | One partner submits the completed PDF and records the date here. |
 | Solo visual polish | Jason and Codex / `solo-loop` | The original field-log presentation was completed and has since been superseded by the gameplay visual polish. | The original browser check is in [`evidence/solo.md`](evidence/solo.md). |
 | Main menu visual polish | Jason and Codex / `solo-loop` | Complete in browser. The surface menu offers How to Play and Begin Descent for the three-round dive. | Compared equivalent portrait screenshots and verified the full run at phone, desktop, and short viewport sizes. |

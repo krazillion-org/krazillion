@@ -35,7 +35,13 @@ npm run build && npm start
 
 It listens on port 3000 by default. Set `PORT` to use another port. At startup it prints a `Host for phones at http://<network address>:3000/room.html?host` line. Open that address on the laptop that will show the host screen, so the join link and code it displays work on phones connected to the same network. A host page opened on `localhost` shows a warning, because phones can't reach that address. Players use **Join room** on the menu, or open the join link. Rooms live in memory, so restarting the server ends them. To stay safe on a public address, the server keeps at most 200 rooms open, and a host who tries to make another is asked to try again later. A room closes on its own after 30 minutes with nobody connected, or after 2 hours with no commands from anyone. `createAppServer` in `server/index.js` takes `maxRooms`, `emptyRoomMs` and `idleRoomMs` to change these. The message format is documented at the top of `server/index.js`.
 
-For the seven-prompt class demo, run the classroom pack instead. It keeps the three fixture prompts and adds four more (see `src/packs.js`):
+For the five-round graded demo, run the **Demo** pack. The Render blueprint uses the same start command:
+
+```sh
+npm run build && npm run start:demo
+```
+
+The seven-prompt **Classroom** pack keeps the three fixture prompts and adds four more (see `src/packs.js`). To make Classroom the default locally:
 
 ```sh
 npm run build && npm run start:classroom
@@ -59,7 +65,7 @@ The code is in `src/host-scene.js` (the scene), `src/mountain-layout.js` (positi
 
 ## Deploy
 
-The public server is live at <https://krazillion.onrender.com>. Hosts open <https://krazillion.onrender.com/room.html?host>, and players join from the surface menu on any network. It runs on [Render](https://render.com) from [`render.yaml`](render.yaml). It builds with `npm ci && npm run build` and starts the classroom pack. It must stay one instance because rooms live in memory, and every deploy or restart ends the rooms that are open.
+The public server is live at <https://krazillion.onrender.com>. Hosts open <https://krazillion.onrender.com/room.html?host>, and players join from the surface menu on any network. The [Render blueprint](render.yaml) builds with `npm ci && npm run build` and starts the five-round **Demo** pack with `npm run start:demo`. The server must stay one instance because rooms live in memory, and every deploy or restart ends the rooms that are open.
 
 **Deploys are manual.** Merging to `main` doesn't change the live site. To deploy the latest `main`, wait until no games are running, then open the `krazillion` service in the Render dashboard and choose **Manual Deploy → Deploy latest commit**. Afterwards, open the live site once to check that the new version loaded. **Clear build cache & deploy** in the same menu helps if a build misbehaves, and **Restart service** restarts without rebuilding. Render can also give a secret deploy hook URL (Settings → Deploy Hook) that deploys on a POST request. Keep it out of the repository.
 
@@ -69,7 +75,7 @@ First-time setup:
 2. Whoever hosts signs in to Render with GitHub and makes a **Blueprint** from this repository's `main` branch. Render reads `render.yaml` and creates the `krazillion` web service.
 3. Open `https://<service>.onrender.com/room.html?host` and check that a phone on mobile data can join with the code.
 
-The free plan sleeps after 15 minutes without traffic and takes about a minute to wake, and Render may restart it at any time. While anyone has the site open, their page sends a small ping every 25 seconds, so a quiet lobby doesn't let it sleep. Pings don't count as room activity, so an abandoned room still expires. Open the site well before a demo, or switch `plan` to a paid one such as `0.5c-512mb` for that week. Demo packs and Jev need extra files and a `TYPESAFE_API_KEY` secret, so they are not deployed yet.
+The free plan sleeps after 15 minutes without traffic and takes about a minute to wake, and Render may restart it at any time. While anyone has the site open, their page sends a small ping every 25 seconds, so a quiet lobby doesn't let it sleep. Pings don't count as room activity, so an abandoned room still expires. Open the site well before a demo, or switch `plan` to a paid one such as `0.5c-512mb` for that week. Demo uses the checked-in answer bank and local spelling suggestions.
 
 ## Tests
 
