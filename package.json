@@ -13,6 +13,7 @@
     "start": "node server/index.js",
     "test:multiplayer": "npm run build && playwright test",
     "start:classroom": "node server/index.js --pack classroom",
+    "start:demo": "node server/index.js --demo-pack content/packs/professor-demo.json",
     "test:classroom": "node scripts/classroom-rehearsal.js",
     "prepare:suggestions": "node scripts/prepare-suggestions.js",
     "eval:suggestions": "node scripts/eval-suggestions.js"

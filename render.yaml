@@ -12,5 +12,5 @@ services:
     numInstances: 1
     # Vite is a dev dependency, so keep NODE_ENV unset during the build.
     buildCommand: npm ci && npm run build
-    startCommand: npm run start:classroom
+    startCommand: npm run start:demo
     healthCheckPath: /
