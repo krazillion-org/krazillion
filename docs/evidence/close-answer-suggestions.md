@@ -40,3 +40,18 @@ checked separately from this fake-provider rehearsal.
 Live Jev quality, latency and costs are pending a sourced demo bank, labeled
 guesses and TypeSafe credentials. The evaluator can sweep thresholds on the
 tuning split, check the chosen threshold on held-out guesses and report usage.
+
+## 2026-12-03 · Trivia instructions
+
+Jason and Codex compared the original and timed-trivia instructions on 25
+guesses using Jev 1.14.0. Each guess received one call per instruction set
+with the same hand-picked candidates and descriptions. At the 0.90 cutoff,
+the original suggested 18 of 21 intended answers and gave a suggestion for
+one of four ambiguous guesses. The trivia instructions suggested 17 of 21
+and withheld all four ambiguous guesses. They withheld both “middle of eye”
+(Pupil, 0.86) and “eye color part” (Iris, 0.84). We kept the trivia wording
+and 0.90 cutoff to favor fewer misleading suggestions.
+
+The 50 calls took 85–156 ms each and used 28,796 input tokens. This measured
+the judge with supplied candidates. Next, evaluate fresh Demo pack guesses
+with embedding retrieval included.
