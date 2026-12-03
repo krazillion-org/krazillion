@@ -38,8 +38,11 @@ It listens on port 3000 by default. Set `PORT` to use another port. At startup i
 For the five-round graded demo, run the **Demo** pack. The Render blueprint uses the same start command:
 
 ```sh
-npm run build && npm run start:demo
+npm run build:demo
+with-secrets ~/dotfiles/secrets/jev.env -- npm run start:demo
 ```
+
+For a manual check, select **Demo** and **Pack order** and join with two players. On the first prompt, **Name a programming language.**, submit **the one with goroutines**. Tap **Use Go** to lock in 30 points.
 
 The seven-prompt **Classroom** pack keeps the three fixture prompts and adds four more (see `src/packs.js`). To make Classroom the default locally:
 
@@ -65,7 +68,7 @@ The code is in `src/host-scene.js` (the scene), `src/mountain-layout.js` (positi
 
 ## Deploy
 
-The public server is live at <https://krazillion.onrender.com>. Hosts open <https://krazillion.onrender.com/room.html?host>, and players join from the surface menu on any network. The [Render blueprint](render.yaml) builds with `npm ci && npm run build` and starts the five-round **Demo** pack with `npm run start:demo`. The server must stay one instance because rooms live in memory, and every deploy or restart ends the rooms that are open.
+The public server is live at <https://krazillion.onrender.com>. Hosts open <https://krazillion.onrender.com/room.html?host>, and players join from the surface menu on any network. The [Render blueprint](render.yaml) builds the site and Demo answer vectors with `npm ci && npm run build:demo` and starts the five-round **Demo** pack with `npm run start:demo`. The server must stay one instance because rooms live in memory, and every deploy or restart ends the rooms that are open.
 
 **Deploys are manual.** Merging to `main` doesn't change the live site. To deploy the latest `main`, wait until no games are running, then open the `krazillion` service in the Render dashboard and choose **Manual Deploy → Deploy latest commit**. Afterwards, open the live site once to check that the new version loaded. **Clear build cache & deploy** in the same menu helps if a build misbehaves, and **Restart service** restarts without rebuilding. Render can also give a secret deploy hook URL (Settings → Deploy Hook) that deploys on a POST request. Keep it out of the repository.
 
@@ -75,7 +78,7 @@ First-time setup:
 2. Whoever hosts signs in to Render with GitHub and makes a **Blueprint** from this repository's `main` branch. Render reads `render.yaml` and creates the `krazillion` web service.
 3. Open `https://<service>.onrender.com/room.html?host` and check that a phone on mobile data can join with the code.
 
-The free plan sleeps after 15 minutes without traffic and takes about a minute to wake, and Render may restart it at any time. While anyone has the site open, their page sends a small ping every 25 seconds, so a quiet lobby doesn't let it sleep. Pings don't count as room activity, so an abandoned room still expires. Open the site well before a demo, or switch `plan` to a paid one such as `0.5c-512mb` for that week. Demo uses the checked-in answer bank and local spelling suggestions.
+The free plan sleeps after 15 minutes without traffic and takes about a minute to wake, and Render may restart it at any time. While anyone has the site open, their page sends a small ping every 25 seconds, so a quiet lobby doesn't let it sleep. Pings don't count as room activity, so an abandoned room still expires. Open the site well before a demo, or switch `plan` to a paid one such as `0.5c-512mb` for that week. Set the service’s secret environment variable `TYPESAFE_API_KEY` before the manual deploy. A successful Demo startup logs `Jev suggestions ready` after loading the local model. If the key or vectors are missing, Demo still serves local spelling suggestions.
 
 ## Tests
 
@@ -121,15 +124,14 @@ choose the model cache directory. Unchanged answer text reuses prepared vectors.
 Evaluation takes a JSON array of records with `prompt` (prompt ID), `guess`,
 `answer` (answer ID or `null`) and `split` (`tuning` or `held-out`).
 
-Jev is an opt-in experiment for demo packs with prepared vectors. Once a
-representative label set is ready, use the encrypted credentials through
-`with-secrets path/to/jev.enc.yaml -- COMMAND` with a `TYPESAFE_API_KEY`
+Demo packs use Jev by default when the server has prepared vectors and a key.
+For local evaluation, supply encrypted credentials through
+`with-secrets ~/dotfiles/secrets/jev.env -- COMMAND` with a `TYPESAFE_API_KEY`
 entry. Run the evaluation with `--jev-tuning` first, then with
 `--jev-held-out` and the chosen `KRAZILLION_JEV_THRESHOLD` (default 0.90).
 Set `JEV_INPUT_USD_PER_MILLION` and `JEV_OUTPUT_USD_PER_MILLION` to your
 model's token rates to estimate cost from reported usage. The evaluation
 sends the labeled guesses and their shortlisted answers to TypeSafe.
 
-To rehearse the opt-in flow with the same credentials and threshold, run
-`npm start -- --demo-pack path/to/pack.json --jev`. The built-in fixture
+For a spelling-only rehearsal, run `npm run start:demo -- --no-jev`. The built-in fixture
 and classroom packs use local spelling only.
