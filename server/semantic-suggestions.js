@@ -1,10 +1,16 @@
 import { normalizeAnswer } from '../src/game.js'
 import { defaultThreshold } from './jev.js'
 
-export function createSemanticSuggestions(pack, { retrieve, choose, threshold = defaultThreshold, timeoutMs = 1_000 }) {
-  const prompts = new Map(pack.prompts.map(({ id, text, answers }) => [
-    id, { text, answers: new Map(answers.map((answer) => [answer.id, answer])) },
-  ]))
+// `packs` is one pack or a list of them. Prompt ids must be unique across
+// them, because the shortlist and Jev look prompts up by id alone.
+export function createSemanticSuggestions(packs, { retrieve, choose, threshold = defaultThreshold, timeoutMs = 1_000 }) {
+  const prompts = new Map()
+  for (const pack of [packs].flat()) {
+    for (const { id, text, answers } of pack.prompts) {
+      if (prompts.has(id)) throw new Error(`Prompt id "${id}" appears in more than one pack.`)
+      prompts.set(id, { text, answers: new Map(answers.map((answer) => [answer.id, answer])) })
+    }
+  }
   // One service per server and immutable pack, worker, model and policy.
   const cache = new Map()
   const inflight = new Map()
@@ -33,6 +39,8 @@ export function createSemanticSuggestions(pack, { retrieve, choose, threshold = 
 
   return {
     stats,
+    // Only prompts from packs with prepared vectors get meaning-based suggestions.
+    covers: (promptId) => prompts.has(promptId),
     suggest(promptId, text) {
       stats.requests++
       const guess = normalizeAnswer(text)

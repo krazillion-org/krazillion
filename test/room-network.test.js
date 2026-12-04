@@ -778,3 +778,64 @@ test('30 demo clients can keep playing through slow, failed and saturated semant
   assert(app.suggestionStats.timedOut > 0)
   console.log(`10k semantic rehearsal with fake adapter: p95 retry ${latencies.sort((a, b) => a - b)[28].toFixed(1)} ms ${JSON.stringify(app.suggestionStats)}`)
 })
+
+// A small generated-style pack: one prompt with two answers.
+const jevPack = (id, promptId, names) => ({
+  id, name: id, version: 1,
+  prompts: [{
+    id: promptId, text: `Name a ${id} answer`, source: 'Test fixture', topic: id, family: `${id}-family`,
+    answers: names.map((name, i) => ({ id: `${promptId}-${i}`, name, aliases: [], tier: 'plankton', description: `${name} (${id})` })),
+  }],
+})
+
+test('Jev covers every pack with vectors: Demo, a topic and Random, never Demo in Random', async (t) => {
+  const { largePack } = await import('./fixtures/large-pack.js')
+  const books = jevPack('books', 'books-prompt', ['Moby-Dick', 'Dracula'])
+  const films = jevPack('films', 'films-prompt', ['The General', 'Metropolis'])
+  const asked = []
+  const semantic = {
+    retrieve: async (promptId) => [`${promptId}-0`, 'specimen-0'],
+    choose: async ({ guess, candidates }) => {
+      asked.push(guess)
+      return { id: candidates[0].id, probability: 0.95 }
+    },
+    packIds: ['synthetic-benchmark', 'books'], // films has no vectors
+  }
+  const { app, port } = await startServer({ demoPack: largePack(3), contentPacks: [books, films], semantic })
+  t.after(() => app.close())
+
+  // Random draws from the topics only, so it can't spend the curated demo rounds.
+  const { host } = await createRoom(port)
+  const lobby = await host.next(snapshot((view) => view.phase === 'lobby'))
+  assert.deepEqual(lobby.choices.packs.find(({ id }) => id === 'mixed'), { id: 'mixed', name: 'Random', size: 2 })
+  assert.equal(lobby.settings.pack, 'synthetic-benchmark', 'the demo pack is the default')
+  host.socket.close()
+
+  async function suggestionFor(pack, guess) {
+    const { host: h, code } = await createRoom(port)
+    h.send({ type: 'configure', settings: { pack, order: 'pack' } })
+    await h.next(snapshot((view) => view.settings.pack === pack))
+    const ada = await join(port, code, 'Ada', '🐐')
+    await join(port, code, 'Bo', '🦙')
+    h.send({ type: 'start' })
+    const answer = await ada.next(snapshot((view) => view.phase === 'answer'))
+    ada.send({ type: 'submit', round: 0, text: guess, attempt: 1 })
+    await ada.next(ofType('feedback'))
+    const reply = await Promise.race([ada.next(ofType('suggestion')), sleep(300).then(() => null)])
+    return { prompt: answer.prompt, name: reply?.name }
+  }
+
+  assert.equal((await suggestionFor('synthetic-benchmark', 'jellyfish clue')).name, 'Moon Jelly', 'Demo keeps Jev')
+  assert.equal((await suggestionFor('books', 'whale novel')).name, 'Moby-Dick', 'a topic with vectors gets Jev')
+  assert.equal((await suggestionFor('films', 'keaton train film')).name, undefined, 'a topic without vectors stays spelling-only')
+  const random = await suggestionFor('mixed', 'some clue')
+  assert.equal(random.name, random.prompt === books.prompts[0].text ? 'Moby-Dick' : undefined, 'Random follows each prompt’s pack')
+  assert.equal((await suggestionFor('fixture', 'red planet')).name, undefined, 'built-in packs never ask Jev')
+  assert.ok(!asked.includes('keaton train film') && !asked.includes('red planet'))
+})
+
+test('a prompt id used by two packs is refused at start-up', () => {
+  const books = jevPack('books', 'shared-prompt', ['Moby-Dick', 'Dracula'])
+  const films = jevPack('films', 'shared-prompt', ['The General', 'Metropolis'])
+  assert.throws(() => createAppServer({ contentPacks: [books, films] }), /shared-prompt.*already used/)
+})

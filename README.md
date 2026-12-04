@@ -60,6 +60,18 @@ npm run build && npm run start:bank
 
 This is `npm start -- --content`: every pack in `content/packs/` becomes a topic, plus **Random**, which draws from all of them and is the default. `--content <dir>` reads another folder, and `--pack classroom` makes that pack the default instead.
 
+**Everything at once, as the live site runs it.** This serves Demo (the default, with Jev), every generated topic and Random:
+
+```sh
+npm run build:all
+with-secrets ~/dotfiles/secrets/jev.env -- npm run start:all
+```
+
+- **`build:all`** builds the site and runs `npm run prepare:suggestions -- --all`. That writes a gitignored `<pack>.suggestions.bin` of MiniLM answer vectors beside every pack in `content/packs/`, and the meaning shortlist needs one per pack. The first run downloads the model and takes about 10 s; later runs reuse unchanged vectors. Run it again after `npm ci`, or whenever a pack changes.
+- **`start:all`** is `--content --demo-pack content/packs/professor-demo.json`. The Demo file is skipped when the topic folder is loaded, and Random leaves it out.
+- **Jev** (meaning-based **Use [answer]** suggestions) needs `TYPESAFE_API_KEY`. It's on for Demo. `--jev-topics` turns it on for every topic with vectors as well, and the live site uses it (`npm run start:all -- --jev-topics` in `render.yaml`). `--no-jev` turns it off everywhere. A pack without vectors, and the built-in packs, stay spelling-only. Prompt ids must be unique across all loaded packs.
+- **Measuring a topic:** `npm run eval:suggestions -- content/packs/<topic>.json content/labels/<topic>.json` measures shortlist coverage with no API key. Add `--jev-tuning`, then `--jev-held-out`, with the key to measure Jev itself.
+
 The pack the server starts with is only the default. In the lobby the host chooses the topic (any built-in pack, each generated topic pack and Random, or a `--demo-pack`), the number of rounds, shuffled or in order, the answer time (15, 25 or 40 s), auto-advance and the reveal length (5–20 s, 10 s by default). Shuffled games draw a fresh selection each time, never repeating a prompt. A shuffled draw from generated packs also avoids two prompts of the same family (two "films by director" prompts) until every family has been used, and Random spreads its rounds evenly across topics (`server/draw.js`). With auto-advance on, each reveal counts down and the next prompt opens by itself, so the host can press Start on the big screen and play from a phone. **Pause** holds the game at a reveal without changing the answer clock, and **Next** skips the countdown. The rules are in [`docs/plans/room-settings.md`](docs/plans/room-settings.md).
 
 For UI work you can keep `npm start` running and use `npm run dev` in a second terminal. Vite forwards the `/room` socket to port 3000.

@@ -2,7 +2,7 @@
 
 **Latest checkpoint:** Krazillion is live at <https://krazillion.onrender.com>, deployed by hand from `main` on Render (auto-deploy is off). `main` now has hosted games only, with the mountain theme and a climbing scene on players' phones (`2665d47`, [PR #13](https://github.com/krazillion-org/krazillion/pull/13)), on top of room settings with auto-advance, the keepalive, room limits and Jason's large-pack spelling suggestions. Work follows the [feature overview](plans/feature-overview.md), which lists each feature's plan and the order of work. [docs/README.md](README.md) explains where everything lives.
 
-**Next action:** Milan and Claude: [Demo, topics and Jev in one server](plans/bank-and-jev.md) is in progress on `bank-and-jev`, which merges the generated prompt bank (`bank-generator`, steps A1 and A3) into `main` beside Jason's Demo pack. Tell Jason, since it rewires his Jev path. Before the next manual deploy, set `TYPESAFE_API_KEY` on Render and wake the free instance before presenting. Milan: try the 3D host race once on the projector laptop, and leave a lobby quiet for 20 minutes on the live site to finish the [keepalive](plans/keepalive.md) check.
+**Next action:** Milan: merge [Demo, topics and Jev in one server](plans/bank-and-jev.md) (`bank-and-jev`). Before the next manual deploy, set `TYPESAFE_API_KEY` on Render, then check the build time, memory against 512 MB and a topic suggestion on the live site. Run `npm run eval:suggestions -- … --jev-tuning` on each topic to measure wrong suggestions and cost. Wake the free instance before presenting. Tell Jason the Jev path now covers every pack with vectors.
 
 ## Work available now
 

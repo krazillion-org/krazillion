@@ -26,6 +26,7 @@
 
 import { randomBytes, randomUUID } from 'node:crypto'
 import { existsSync, readdirSync } from 'node:fs'
+import { resolve } from 'node:path'
 import { createServer } from 'node:http'
 import { networkInterfaces } from 'node:os'
 import { fileURLToPath } from 'node:url'
@@ -135,8 +136,11 @@ function playerView(entry, playerId) {
 // `pack` is the default pack: a built-in one, or any prompt list (offered as
 // "Custom"). A demo pack is added beside the built-in packs and becomes the
 // default. `contentPacks` are generated topic packs (content/packs/*.json),
-// each offered as a topic, plus "Random", which draws from all of them. `answerMs` and `revealMs` set the default timings and are added to
-// the choices, so tests can use short ones. `settings` overrides other defaults.
+// each offered as a topic, plus "Random", which draws from them but not from
+// the demo pack. `semantic.packIds` names the packs whose prompts get
+// meaning-based suggestions (default: the demo pack). `answerMs` and
+// `revealMs` set the default timings and are added to the choices, so tests
+// can use short ones. `settings` overrides other defaults.
 export function createAppServer({
   pack = packs.fixture, demoPack, contentPacks = [], semantic, previewMs, answerMs = ANSWER_MS, revealMs = REVEAL_MS,
   settings: settingDefaults = {}, distDir,
@@ -164,7 +168,17 @@ export function createAppServer({
   if (contentPacks.length) {
     catalog.set(MIXED, { id: MIXED, name: 'Random', rounds: contentPacks.flatMap(({ id }) => catalog.get(id).rounds) })
   }
-  const semantics = demoPack && semantic && createSemanticSuggestions(demoPack, semantic)
+  // Rooms, the shortlist and Jev find a prompt by id, so ids are unique across packs.
+  const promptIds = new Set()
+  for (const { id: packId, prompts } of [demoPack, ...contentPacks].filter(Boolean)) {
+    for (const { id } of prompts) {
+      if (promptIds.has(id)) throw new Error(`Prompt id "${id}" in pack "${packId}" is already used by another pack.`)
+      promptIds.add(id)
+    }
+  }
+  const semanticPackIds = semantic?.packIds ?? (demoPack ? [demoPack.id] : [])
+  const semanticPacks = [demoPack, ...contentPacks].filter((each) => each && semanticPackIds.includes(each.id))
+  const semantics = semantic && semanticPacks.length ? createSemanticSuggestions(semanticPacks, semantic) : null
 
   const byNumber = (a, b) => a - b
   const choices = {
@@ -422,7 +436,7 @@ export function createAppServer({
       const attempt = Number.isSafeInteger(message.attempt) ? message.attempt : undefined
       const suggestion = reason === 'unknown' ? room.rounds[room.round].suggestSpelling(text)?.name : undefined
       send(socket, { type: 'feedback', round: message.round, attempt, accepted, reason, name, tier, points, suggestion })
-      if (semantics && entry.settings.pack === demoPack.id && reason === 'unknown' && !suggestion && attempt !== undefined) {
+      if (semantics?.covers(room.rounds[room.round].id) && reason === 'unknown' && !suggestion && attempt !== undefined) {
         const current = { round: message.round, attempt }
         seat.attempt = current
         void semantics.suggest(room.rounds[room.round].id, text).then((name) => {
@@ -506,53 +520,87 @@ if (process.argv[1] === fileURLToPath(import.meta.url)) {
   // `node server/index.js --pack classroom` picks a pack; the default is the
   // three-round fixture. `--content [dir]` adds every generated topic pack in
   // the directory (default content/packs) and makes Random the default unless
-  // --pack names another. PORT=0 picks a free port.
+  // --pack names another. `--demo-pack <file>` adds a curated pack and makes it
+  // the default; with --content, that file is skipped in the directory and
+  // Random leaves it out. Meaning-based suggestions (Jev) need
+  // TYPESAFE_API_KEY and a prepared `<pack>.suggestions.bin`: they are on for
+  // the demo pack, `--jev-topics` adds every topic pack, and `--no-jev` turns
+  // them off. PORT=0 picks a free port.
   const argv = process.argv
   const flag = argv.indexOf('--pack')
   const packName = flag === -1 ? 'fixture' : argv[flag + 1]
   const demoFlag = argv.indexOf('--demo-pack')
   const contentFlag = argv.indexOf('--content')
-  if (demoFlag !== -1 && (!argv[demoFlag + 1] || flag !== -1 || contentFlag !== -1)) {
-    throw new Error('Use --demo-pack <file> by itself.')
+  if (demoFlag !== -1 && (!argv[demoFlag + 1] || flag !== -1)) {
+    throw new Error('Use --demo-pack <file> without --pack.')
   }
-  const demoPack = demoFlag === -1 ? undefined : loadDemoPack(argv[demoFlag + 1])
+  const demoFile = demoFlag === -1 ? undefined : resolve(argv[demoFlag + 1])
+  const demoPack = demoFile && loadDemoPack(demoFile)
   if (!demoPack && !Object.hasOwn(packs, packName)) {
     console.error(`Unknown pack "${packName}". Choose one of: ${Object.keys(packs).join(', ')}.`)
     process.exit(1)
   }
+  const files = new Map() // pack id → file, for finding its vectors
+  if (demoPack) files.set(demoPack.id, demoFile)
   let contentPacks = []
   if (contentFlag !== -1) {
     const next = argv[contentFlag + 1]
     const dir = next && !next.startsWith('--') ? next : fileURLToPath(new URL('../content/packs', import.meta.url))
     contentPacks = readdirSync(dir).filter((file) => file.endsWith('.json')).sort()
-      .map((file) => loadDemoPack(`${dir}/${file}`))
+      .map((file) => resolve(dir, file))
+      .filter((file) => file !== demoFile)
+      .map((file) => {
+        const content = loadDemoPack(file)
+        files.set(content.id, file)
+        return content
+      })
   }
   let semantic
   let shortlist
-  if (demoPack && !argv.includes('--no-jev')) {
-    if (!process.env.TYPESAFE_API_KEY) {
-      console.warn('TYPESAFE_API_KEY is missing. Using local spelling.')
-    } else {
+  const wanted = argv.includes('--no-jev') ? [] : [demoPack, ...(argv.includes('--jev-topics') ? contentPacks : [])].filter(Boolean)
+  if (wanted.length && !process.env.TYPESAFE_API_KEY) {
+    console.warn('TYPESAFE_API_KEY is missing. Using local spelling.')
+  } else if (wanted.length) {
+    // One worker holds every ready pack's vectors, so MiniLM loads once.
+    const ready = []
+    const vectors = []
+    for (const each of wanted) {
+      try {
+        vectors.push(loadVectors(files.get(each.id), each))
+        ready.push(each)
+      } catch (error) {
+        console.warn(`No meaning-based suggestions for ${each.id}: ${error.message}. Run npm run prepare:suggestions -- --all.`)
+      }
+    }
+    if (ready.length) {
       try {
         const threshold = jevThreshold(process.env.KRAZILLION_JEV_THRESHOLD)
-        shortlist = startShortlist(demoPack, loadVectors(argv[demoFlag + 1], demoPack))
+        const all = new Float32Array(vectors.reduce((sum, { length }) => sum + length, 0))
+        vectors.reduce((offset, each) => (all.set(each, offset), offset + each.length), 0)
+        shortlist = startShortlist({ prompts: ready.flatMap(({ prompts }) => prompts) }, all)
+        const names = ready.map(({ id }) => id).join(', ')
         shortlist.ready.then(
-          () => console.log(`Jev suggestions ready for ${demoPack.id} (threshold ${threshold}).`),
+          () => console.log(`Jev suggestions ready for ${names} (threshold ${threshold}).`),
           (error) => console.warn(`Shortlist worker unavailable: ${error.message}. Using local spelling.`),
         )
-        semantic = { retrieve: shortlist.retrieve, threshold, choose: createJev({ apiKey: process.env.TYPESAFE_API_KEY }) }
+        semantic = {
+          retrieve: shortlist.retrieve, threshold, choose: createJev({ apiKey: process.env.TYPESAFE_API_KEY }),
+          packIds: ready.map(({ id }) => id),
+        }
       } catch (error) {
-        console.warn(`Cannot load suggestions: ${error.message}. Run npm run prepare:suggestions for this pack. Using local spelling.`)
+        console.warn(`Cannot start suggestions: ${error.message}. Using local spelling.`)
       }
     }
   }
-  const settings = contentPacks.length && flag === -1 ? { pack: MIXED } : {}
+  const settings = contentPacks.length && flag === -1 && !demoPack ? { pack: MIXED } : {}
   const app = createAppServer({ pack: packs[packName], demoPack, contentPacks, semantic, settings })
   const port = await app.listen(Number(process.env.PORT ?? 3000))
-  const loaded = demoPack ? `the ${demoPack.id} pack (${demoPack.prompts.length} prompts)`
-    : contentPacks.length
-      ? `${contentPacks.length} topic packs (${contentPacks.map(({ name, prompts }) => `${name} ${prompts.length}`).join(', ')}) and Random`
-      : `the ${packName} pack (${packs[packName].length} prompts)`
+  const topics = contentPacks.length
+    ? `${contentPacks.length} topic packs (${contentPacks.map(({ name, prompts }) => `${name} ${prompts.length}`).join(', ')}) and Random`
+    : ''
+  const loaded = demoPack
+    ? [`the ${demoPack.id} pack (${demoPack.prompts.length} prompts)`, topics].filter(Boolean).join(', plus ')
+    : topics || `the ${packName} pack (${packs[packName].length} prompts)`
   console.log(`Krazillion is running at http://localhost:${port} with ${loaded}`)
   // Phones join through the host page's link, so open it with an address they can reach.
   const lan = Object.values(networkInterfaces()).flat()

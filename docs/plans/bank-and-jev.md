@@ -1,6 +1,6 @@
 # Demo pack, generated topics and Jev in one server
 
-**Status — Planned 2026-12-04, not started. Feature 11 in the [feature overview](feature-overview.md).** Milan and Claude. It merges the unmerged `bank-generator` branch ([generated prompt bank](generated-prompt-bank.md), steps A1 and A3) into today's `main`, and extends Jason's Jev suggestions from the Demo pack to every generated topic. Tell Jason before starting, because it changes the suggestion path he built and tuned.
+**Status — Implemented on `bank-and-jev` (2026-12-04): steps 1–3, step 4's shortlist coverage, and Jev on for topics after Milan's local test. Still to do: Jev's eval on the topic labels (wrong suggestions, cost), and step 5's measurements after the next deploy. Feature 11 in the [feature overview](feature-overview.md).** Milan and Claude.
 
 ## Why
 
