@@ -265,3 +265,7 @@ Grouping reflects how players are likely to name a business. Alphabet and Google
 The pack loader and exact grader checked 892 answers across 2,087 names and aliases. A fresh build served the host/player assets. The real server launched with `node server/index.js --demo-pack content/packs/professor-demo.json`. One host selected **Professor demo**, five rounds, pack order, and manual advance. Two WebSocket players submitted aliases through all five rounds. Prompts, reveal names and scores matched, and host and player results agreed. Bo earned 2,900 m and Ada earned 500 m. The separate 30-player classroom regression passed all seven fixture rounds. All 63 unit tests and nine browser multiplayer tests passed. Classroom familiarity remains an estimate.
 
 For release, the lobby label changed to **Demo**. The Render blueprint now runs `npm run start:demo`. A local run of that exact command served the built app and created a lobby that defaulted to **Demo** with all five rounds.
+
+## December 4 · Reusable curation skill
+
+The [answer-bank curation skill](../../.agents/skills/curate-answer-bank/SKILL.md) captures the methods used across the five rounds, including source reconciliation, alias decisions and testing the real grader. The skill validator passed. Its grading example checked all 892 Demo answers and six independent guesses, plus all 296 answers in the generated Geography pack.
