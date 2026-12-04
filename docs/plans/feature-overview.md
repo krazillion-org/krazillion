@@ -18,6 +18,7 @@ This page lists every feature we want to add after the public deploy at <https:/
 | 8 | Sound and shareable results | Make reveals and the finish feel bigger, and give players a spoiler-free result to share | Planned, last | [sound-and-sharing.md](sound-and-sharing.md) | 1 (tier names and colours) | new `src/sound.js` and `src/share.js`, host and results screens |
 | 9 | Custom domain | A memorable address instead of `krazillion.onrender.com` | Deferred, per the [status page](../status.md) | none | none | Render settings and DNS only |
 | 10 | Generated prompt bank | Hundreds, then thousands, of prompts with real answer lists, generated from open data (Wikidata first) and checked automatically, so nobody writes or approves prompts by hand. Hosts choose a topic or Random, not individual prompts | Planned 2026-12-02: Stage A (generated packs, smarter spelling suggestions) for the demo, Stage B (meaning-based suggestions, Postgres, play data) later | [generated-prompt-bank.md](generated-prompt-bank.md) | 6 | Stage A: new `pipeline/` and `content/`, `server/index.js` (loading packs, Mixed, variety rules), `server/suggestions.js`, the host lobby's Topic label in `room.html` and `src/room.js`, `render.yaml` (`startCommand`), tests |
+| 11 | Demo, topics and Jev in one server | Merge the unmerged `bank-generator` branch into today's `main`, and extend Jason's Jev suggestions from the Demo pack to every generated topic | **Planned 2026-12-04** | [bank-and-jev.md](bank-and-jev.md) | 10 (`bank-generator`), Jason's Demo and Jev work | `server/index.js`, `server/semantic-suggestions.js`, `server/shortlist-client.js`, `render.yaml`, `package.json`, `README.md`, tests |
 
 Feature 7 replaces the earlier idea of a separate big-screen spectator role. With auto-advance, the host page *is* the big screen, and the person running the game plays on a phone.
 
@@ -31,6 +32,7 @@ Later room settings, after 6: a player limit below 32, joining after the game ha
 4. [Mountain theme, phase 2](mountain-theme.md): the 3D host race.
 5. [Sound and sharing](sound-and-sharing.md), which uses the theme's tier names and colours.
 6. [Generated prompt bank](generated-prompt-bank.md), Stage A first: the generator for one family, automatic checks, several packs plus Mixed, smarter spelling suggestions, then a few hundred prompts and an audit. Stage B follows when needed. Stage A shares `room.html` and `src/room.js` with sound and sharing, but only the host lobby's settings, while sound and sharing changes the reveal and results screens. The two can run side by side in separate worktrees if each keeps to its own section.
+7. [Demo, topics and Jev in one server](bank-and-jev.md): merge `bank-generator` into `main`, give every pack with vectors Jev suggestions, and measure them on the generated labels before turning them on for topics.
 
 ## Working approach: one at a time or in parallel
 

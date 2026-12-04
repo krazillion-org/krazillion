@@ -16,6 +16,6 @@ services:
         sync: false
       - key: KRAZILLION_MODEL_CACHE
         value: ./node_modules/.cache/krazillion-models
-    buildCommand: npm ci && npm run build:demo
-    startCommand: npm run start:demo
+    buildCommand: npm ci && npm run build:all # the site plus every pack's answer vectors
+    startCommand: npm run start:all -- --jev-topics # Demo (default), every generated topic and Random, all with Jev
     healthCheckPath: /

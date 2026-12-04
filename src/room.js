@@ -309,7 +309,7 @@ const seconds = (ms) => `${Math.round(ms / 1_000)} s`
 
 function settingsSummary({ packName, rounds, order, answerMs, autoAdvance, revealMs }) {
   return [
-    `${packName} pack`,
+    packName,
     `${rounds} ${rounds === 1 ? 'round' : 'rounds'}${order === 'shuffled' ? ', shuffled' : ''}`,
     `${seconds(answerMs)} to answer`,
     autoAdvance ? `next prompt after ${seconds(revealMs)}` : 'host moves on',
@@ -421,7 +421,7 @@ function fillSegments(group, name, options, value, disabled = false) {
   group.toggleAttribute('aria-disabled', disabled)
 }
 
-const ORDER_LABELS = { shuffled: 'Shuffled', pack: 'Pack order' }
+const ORDER_LABELS = { shuffled: 'Shuffled', pack: 'In order' }
 
 // The server echoes every change, so the form always shows the room's settings.
 function renderSettingsForm() {

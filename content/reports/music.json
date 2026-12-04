@@ -1,0 +1,68 @@
+{
+  "families": {
+    "albums-by-artist": {
+      "asOf": "2026-12-01",
+      "endpoint": "https://qlever.cs.uni-freiburg.de/api/wikidata",
+      "candidates": 528,
+      "kept": 50,
+      "rejected": [],
+      "notes": [
+        {
+          "prompt": "albums-by-artist-q303",
+          "merged": [
+            "Q761651 into Q1766649",
+            "Q56404477 into Q1753839"
+          ],
+          "droppedAliases": 0,
+          "unnamed": 0
+        },
+        {
+          "prompt": "albums-by-artist-q1744",
+          "merged": [
+            "Q110977503 into Q250406"
+          ],
+          "droppedAliases": 0,
+          "unnamed": 0
+        },
+        {
+          "prompt": "albums-by-artist-q26876",
+          "merged": [
+            "Q121335179 into Q17544553",
+            "Q107289459 into Q858750",
+            "Q110270795 into Q385122",
+            "Q106381051 into Q842214",
+            "Q116810362 into Q64596218"
+          ],
+          "droppedAliases": 0,
+          "unnamed": 0
+        },
+        {
+          "prompt": "albums-by-artist-q11036",
+          "merged": [
+            "Q56055356 into Q753502",
+            "Q62579329 into Q580504",
+            "Q62579599 into Q389281"
+          ],
+          "droppedAliases": 0,
+          "unnamed": 0
+        },
+        {
+          "prompt": "albums-by-artist-q5383",
+          "merged": [
+            "Q1648283 into Q1753009"
+          ],
+          "droppedAliases": 0,
+          "unnamed": 0
+        },
+        {
+          "prompt": "albums-by-artist-q125121",
+          "merged": [
+            "Q3622216 into Q3622215"
+          ],
+          "droppedAliases": 0,
+          "unnamed": 0
+        }
+      ]
+    }
+  }
+}

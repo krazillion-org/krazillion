@@ -1,0 +1,1186 @@
+[
+  {
+    "prompt": "novels-by-author-q12706",
+    "family": "novels-by-author",
+    "kind": "same kind, not an answer",
+    "guess": "La Faute de l'Abbé Mouret",
+    "answer": null,
+    "split": "tuning"
+  },
+  {
+    "prompt": "novels-by-author-q12706",
+    "family": "novels-by-author",
+    "kind": "same kind, not an answer",
+    "guess": "My Name Is Red",
+    "answer": null,
+    "split": "tuning"
+  },
+  {
+    "prompt": "novels-by-author-q12706",
+    "family": "novels-by-author",
+    "kind": "held-back alias",
+    "guess": "The Life of Clim Samghin",
+    "answer": "q4180181",
+    "split": "held-out"
+  },
+  {
+    "prompt": "novels-by-author-q12881",
+    "family": "novels-by-author",
+    "kind": "held-back alias",
+    "guess": "Alchemist",
+    "answer": "q179021",
+    "split": "tuning"
+  },
+  {
+    "prompt": "novels-by-author-q12881",
+    "family": "novels-by-author",
+    "kind": "same kind, not an answer",
+    "guess": "Billy Budd, Sailor",
+    "answer": null,
+    "split": "tuning"
+  },
+  {
+    "prompt": "novels-by-author-q12881",
+    "family": "novels-by-author",
+    "kind": "same kind, not an answer",
+    "guess": "Père Goriot",
+    "answer": null,
+    "split": "tuning"
+  },
+  {
+    "prompt": "novels-by-author-q1512",
+    "family": "novels-by-author",
+    "kind": "held-back alias",
+    "guess": "Mr. Hyde",
+    "answer": "q217352",
+    "split": "tuning"
+  },
+  {
+    "prompt": "novels-by-author-q1512",
+    "family": "novels-by-author",
+    "kind": "same kind, not an answer",
+    "guess": "Needful Things",
+    "answer": null,
+    "split": "held-out"
+  },
+  {
+    "prompt": "novels-by-author-q1512",
+    "family": "novels-by-author",
+    "kind": "same kind, not an answer",
+    "guess": "Une double famille",
+    "answer": null,
+    "split": "tuning"
+  },
+  {
+    "prompt": "novels-by-author-q241248",
+    "family": "novels-by-author",
+    "kind": "same kind, not an answer",
+    "guess": "Adventures of Huckleberry Finn",
+    "answer": null,
+    "split": "tuning"
+  },
+  {
+    "prompt": "novels-by-author-q241248",
+    "family": "novels-by-author",
+    "kind": "held-back alias",
+    "guess": "The Black",
+    "answer": "q463060",
+    "split": "tuning"
+  },
+  {
+    "prompt": "novels-by-author-q241248",
+    "family": "novels-by-author",
+    "kind": "same kind, not an answer",
+    "guess": "The Winter of Our Discontent",
+    "answer": null,
+    "split": "tuning"
+  },
+  {
+    "prompt": "novels-by-author-q33977",
+    "family": "novels-by-author",
+    "kind": "held-back alias",
+    "guess": "20000 Thousand Leagues Under the Seas: An Underwater Tour of the World",
+    "answer": "q183565",
+    "split": "held-out"
+  },
+  {
+    "prompt": "novels-by-author-q33977",
+    "family": "novels-by-author",
+    "kind": "same kind, not an answer",
+    "guess": "Cat and Mouse",
+    "answer": null,
+    "split": "tuning"
+  },
+  {
+    "prompt": "novels-by-author-q33977",
+    "family": "novels-by-author",
+    "kind": "same kind, not an answer",
+    "guess": "César Birotteau",
+    "answer": null,
+    "split": "tuning"
+  },
+  {
+    "prompt": "novels-by-author-q34660",
+    "family": "novels-by-author",
+    "kind": "same kind, not an answer",
+    "guess": "Foundation and Empire",
+    "answer": null,
+    "split": "tuning"
+  },
+  {
+    "prompt": "novels-by-author-q34660",
+    "family": "novels-by-author",
+    "kind": "held-back alias",
+    "guess": "Half blood prince",
+    "answer": "q46887",
+    "split": "tuning"
+  },
+  {
+    "prompt": "novels-by-author-q34660",
+    "family": "novels-by-author",
+    "kind": "same kind, not an answer",
+    "guess": "The Prince and the Pauper",
+    "answer": null,
+    "split": "tuning"
+  },
+  {
+    "prompt": "novels-by-author-q34981",
+    "family": "novels-by-author",
+    "kind": "held-back alias",
+    "guess": "Caves of Steel",
+    "answer": "q482085",
+    "split": "held-out"
+  },
+  {
+    "prompt": "novels-by-author-q34981",
+    "family": "novels-by-author",
+    "kind": "same kind, not an answer",
+    "guess": "Crooked House",
+    "answer": null,
+    "split": "tuning"
+  },
+  {
+    "prompt": "novels-by-author-q34981",
+    "family": "novels-by-author",
+    "kind": "same kind, not an answer",
+    "guess": "The Tommyknockers",
+    "answer": null,
+    "split": "held-out"
+  },
+  {
+    "prompt": "novels-by-author-q35064",
+    "family": "novels-by-author",
+    "kind": "same kind, not an answer",
+    "guess": "Mardi",
+    "answer": null,
+    "split": "tuning"
+  },
+  {
+    "prompt": "novels-by-author-q35064",
+    "family": "novels-by-author",
+    "kind": "held-back alias",
+    "guess": "Murder at the Gallop",
+    "answer": "q426600",
+    "split": "held-out"
+  },
+  {
+    "prompt": "novels-by-author-q35064",
+    "family": "novels-by-author",
+    "kind": "same kind, not an answer",
+    "guess": "The Mouth of Hell",
+    "answer": null,
+    "split": "tuning"
+  },
+  {
+    "prompt": "novels-by-author-q35610",
+    "family": "novels-by-author",
+    "kind": "held-back alias",
+    "guess": "A Tangled Skein",
+    "answer": "q223131",
+    "split": "held-out"
+  },
+  {
+    "prompt": "novels-by-author-q35610",
+    "family": "novels-by-author",
+    "kind": "same kind, not an answer",
+    "guess": "Confessions of Felix Krull",
+    "answer": null,
+    "split": "held-out"
+  },
+  {
+    "prompt": "novels-by-author-q35610",
+    "family": "novels-by-author",
+    "kind": "same kind, not an answer",
+    "guess": "Harry Potter and the Goblet of Fire",
+    "answer": null,
+    "split": "tuning"
+  },
+  {
+    "prompt": "novels-by-author-q36322",
+    "family": "novels-by-author",
+    "kind": "held-back alias",
+    "guess": "Catharine, or The Bower",
+    "answer": "q30325692",
+    "split": "tuning"
+  },
+  {
+    "prompt": "novels-by-author-q36322",
+    "family": "novels-by-author",
+    "kind": "same kind, not an answer",
+    "guess": "The Deluge",
+    "answer": null,
+    "split": "held-out"
+  },
+  {
+    "prompt": "novels-by-author-q36322",
+    "family": "novels-by-author",
+    "kind": "same kind, not an answer",
+    "guess": "The Scarlet Plague",
+    "answer": null,
+    "split": "held-out"
+  },
+  {
+    "prompt": "novels-by-author-q36591",
+    "family": "novels-by-author",
+    "kind": "held-back alias",
+    "guess": "Ada, or Ardor",
+    "answer": "q117431",
+    "split": "tuning"
+  },
+  {
+    "prompt": "novels-by-author-q36591",
+    "family": "novels-by-author",
+    "kind": "same kind, not an answer",
+    "guess": "The Mysterious Island",
+    "answer": null,
+    "split": "tuning"
+  },
+  {
+    "prompt": "novels-by-author-q36591",
+    "family": "novels-by-author",
+    "kind": "same kind, not an answer",
+    "guess": "The Wonderful Adventures of Nils",
+    "answer": null,
+    "split": "held-out"
+  },
+  {
+    "prompt": "novels-by-author-q37030",
+    "family": "novels-by-author",
+    "kind": "same kind, not an answer",
+    "guess": "Ben, in the World",
+    "answer": null,
+    "split": "tuning"
+  },
+  {
+    "prompt": "novels-by-author-q37030",
+    "family": "novels-by-author",
+    "kind": "held-back alias",
+    "guess": "Leverkuhn, Adrian",
+    "answer": "q386431",
+    "split": "tuning"
+  },
+  {
+    "prompt": "novels-by-author-q37030",
+    "family": "novels-by-author",
+    "kind": "same kind, not an answer",
+    "guess": "The Hitchhiker's Guide to the Galaxy",
+    "answer": null,
+    "split": "held-out"
+  },
+  {
+    "prompt": "novels-by-author-q37060",
+    "family": "novels-by-author",
+    "kind": "same kind, not an answer",
+    "guess": "Death in the Clouds",
+    "answer": null,
+    "split": "tuning"
+  },
+  {
+    "prompt": "novels-by-author-q37060",
+    "family": "novels-by-author",
+    "kind": "same kind, not an answer",
+    "guess": "La guerre des femmes",
+    "answer": null,
+    "split": "held-out"
+  },
+  {
+    "prompt": "novels-by-author-q37060",
+    "family": "novels-by-author",
+    "kind": "held-back alias",
+    "guess": "The Traveller's Baggage",
+    "answer": "q7469424",
+    "split": "tuning"
+  },
+  {
+    "prompt": "novels-by-author-q38337",
+    "family": "novels-by-author",
+    "kind": "held-back alias",
+    "guess": "20 Years After",
+    "answer": "q1639633",
+    "split": "tuning"
+  },
+  {
+    "prompt": "novels-by-author-q38337",
+    "family": "novels-by-author",
+    "kind": "same kind, not an answer",
+    "guess": "A Murder Is Announced",
+    "answer": null,
+    "split": "held-out"
+  },
+  {
+    "prompt": "novels-by-author-q38337",
+    "family": "novels-by-author",
+    "kind": "same kind, not an answer",
+    "guess": "Coningsby: or, The New Generation",
+    "answer": null,
+    "split": "held-out"
+  },
+  {
+    "prompt": "novels-by-author-q38392",
+    "family": "novels-by-author",
+    "kind": "held-back alias",
+    "guess": "Absalom, Absalom",
+    "answer": "q2181982",
+    "split": "tuning"
+  },
+  {
+    "prompt": "novels-by-author-q38392",
+    "family": "novels-by-author",
+    "kind": "same kind, not an answer",
+    "guess": "Ninety-Three",
+    "answer": null,
+    "split": "tuning"
+  },
+  {
+    "prompt": "novels-by-author-q38392",
+    "family": "novels-by-author",
+    "kind": "same kind, not an answer",
+    "guess": "The White Company",
+    "answer": null,
+    "split": "tuning"
+  },
+  {
+    "prompt": "novels-by-author-q39212",
+    "family": "novels-by-author",
+    "kind": "same kind, not an answer",
+    "guess": "The World Set Free",
+    "answer": null,
+    "split": "tuning"
+  },
+  {
+    "prompt": "novels-by-author-q39212",
+    "family": "novels-by-author",
+    "kind": "held-back alias",
+    "guess": "Wayward Bus",
+    "answer": "q1115676",
+    "split": "tuning"
+  },
+  {
+    "prompt": "novels-by-author-q39212",
+    "family": "novels-by-author",
+    "kind": "same kind, not an answer",
+    "guess": "With Fire and Sword",
+    "answer": null,
+    "split": "held-out"
+  },
+  {
+    "prompt": "novels-by-author-q39829",
+    "family": "novels-by-author",
+    "kind": "same kind, not an answer",
+    "guess": "Soldiers' Pay",
+    "answer": null,
+    "split": "held-out"
+  },
+  {
+    "prompt": "novels-by-author-q39829",
+    "family": "novels-by-author",
+    "kind": "same kind, not an answer",
+    "guess": "The Pilgrimage",
+    "answer": null,
+    "split": "held-out"
+  },
+  {
+    "prompt": "novels-by-author-q39829",
+    "family": "novels-by-author",
+    "kind": "held-back alias",
+    "guess": "The Waste Lands",
+    "answer": "q1637730",
+    "split": "held-out"
+  },
+  {
+    "prompt": "novels-by-author-q40826",
+    "family": "novels-by-author",
+    "kind": "same kind, not an answer",
+    "guess": "A Tale of Two Cities",
+    "answer": null,
+    "split": "tuning"
+  },
+  {
+    "prompt": "novels-by-author-q40826",
+    "family": "novels-by-author",
+    "kind": "same kind, not an answer",
+    "guess": "Béatrix",
+    "answer": null,
+    "split": "tuning"
+  },
+  {
+    "prompt": "novels-by-author-q40826",
+    "family": "novels-by-author",
+    "kind": "held-back alias",
+    "guess": "Den siste glæde",
+    "answer": "q3045708",
+    "split": "tuning"
+  },
+  {
+    "prompt": "novels-by-author-q40874",
+    "family": "novels-by-author",
+    "kind": "held-back alias",
+    "guess": "Documents Relating to The Sentimental Agents in the Volyen Empire",
+    "answer": "q7763309",
+    "split": "tuning"
+  },
+  {
+    "prompt": "novels-by-author-q40874",
+    "family": "novels-by-author",
+    "kind": "same kind, not an answer",
+    "guess": "Gösta Berlings Saga",
+    "answer": null,
+    "split": "held-out"
+  },
+  {
+    "prompt": "novels-by-author-q40874",
+    "family": "novels-by-author",
+    "kind": "same kind, not an answer",
+    "guess": "Séraphîta",
+    "answer": null,
+    "split": "held-out"
+  },
+  {
+    "prompt": "novels-by-author-q40909",
+    "family": "novels-by-author",
+    "kind": "same kind, not an answer",
+    "guess": "Eight Hundred Leagues on the Amazon",
+    "answer": null,
+    "split": "held-out"
+  },
+  {
+    "prompt": "novels-by-author-q40909",
+    "family": "novels-by-author",
+    "kind": "held-back alias",
+    "guess": "Mrs. Dalloway",
+    "answer": "q752584",
+    "split": "held-out"
+  },
+  {
+    "prompt": "novels-by-author-q40909",
+    "family": "novels-by-author",
+    "kind": "same kind, not an answer",
+    "guess": "The Mysterious Stranger",
+    "answer": null,
+    "split": "held-out"
+  },
+  {
+    "prompt": "novels-by-author-q40946",
+    "family": "novels-by-author",
+    "kind": "same kind, not an answer",
+    "guess": "Cain",
+    "answer": null,
+    "split": "tuning"
+  },
+  {
+    "prompt": "novels-by-author-q40946",
+    "family": "novels-by-author",
+    "kind": "held-back alias",
+    "guess": "Defoe, Daniel, 1661?-1731. <<The>> fortunes and misfortunes of the famous Moll Flanders",
+    "answer": "q612523",
+    "split": "held-out"
+  },
+  {
+    "prompt": "novels-by-author-q40946",
+    "family": "novels-by-author",
+    "kind": "same kind, not an answer",
+    "guess": "The Sea Lady",
+    "answer": null,
+    "split": "tuning"
+  },
+  {
+    "prompt": "novels-by-author-q41502",
+    "family": "novels-by-author",
+    "kind": "held-back alias",
+    "guess": "\"Quo vadis\"",
+    "answer": "q335315",
+    "split": "held-out"
+  },
+  {
+    "prompt": "novels-by-author-q41502",
+    "family": "novels-by-author",
+    "kind": "same kind, not an answer",
+    "guess": "Demons",
+    "answer": null,
+    "split": "tuning"
+  },
+  {
+    "prompt": "novels-by-author-q41502",
+    "family": "novels-by-author",
+    "kind": "same kind, not an answer",
+    "guess": "The Emperor of Portugallia",
+    "answer": null,
+    "split": "tuning"
+  },
+  {
+    "prompt": "novels-by-author-q42",
+    "family": "novels-by-author",
+    "kind": "same kind, not an answer",
+    "guess": "Colonel Jack",
+    "answer": null,
+    "split": "held-out"
+  },
+  {
+    "prompt": "novels-by-author-q42",
+    "family": "novels-by-author",
+    "kind": "held-back alias",
+    "guess": "HHGTTG",
+    "answer": "q3107329",
+    "split": "tuning"
+  },
+  {
+    "prompt": "novels-by-author-q42",
+    "family": "novels-by-author",
+    "kind": "same kind, not an answer",
+    "guess": "The Man Who Laughs",
+    "answer": null,
+    "split": "tuning"
+  },
+  {
+    "prompt": "novels-by-author-q42511",
+    "family": "novels-by-author",
+    "kind": "same kind, not an answer",
+    "guess": "The Girl with the Golden Eyes",
+    "answer": null,
+    "split": "tuning"
+  },
+  {
+    "prompt": "novels-by-author-q42511",
+    "family": "novels-by-author",
+    "kind": "same kind, not an answer",
+    "guess": "The Shadow-Line",
+    "answer": null,
+    "split": "tuning"
+  },
+  {
+    "prompt": "novels-by-author-q42511",
+    "family": "novels-by-author",
+    "kind": "held-back alias",
+    "guess": "The Show of Things",
+    "answer": "q16932166",
+    "split": "tuning"
+  },
+  {
+    "prompt": "novels-by-author-q42831",
+    "family": "novels-by-author",
+    "kind": "held-back alias",
+    "guess": "Fathers and Children",
+    "answer": "q29424",
+    "split": "tuning"
+  },
+  {
+    "prompt": "novels-by-author-q42831",
+    "family": "novels-by-author",
+    "kind": "same kind, not an answer",
+    "guess": "The Mirage",
+    "answer": null,
+    "split": "tuning"
+  },
+  {
+    "prompt": "novels-by-author-q42831",
+    "family": "novels-by-author",
+    "kind": "same kind, not an answer",
+    "guess": "The Quest of the Absolute",
+    "answer": null,
+    "split": "tuning"
+  },
+  {
+    "prompt": "novels-by-author-q44519",
+    "family": "novels-by-author",
+    "kind": "same kind, not an answer",
+    "guess": "Doctor Sleep",
+    "answer": null,
+    "split": "tuning"
+  },
+  {
+    "prompt": "novels-by-author-q44519",
+    "family": "novels-by-author",
+    "kind": "held-back alias",
+    "guess": "Korkarlen",
+    "answer": "q1193649",
+    "split": "held-out"
+  },
+  {
+    "prompt": "novels-by-author-q44519",
+    "family": "novels-by-author",
+    "kind": "same kind, not an answer",
+    "guess": "La Duchesse de Langeais",
+    "answer": null,
+    "split": "tuning"
+  },
+  {
+    "prompt": "novels-by-author-q45765",
+    "family": "novels-by-author",
+    "kind": "same kind, not an answer",
+    "guess": "It",
+    "answer": null,
+    "split": "tuning"
+  },
+  {
+    "prompt": "novels-by-author-q45765",
+    "family": "novels-by-author",
+    "kind": "held-back alias",
+    "guess": "Son of the Sun",
+    "answer": "q4552364",
+    "split": "tuning"
+  },
+  {
+    "prompt": "novels-by-author-q45765",
+    "family": "novels-by-author",
+    "kind": "same kind, not an answer",
+    "guess": "The Real Life of Sebastian Knight",
+    "answer": null,
+    "split": "held-out"
+  },
+  {
+    "prompt": "novels-by-author-q47152",
+    "family": "novels-by-author",
+    "kind": "same kind, not an answer",
+    "guess": "Bleak House",
+    "answer": null,
+    "split": "tuning"
+  },
+  {
+    "prompt": "novels-by-author-q47152",
+    "family": "novels-by-author",
+    "kind": "held-back alias",
+    "guess": "Last Man",
+    "answer": "q2323961",
+    "split": "tuning"
+  },
+  {
+    "prompt": "novels-by-author-q47152",
+    "family": "novels-by-author",
+    "kind": "same kind, not an answer",
+    "guess": "The Robots of Dawn",
+    "answer": null,
+    "split": "tuning"
+  },
+  {
+    "prompt": "novels-by-author-q4985",
+    "family": "novels-by-author",
+    "kind": "same kind, not an answer",
+    "guess": "Jazz",
+    "answer": null,
+    "split": "tuning"
+  },
+  {
+    "prompt": "novels-by-author-q4985",
+    "family": "novels-by-author",
+    "kind": "held-back alias",
+    "guess": "Pierre",
+    "answer": "q3387840",
+    "split": "held-out"
+  },
+  {
+    "prompt": "novels-by-author-q4985",
+    "family": "novels-by-author",
+    "kind": "same kind, not an answer",
+    "guess": "The Flounder",
+    "answer": null,
+    "split": "held-out"
+  },
+  {
+    "prompt": "novels-by-author-q502",
+    "family": "novels-by-author",
+    "kind": "same kind, not an answer",
+    "guess": "Moby-Dick",
+    "answer": null,
+    "split": "held-out"
+  },
+  {
+    "prompt": "novels-by-author-q502",
+    "family": "novels-by-author",
+    "kind": "same kind, not an answer",
+    "guess": "The Two Towers",
+    "answer": null,
+    "split": "tuning"
+  },
+  {
+    "prompt": "novels-by-author-q504",
+    "family": "novels-by-author",
+    "kind": "held-back alias",
+    "guess": "The Drinking Den",
+    "answer": "q1197590",
+    "split": "held-out"
+  },
+  {
+    "prompt": "novels-by-author-q504",
+    "family": "novels-by-author",
+    "kind": "same kind, not an answer",
+    "guess": "The Return of the King",
+    "answer": null,
+    "split": "tuning"
+  },
+  {
+    "prompt": "novels-by-author-q504",
+    "family": "novels-by-author",
+    "kind": "same kind, not an answer",
+    "guess": "The Ring is Closed",
+    "answer": null,
+    "split": "tuning"
+  },
+  {
+    "prompt": "novels-by-author-q535",
+    "family": "novels-by-author",
+    "kind": "held-back alias",
+    "guess": "Hans of Iceland",
+    "answer": "q2496854",
+    "split": "tuning"
+  },
+  {
+    "prompt": "novels-by-author-q535",
+    "family": "novels-by-author",
+    "kind": "same kind, not an answer",
+    "guess": "The Naked Sun",
+    "answer": null,
+    "split": "held-out"
+  },
+  {
+    "prompt": "novels-by-author-q535",
+    "family": "novels-by-author",
+    "kind": "same kind, not an answer",
+    "guess": "The Purchase of the North Pole",
+    "answer": null,
+    "split": "held-out"
+  },
+  {
+    "prompt": "novels-by-author-q5686",
+    "family": "novels-by-author",
+    "kind": "same kind, not an answer",
+    "guess": "Snow",
+    "answer": null,
+    "split": "held-out"
+  },
+  {
+    "prompt": "novels-by-author-q5686",
+    "family": "novels-by-author",
+    "kind": "same kind, not an answer",
+    "guess": "Sweet Thursday",
+    "answer": null,
+    "split": "tuning"
+  },
+  {
+    "prompt": "novels-by-author-q5686",
+    "family": "novels-by-author",
+    "kind": "held-back alias",
+    "guess": "The Haunted Man",
+    "answer": "q3795070",
+    "split": "tuning"
+  },
+  {
+    "prompt": "novels-by-author-q6538",
+    "family": "novels-by-author",
+    "kind": "same kind, not an answer",
+    "guess": "The Marriages Between Zones Three, Four and Five",
+    "answer": null,
+    "split": "tuning"
+  },
+  {
+    "prompt": "novels-by-author-q6538",
+    "family": "novels-by-author",
+    "kind": "same kind, not an answer",
+    "guess": "The Sound and the Fury",
+    "answer": null,
+    "split": "held-out"
+  },
+  {
+    "prompt": "novels-by-author-q6538",
+    "family": "novels-by-author",
+    "kind": "held-back alias",
+    "guess": "Tin Drum",
+    "answer": "q899334",
+    "split": "tuning"
+  },
+  {
+    "prompt": "novels-by-author-q7176",
+    "family": "novels-by-author",
+    "kind": "same kind, not an answer",
+    "guess": "4.50 from Paddington",
+    "answer": null,
+    "split": "tuning"
+  },
+  {
+    "prompt": "novels-by-author-q7176",
+    "family": "novels-by-author",
+    "kind": "held-back alias",
+    "guess": "Afrah Al Qoba",
+    "answer": "q23307353",
+    "split": "held-out"
+  },
+  {
+    "prompt": "novels-by-author-q7176",
+    "family": "novels-by-author",
+    "kind": "same kind, not an answer",
+    "guess": "Valperga",
+    "answer": null,
+    "split": "tuning"
+  },
+  {
+    "prompt": "novels-by-author-q7197",
+    "family": "novels-by-author",
+    "kind": "same kind, not an answer",
+    "guess": "Blindness",
+    "answer": null,
+    "split": "held-out"
+  },
+  {
+    "prompt": "novels-by-author-q7197",
+    "family": "novels-by-author",
+    "kind": "same kind, not an answer",
+    "guess": "La Femme de trente ans",
+    "answer": null,
+    "split": "tuning"
+  },
+  {
+    "prompt": "novels-by-author-q7197",
+    "family": "novels-by-author",
+    "kind": "held-back alias",
+    "guess": "The Woman Destroyed",
+    "answer": "q3208762",
+    "split": "tuning"
+  },
+  {
+    "prompt": "novels-by-author-q7199",
+    "family": "novels-by-author",
+    "kind": "same kind, not an answer",
+    "guess": "Chhinnamastar Abhishap",
+    "answer": null,
+    "split": "held-out"
+  },
+  {
+    "prompt": "novels-by-author-q7199",
+    "family": "novels-by-author",
+    "kind": "held-back alias",
+    "guess": "Remembrance of Things Past",
+    "answer": "q464928",
+    "split": "held-out"
+  },
+  {
+    "prompt": "novels-by-author-q7199",
+    "family": "novels-by-author",
+    "kind": "same kind, not an answer",
+    "guess": "The Defense",
+    "answer": null,
+    "split": "tuning"
+  },
+  {
+    "prompt": "novels-by-author-q72334",
+    "family": "novels-by-author",
+    "kind": "same kind, not an answer",
+    "guess": "Point Counter Point",
+    "answer": null,
+    "split": "tuning"
+  },
+  {
+    "prompt": "novels-by-author-q72334",
+    "family": "novels-by-author",
+    "kind": "same kind, not an answer",
+    "guess": "The Ladies' Paradise",
+    "answer": null,
+    "split": "tuning"
+  },
+  {
+    "prompt": "novels-by-author-q72334",
+    "family": "novels-by-author",
+    "kind": "held-back alias",
+    "guess": "The Wrath of Children",
+    "answer": "q19824684",
+    "split": "tuning"
+  },
+  {
+    "prompt": "novels-by-author-q7243",
+    "family": "novels-by-author",
+    "kind": "same kind, not an answer",
+    "guess": "L'Œuvre",
+    "answer": null,
+    "split": "held-out"
+  },
+  {
+    "prompt": "novels-by-author-q7243",
+    "family": "novels-by-author",
+    "kind": "same kind, not an answer",
+    "guess": "Splendeurs et misères des courtisanes",
+    "answer": null,
+    "split": "tuning"
+  },
+  {
+    "prompt": "novels-by-author-q7243",
+    "family": "novels-by-author",
+    "kind": "held-back alias",
+    "guess": "The Awakening",
+    "answer": "q146866",
+    "split": "tuning"
+  },
+  {
+    "prompt": "novels-by-author-q7245",
+    "family": "novels-by-author",
+    "kind": "held-back alias",
+    "guess": "Puddn'head Wilson",
+    "answer": "q1776855",
+    "split": "tuning"
+  },
+  {
+    "prompt": "novels-by-author-q7245",
+    "family": "novels-by-author",
+    "kind": "same kind, not an answer",
+    "guess": "The Bluest Eye",
+    "answer": null,
+    "split": "held-out"
+  },
+  {
+    "prompt": "novels-by-author-q7245",
+    "family": "novels-by-author",
+    "kind": "same kind, not an answer",
+    "guess": "Wayfarers",
+    "answer": null,
+    "split": "held-out"
+  },
+  {
+    "prompt": "novels-by-author-q79025",
+    "family": "novels-by-author",
+    "kind": "same kind, not an answer",
+    "guess": "Orlando: A Biography",
+    "answer": null,
+    "split": "tuning"
+  },
+  {
+    "prompt": "novels-by-author-q79025",
+    "family": "novels-by-author",
+    "kind": "same kind, not an answer",
+    "guess": "Père Goriot",
+    "answer": null,
+    "split": "tuning"
+  },
+  {
+    "prompt": "novels-by-author-q79025",
+    "family": "novels-by-author",
+    "kind": "held-back alias",
+    "guess": "Talisman",
+    "answer": "q952340",
+    "split": "tuning"
+  },
+  {
+    "prompt": "novels-by-author-q80900",
+    "family": "novels-by-author",
+    "kind": "held-back alias",
+    "guess": "East Wind, West Wind",
+    "answer": "q5329692",
+    "split": "tuning"
+  },
+  {
+    "prompt": "novels-by-author-q80900",
+    "family": "novels-by-author",
+    "kind": "same kind, not an answer",
+    "guess": "Kidnapped",
+    "answer": null,
+    "split": "tuning"
+  },
+  {
+    "prompt": "novels-by-author-q80900",
+    "family": "novels-by-author",
+    "kind": "same kind, not an answer",
+    "guess": "Soldiers' Pay",
+    "answer": null,
+    "split": "tuning"
+  },
+  {
+    "prompt": "novels-by-author-q81447",
+    "family": "novels-by-author",
+    "kind": "held-back alias",
+    "guess": "After Many a Summer Dies the Swan",
+    "answer": "q3187145",
+    "split": "tuning"
+  },
+  {
+    "prompt": "novels-by-author-q81447",
+    "family": "novels-by-author",
+    "kind": "same kind, not an answer",
+    "guess": "The Fortune of the Rougons",
+    "answer": null,
+    "split": "held-out"
+  },
+  {
+    "prompt": "novels-by-author-q81447",
+    "family": "novels-by-author",
+    "kind": "same kind, not an answer",
+    "guess": "The Gospel According to Jesus Christ",
+    "answer": null,
+    "split": "held-out"
+  },
+  {
+    "prompt": "novels-by-author-q82006",
+    "family": "novels-by-author",
+    "kind": "same kind, not an answer",
+    "guess": "Lolita",
+    "answer": null,
+    "split": "held-out"
+  },
+  {
+    "prompt": "novels-by-author-q82006",
+    "family": "novels-by-author",
+    "kind": "held-back alias",
+    "guess": "Sybil, Or the Two Nations",
+    "answer": "q3506752",
+    "split": "tuning"
+  },
+  {
+    "prompt": "novels-by-author-q82006",
+    "family": "novels-by-author",
+    "kind": "same kind, not an answer",
+    "guess": "The Black Arrow: A Tale of the Two Roses",
+    "answer": null,
+    "split": "tuning"
+  },
+  {
+    "prompt": "novels-by-author-q82925",
+    "family": "novels-by-author",
+    "kind": "same kind, not an answer",
+    "guess": "Oliver Twist",
+    "answer": null,
+    "split": "held-out"
+  },
+  {
+    "prompt": "novels-by-author-q82925",
+    "family": "novels-by-author",
+    "kind": "held-back alias",
+    "guess": "The Nigger of the Narcissus",
+    "answer": "q478537",
+    "split": "tuning"
+  },
+  {
+    "prompt": "novels-by-author-q82925",
+    "family": "novels-by-author",
+    "kind": "same kind, not an answer",
+    "guess": "The Red Pony",
+    "answer": null,
+    "split": "tuning"
+  },
+  {
+    "prompt": "novels-by-author-q8873",
+    "family": "novels-by-author",
+    "kind": "same kind, not an answer",
+    "guess": "César Birotteau",
+    "answer": null,
+    "split": "tuning"
+  },
+  {
+    "prompt": "novels-by-author-q8873",
+    "family": "novels-by-author",
+    "kind": "same kind, not an answer",
+    "guess": "East of Eden",
+    "answer": null,
+    "split": "tuning"
+  },
+  {
+    "prompt": "novels-by-author-q892",
+    "family": "novels-by-author",
+    "kind": "held-back alias",
+    "guess": "Book I: The Ring Sets Out",
+    "answer": "q133892392",
+    "split": "held-out"
+  },
+  {
+    "prompt": "novels-by-author-q892",
+    "family": "novels-by-author",
+    "kind": "same kind, not an answer",
+    "guess": "Pet Sematary",
+    "answer": null,
+    "split": "tuning"
+  },
+  {
+    "prompt": "novels-by-author-q892",
+    "family": "novels-by-author",
+    "kind": "same kind, not an answer",
+    "guess": "Vivian Grey",
+    "answer": null,
+    "split": "tuning"
+  },
+  {
+    "prompt": "novels-by-author-q9204",
+    "family": "novels-by-author",
+    "kind": "held-back alias",
+    "guess": "Last Battle",
+    "answer": "q289130",
+    "split": "tuning"
+  },
+  {
+    "prompt": "novels-by-author-q9204",
+    "family": "novels-by-author",
+    "kind": "same kind, not an answer",
+    "guess": "Requiem for a Nun",
+    "answer": null,
+    "split": "tuning"
+  },
+  {
+    "prompt": "novels-by-author-q9204",
+    "family": "novels-by-author",
+    "kind": "same kind, not an answer",
+    "guess": "The Wonderful Visit",
+    "answer": null,
+    "split": "tuning"
+  },
+  {
+    "prompt": "novels-by-author-q9711",
+    "family": "novels-by-author",
+    "kind": "same kind, not an answer",
+    "guess": "East Wind: West Wind",
+    "answer": null,
+    "split": "tuning"
+  },
+  {
+    "prompt": "novels-by-author-q9711",
+    "family": "novels-by-author",
+    "kind": "held-back alias",
+    "guess": "Le Père Goriot",
+    "answer": "q240617",
+    "split": "tuning"
+  },
+  {
+    "prompt": "novels-by-author-q9711",
+    "family": "novels-by-author",
+    "kind": "same kind, not an answer",
+    "guess": "Sonar Kella",
+    "answer": null,
+    "split": "tuning"
+  },
+  {
+    "prompt": "novels-by-author-q991",
+    "family": "novels-by-author",
+    "kind": "same kind, not an answer",
+    "guess": "The Gods Themselves",
+    "answer": null,
+    "split": "tuning"
+  },
+  {
+    "prompt": "novels-by-author-q991",
+    "family": "novels-by-author",
+    "kind": "held-back alias",
+    "guess": "The Insulted and the Injured",
+    "answer": "q1130546",
+    "split": "tuning"
+  },
+  {
+    "prompt": "novels-by-author-q991",
+    "family": "novels-by-author",
+    "kind": "same kind, not an answer",
+    "guess": "The Restaurant at the End of the Universe",
+    "answer": null,
+    "split": "held-out"
+  }
+]

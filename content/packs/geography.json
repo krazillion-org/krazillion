@@ -1,0 +1,4853 @@
+{
+  "id": "geography",
+  "version": 1,
+  "name": "Geography",
+  "prompts": [
+    {
+      "id": "countries-bordering-q1016",
+      "text": "Name a country that shares a land border with Libya",
+      "source": "https://www.wikidata.org/wiki/Q1016 (Wikidata, CC0; aliases from English Wikipedia redirects, CC BY-SA; as of 2026-12-01)",
+      "topic": "geography",
+      "family": "countries-bordering",
+      "answers": [
+        {
+          "id": "q79",
+          "name": "Egypt",
+          "aliases": [
+            "Arab Rep. Egypt",
+            "Arab Republic of Egypt",
+            "Misr",
+            "Rep. Egypt",
+            "Republic of Egypt",
+            "جمهورية مصر العربية"
+          ],
+          "description": "country in Northeast Africa and Southwest Asia",
+          "popularity": 392,
+          "tier": "plankton"
+        },
+        {
+          "id": "q262",
+          "name": "Algeria",
+          "aliases": [
+            "Al-Jumhuriyah al-Jaza'iriyah",
+            "Djazaïr",
+            "Dzayer",
+            "People's Democratic Republic of Algeria",
+            "People's Republic of Algeria",
+            "Republic of Algeria"
+          ],
+          "description": "country in North Africa",
+          "popularity": 374,
+          "tier": "plankton"
+        },
+        {
+          "id": "q1049",
+          "name": "Sudan",
+          "aliases": [
+            "North Sudan",
+            "Republic of Sudan",
+            "Republic of the Sudan",
+            "Soudan",
+            "Sudanese Republic",
+            "al-Sudan",
+            "as-Sudan",
+            "as-Sūdān"
+          ],
+          "description": "country in Northeast Africa",
+          "popularity": 335,
+          "tier": "plankton"
+        },
+        {
+          "id": "q948",
+          "name": "Tunisia",
+          "aliases": [
+            "Republic of Tunisia",
+            "Tunesia",
+            "Tunisian Republic"
+          ],
+          "description": "country in North Africa",
+          "popularity": 329,
+          "tier": "schooler"
+        },
+        {
+          "id": "q657",
+          "name": "Chad",
+          "aliases": [
+            "Chad Republic",
+            "Dead heart of Africa",
+            "Republic of Chad"
+          ],
+          "description": "sovereign state in central Africa",
+          "popularity": 319,
+          "tier": "schooler"
+        },
+        {
+          "id": "q1032",
+          "name": "Niger",
+          "aliases": [
+            "Republic Niger",
+            "Republic of Niger",
+            "Republic of the Niger",
+            "The Niger"
+          ],
+          "description": "sovereign state in western Africa",
+          "popularity": 302,
+          "tier": "rare"
+        }
+      ]
+    },
+    {
+      "id": "countries-bordering-q1033",
+      "text": "Name a country that shares a land border with Nigeria",
+      "source": "https://www.wikidata.org/wiki/Q1033 (Wikidata, CC0; aliases from English Wikipedia redirects, CC BY-SA; as of 2026-12-01)",
+      "topic": "geography",
+      "family": "countries-bordering",
+      "answers": [
+        {
+          "id": "q657",
+          "name": "Chad",
+          "aliases": [
+            "Chad Republic",
+            "Dead heart of Africa",
+            "Republic of Chad"
+          ],
+          "description": "sovereign state in central Africa",
+          "popularity": 319,
+          "tier": "plankton"
+        },
+        {
+          "id": "q1009",
+          "name": "Cameroon",
+          "aliases": [
+            "Republic of Cameroon"
+          ],
+          "description": "sovereign state in West-Central Africa",
+          "popularity": 314,
+          "tier": "plankton"
+        },
+        {
+          "id": "q962",
+          "name": "Benin",
+          "aliases": [
+            "Bénin",
+            "Dahomey",
+            "Republic of Benin"
+          ],
+          "description": "sovereign state in West Africa",
+          "popularity": 308,
+          "tier": "schooler"
+        },
+        {
+          "id": "q1032",
+          "name": "Niger",
+          "aliases": [
+            "Republic Niger",
+            "Republic of the Niger",
+            "The Niger"
+          ],
+          "description": "sovereign state in western Africa",
+          "popularity": 302,
+          "tier": "rare"
+        }
+      ]
+    },
+    {
+      "id": "countries-bordering-q1049",
+      "text": "Name a country that shares a land border with Sudan",
+      "source": "https://www.wikidata.org/wiki/Q1049 (Wikidata, CC0; aliases from English Wikipedia redirects, CC BY-SA; as of 2026-12-01)",
+      "topic": "geography",
+      "family": "countries-bordering",
+      "answers": [
+        {
+          "id": "q79",
+          "name": "Egypt",
+          "aliases": [
+            "Arab Republic of Egypt",
+            "Misr",
+            "Rep. Egypt",
+            "Republic of Egypt",
+            "جمهورية مصر العربية"
+          ],
+          "description": "country in Northeast Africa and Southwest Asia",
+          "popularity": 392,
+          "tier": "plankton"
+        },
+        {
+          "id": "q115",
+          "name": "Ethiopia",
+          "aliases": [
+            "AEthiopia",
+            "Federal Democratic Republic of Ethiopia",
+            "Ityoṗṗya",
+            "Republic of Ethiopia",
+            "Ītyōṗṗyā",
+            "የኢትዮጵያ ፌዴራላዊ ዴሞክራሲያዊ ሪፐብሊክ"
+          ],
+          "description": "country in the Horn of Africa",
+          "popularity": 348,
+          "tier": "plankton"
+        },
+        {
+          "id": "q1016",
+          "name": "Libya",
+          "aliases": [
+            "Libyan Republic",
+            "State of Libya"
+          ],
+          "description": "sovereign state in North Africa",
+          "popularity": 334,
+          "tier": "plankton"
+        },
+        {
+          "id": "q657",
+          "name": "Chad",
+          "aliases": [
+            "Chad Republic",
+            "Dead heart of Africa",
+            "Republic of Chad"
+          ],
+          "description": "sovereign state in central Africa",
+          "popularity": 319,
+          "tier": "schooler"
+        },
+        {
+          "id": "q986",
+          "name": "Eritrea",
+          "aliases": [
+            "Ertrā",
+            "Erythree",
+            "Erythrée",
+            "Iritriyā",
+            "State of Eritrea"
+          ],
+          "description": "country in the Horn of Africa",
+          "popularity": 309,
+          "tier": "schooler"
+        },
+        {
+          "id": "q929",
+          "name": "Central African Republic",
+          "aliases": [
+            "CAR",
+            "Central Africa",
+            "Republique centrafricaine",
+            "République Centrafricaine",
+            "The Central African Republic"
+          ],
+          "description": "country in Central Africa",
+          "popularity": 302,
+          "tier": "rare"
+        },
+        {
+          "id": "q958",
+          "name": "South Sudan",
+          "aliases": [
+            "Republic of South Sudan",
+            "S Sudan",
+            "S. Sudan",
+            "Southern Sudan",
+            "The Republic of South Sudan"
+          ],
+          "description": "country in East Africa",
+          "popularity": 283,
+          "tier": "rare"
+        }
+      ]
+    },
+    {
+      "id": "countries-bordering-q114",
+      "text": "Name a country that shares a land border with Kenya",
+      "source": "https://www.wikidata.org/wiki/Q114 (Wikidata, CC0; aliases from English Wikipedia redirects, CC BY-SA; as of 2026-12-01)",
+      "topic": "geography",
+      "family": "countries-bordering",
+      "answers": [
+        {
+          "id": "q115",
+          "name": "Ethiopia",
+          "aliases": [
+            "AEthiopia",
+            "Federal Democratic Republic of Ethiopia",
+            "Ityoṗṗya",
+            "Republic of Ethiopia",
+            "Ītyōṗṗyā",
+            "የኢትዮጵያ ፌዴራላዊ ዴሞክራሲያዊ ሪፐብሊክ"
+          ],
+          "description": "country in the Horn of Africa",
+          "popularity": 348,
+          "tier": "plankton"
+        },
+        {
+          "id": "q1049",
+          "name": "Sudan",
+          "aliases": [
+            "North Sudan",
+            "Republic of Sudan",
+            "Republic of the Sudan",
+            "Soudan",
+            "Sudanese Republic",
+            "al-Sudan",
+            "as-Sudan",
+            "as-Sūdān",
+            "the Sudan"
+          ],
+          "description": "country in Northeast Africa",
+          "popularity": 335,
+          "tier": "plankton"
+        },
+        {
+          "id": "q1045",
+          "name": "Somalia",
+          "aliases": [
+            "Federal Republic of Somalia"
+          ],
+          "description": "sovereign state in Africa",
+          "popularity": 326,
+          "tier": "plankton"
+        },
+        {
+          "id": "q924",
+          "name": "Tanzania",
+          "aliases": [
+            "Tanzania, United Republic of",
+            "United Republic of Tanganyika and Zanzibar",
+            "United Republic of Tanzania"
+          ],
+          "description": "country in East Africa",
+          "popularity": 321,
+          "tier": "schooler"
+        },
+        {
+          "id": "q1036",
+          "name": "Uganda",
+          "aliases": [
+            "+256",
+            "Ouganda",
+            "Pearl of Africa",
+            "Republic of Uganda",
+            "The Republic of Uganda",
+            "Ugandah"
+          ],
+          "description": "country in East Africa",
+          "popularity": 312,
+          "tier": "schooler"
+        },
+        {
+          "id": "q958",
+          "name": "South Sudan",
+          "aliases": [
+            "Republic of South Sudan",
+            "S Sudan",
+            "S. Sudan",
+            "Southern Sudan",
+            "The Republic of South Sudan"
+          ],
+          "description": "country in East Africa",
+          "popularity": 283,
+          "tier": "rare"
+        }
+      ]
+    },
+    {
+      "id": "countries-bordering-q115",
+      "text": "Name a country that shares a land border with Ethiopia",
+      "source": "https://www.wikidata.org/wiki/Q115 (Wikidata, CC0; aliases from English Wikipedia redirects, CC BY-SA; as of 2026-12-01)",
+      "topic": "geography",
+      "family": "countries-bordering",
+      "answers": [
+        {
+          "id": "q114",
+          "name": "Kenya",
+          "aliases": [
+            "Republic of Kenya"
+          ],
+          "description": "country in Eastern Africa",
+          "popularity": 338,
+          "tier": "plankton"
+        },
+        {
+          "id": "q1049",
+          "name": "Sudan",
+          "aliases": [
+            "Republic of Sudan",
+            "Republic of the Sudan",
+            "Soudan",
+            "Sudanese Republic",
+            "al-Sudan",
+            "as-Sudan",
+            "as-Sūdān",
+            "the Sudan"
+          ],
+          "description": "country in Northeast Africa",
+          "popularity": 335,
+          "tier": "plankton"
+        },
+        {
+          "id": "q1045",
+          "name": "Somalia",
+          "aliases": [
+            "Federal Republic of Somalia"
+          ],
+          "description": "sovereign state in Africa",
+          "popularity": 326,
+          "tier": "plankton"
+        },
+        {
+          "id": "q986",
+          "name": "Eritrea",
+          "aliases": [
+            "Ertrā",
+            "Erythree",
+            "Erythrée",
+            "Iritriyā",
+            "State of Eritrea"
+          ],
+          "description": "country in the Horn of Africa",
+          "popularity": 309,
+          "tier": "schooler"
+        },
+        {
+          "id": "q977",
+          "name": "Djibouti",
+          "aliases": [
+            "Coat of arms of Djibouti",
+            "Gabuuti",
+            "Jabuuti",
+            "Jībūtī",
+            "Republic of Djibouti"
+          ],
+          "description": "sovereign state in Africa",
+          "popularity": 300,
+          "tier": "schooler"
+        },
+        {
+          "id": "q958",
+          "name": "South Sudan",
+          "aliases": [
+            "Republic of South Sudan",
+            "S Sudan",
+            "S. Sudan",
+            "Southern Sudan",
+            "The Republic of South Sudan"
+          ],
+          "description": "country in East Africa",
+          "popularity": 283,
+          "tier": "rare"
+        }
+      ]
+    },
+    {
+      "id": "countries-bordering-q142",
+      "text": "Name a country that shares a land border with France",
+      "source": "https://www.wikidata.org/wiki/Q142 (Wikidata, CC0; aliases from English Wikipedia redirects, CC BY-SA; as of 2026-12-01)",
+      "topic": "geography",
+      "family": "countries-bordering",
+      "answers": [
+        {
+          "id": "q38",
+          "name": "Italy",
+          "aliases": [
+            "Italia",
+            "Italian Republic",
+            "Republic of Italy"
+          ],
+          "description": "country in southern Europe",
+          "popularity": 409,
+          "tier": "plankton"
+        },
+        {
+          "id": "q183",
+          "name": "Germany",
+          "aliases": [
+            "Bundesrepublik Deutschland",
+            "Federal Republic of Germany"
+          ],
+          "description": "country in Central Europe",
+          "popularity": 405,
+          "tier": "plankton"
+        },
+        {
+          "id": "q29",
+          "name": "Spain",
+          "aliases": [
+            "Espana",
+            "Kingdom of Spain",
+            "Reino de Espana",
+            "Reino de España"
+          ],
+          "description": "country in southwestern Europe",
+          "popularity": 397,
+          "tier": "plankton"
+        },
+        {
+          "id": "q39",
+          "name": "Switzerland",
+          "aliases": [
+            "Confederation Suisse",
+            "Confederazione Svizzera",
+            "Confoederatio Helvetica",
+            "Schweizerische Eidgenossenschaft",
+            "Swiss",
+            "Swiss Confederation",
+            "The Swiss Confederation"
+          ],
+          "description": "country in Central Europe",
+          "popularity": 387,
+          "tier": "plankton"
+        },
+        {
+          "id": "q31",
+          "name": "Belgium",
+          "aliases": [
+            "Belgie",
+            "Cockpit of Europe",
+            "Kingdom of the Belgians",
+            "Koenigreich Belgien",
+            "Konigreich Belgien",
+            "Koninkrijk Belgie",
+            "Koninkrijk België",
+            "Königreich Belgien",
+            "Royaume de Belgique"
+          ],
+          "description": "country in western Europe",
+          "popularity": 385,
+          "tier": "schooler"
+        },
+        {
+          "id": "q32",
+          "name": "Luxembourg",
+          "aliases": [
+            "Country Luxembourg",
+            "Grand Duchy of Luxembourg",
+            "Grand Duchy of Luxemburg",
+            "Grand-Duchy of Luxembourg",
+            "Grossherzogtum Luxemburg",
+            "Letzebuerg",
+            "Luxemburg",
+            "State of Luxembourg"
+          ],
+          "description": "country in Western Europe",
+          "popularity": 335,
+          "tier": "schooler"
+        },
+        {
+          "id": "q228",
+          "name": "Andorra",
+          "aliases": [
+            "Principality of Andorra",
+            "Principality of the Valleys of Andorra",
+            "Principat d'Andorra",
+            "Principaute d'Andorre",
+            "The Principality of Andorra",
+            "Valles de Andorra"
+          ],
+          "description": "sovereign microstate between France and Spain, in Western Europe",
+          "popularity": 333,
+          "tier": "rare"
+        },
+        {
+          "id": "q235",
+          "name": "Monaco",
+          "aliases": [
+            "Fort-Hercule",
+            "France-Monaco border",
+            "Munegu",
+            "Mùnegu",
+            "Princedom of Monaco",
+            "Principality and Diocese of Monaco",
+            "Principality of Monaco",
+            "Principato di Monaco",
+            "Principatu de Mu̍negu",
+            "Principauté de Monaco",
+            "Prinçipatu de Mùnegu"
+          ],
+          "description": "microstate in Western Europe",
+          "popularity": 322,
+          "tier": "rare"
+        }
+      ]
+    },
+    {
+      "id": "countries-bordering-q148",
+      "text": "Name a country that shares a land border with China",
+      "source": "https://www.wikidata.org/wiki/Q148 (Wikidata, CC0; aliases from English Wikipedia redirects, CC BY-SA; as of 2026-12-01)",
+      "topic": "geography",
+      "family": "countries-bordering",
+      "answers": [
+        {
+          "id": "q159",
+          "name": "Russia",
+          "aliases": [
+            "Rossiyskaya Federatsiya",
+            "Russian Federation",
+            "The Russian Federation",
+            "Росси́йская Федера́ция"
+          ],
+          "description": "country in Eastern Europe and Northern Asia, the largest in the world by area",
+          "popularity": 421,
+          "tier": "plankton"
+        },
+        {
+          "id": "q668",
+          "name": "India",
+          "aliases": [
+            "Al Hind",
+            "Bharat",
+            "Bharat Ganarajya",
+            "Bharat country",
+            "Bharata",
+            "Bharatvarsh",
+            "Bhārat",
+            "Hindoostan",
+            "Hindustan",
+            "Indostan",
+            "Republic of India",
+            "Tenjiku",
+            "Tianzhu",
+            "印度共和国",
+            "印度共和國"
+          ],
+          "description": "country in South Asia",
+          "popularity": 404,
+          "tier": "plankton"
+        },
+        {
+          "id": "q881",
+          "name": "Vietnam",
+          "aliases": [
+            "Cong Hoa Xa Hoi Chu Nghia Viet Nam",
+            "Cộng hòa Xã hội chủ nghĩa Việt Nam",
+            "Socialist Republic of Viet Nam",
+            "Socialist Republic of Vietnam",
+            "Viet Nam",
+            "Viêtnam",
+            "Việt Nam",
+            "Việtnam",
+            "Độc lập - tự do - hạnh phúc",
+            "Độc lập, tự do, hạnh phúc",
+            "越南社会主义共和国",
+            "越南社會主義共和國"
+          ],
+          "description": "country in Southeast Asia",
+          "popularity": 370,
+          "tier": "plankton"
+        },
+        {
+          "id": "q889",
+          "name": "Afghanistan",
+          "aliases": [
+            "Affghanistan",
+            "Affghanisthan",
+            "Affghaunistan",
+            "Afghania",
+            "Afghaunistan",
+            "Afghaunistaun",
+            "Islamic Emirate of Afghanistan",
+            "New Afghanistan",
+            "Taliban Afghanistan",
+            "Talibani Afghanistan"
+          ],
+          "description": "country in Central and South Asia",
+          "popularity": 364,
+          "tier": "plankton"
+        },
+        {
+          "id": "q843",
+          "name": "Pakistan",
+          "aliases": [
+            "Hồi Quốc",
+            "Islamic Republic of Pakistan",
+            "Republic of Pakistan",
+            "Tây Hồi",
+            "اسلامی جمہوریہ پاکستان"
+          ],
+          "description": "sovereign state in South Asia",
+          "popularity": 357,
+          "tier": "plankton"
+        },
+        {
+          "id": "q232",
+          "name": "Kazakhstan",
+          "aliases": [
+            "Qazaqstan",
+            "Republic of Kazakhstan",
+            "Republic of Qazaqstan"
+          ],
+          "description": "sovereign state in Eastern Europe and Central Asia",
+          "popularity": 350,
+          "tier": "plankton"
+        },
+        {
+          "id": "q837",
+          "name": "Nepal",
+          "aliases": [
+            "Bal-bo",
+            "Bal-po'i yul",
+            "Bal-yul",
+            "Balbo",
+            "Balpo",
+            "Balpo-yul",
+            "Democratic Republic of Nepal",
+            "Federal Democratic Republic of Nepal",
+            "Federal Republic of Nepal",
+            "Naipala",
+            "Naipál",
+            "Naipála",
+            "Ne-pel",
+            "Necbal",
+            "Nehpal",
+            "Nei-pal",
+            "Nekbal",
+            "Nekpal",
+            "Nepala",
+            "Nepall",
+            "Nepaul",
+            "Nepál",
+            "Nercerri",
+            "Ni-po-lo",
+            "Ni-po-louo",
+            "Niepal",
+            "Nipal",
+            "Népaal",
+            "Népál",
+            "Pa-eul-pou",
+            "Pa-le-pou",
+            "Pa-lo-pou",
+            "Pai-pou",
+            "Palpa",
+            "Palpou",
+            "Paï-pou",
+            "Republic of Nepal"
+          ],
+          "description": "country in South Asia",
+          "popularity": 325,
+          "tier": "schooler"
+        },
+        {
+          "id": "q711",
+          "name": "Mongolia",
+          "aliases": [
+            "Mongol State",
+            "Republic of Mongolia",
+            "State of Mongolia"
+          ],
+          "description": "country in East Asia",
+          "popularity": 323,
+          "tier": "schooler"
+        },
+        {
+          "id": "q813",
+          "name": "Kyrgyzstan",
+          "aliases": [
+            "Kyrgyz Republic",
+            "Republic of Kyrgyzstan"
+          ],
+          "description": "sovereign state in Central Asia",
+          "popularity": 321,
+          "tier": "schooler"
+        },
+        {
+          "id": "q819",
+          "name": "Laos",
+          "aliases": [
+            "LPDR",
+            "Lao PDR",
+            "Lao People's Democratic Republic"
+          ],
+          "description": "country in Southeast Asia",
+          "popularity": 318,
+          "tier": "schooler"
+        },
+        {
+          "id": "q836",
+          "name": "Myanmar",
+          "aliases": [
+            "Birma",
+            "Birmania",
+            "Burma",
+            "Burma/Myanmar",
+            "Myanmar/Burma",
+            "Republic of Myanmar",
+            "Republic of the Union of Myanmar",
+            "Union of Burma"
+          ],
+          "description": "country in Southeast Asia",
+          "popularity": 318,
+          "tier": "schooler"
+        },
+        {
+          "id": "q423",
+          "name": "North Korea",
+          "aliases": [
+            "Choson Minjujuui Inmin Konghwaguk",
+            "DPR Korea",
+            "DPRK",
+            "Democratic People's Republic of Korea",
+            "N. Korea",
+            "Pukchoson",
+            "The DPRK",
+            "The Democratic People’s Republic of Korea"
+          ],
+          "description": "sovereign state in East Asia",
+          "popularity": 314,
+          "tier": "rare"
+        },
+        {
+          "id": "q863",
+          "name": "Tajikistan",
+          "aliases": [
+            "Republic of Tajikistan",
+            "Tadzikistan"
+          ],
+          "description": "sovereign state in Central Asia",
+          "popularity": 308,
+          "tier": "rare"
+        },
+        {
+          "id": "q917",
+          "name": "Bhutan",
+          "aliases": [
+            "Kingdom of Bhutan"
+          ],
+          "description": "sovereign state in South Asia",
+          "popularity": 306,
+          "tier": "deep-cut"
+        }
+      ]
+    },
+    {
+      "id": "countries-bordering-q155",
+      "text": "Name a country that shares a land border with Brazil",
+      "source": "https://www.wikidata.org/wiki/Q155 (Wikidata, CC0; aliases from English Wikipedia redirects, CC BY-SA; as of 2026-12-01)",
+      "topic": "geography",
+      "family": "countries-bordering",
+      "answers": [
+        {
+          "id": "q142",
+          "name": "France",
+          "aliases": [
+            "Francia",
+            "Frankrich",
+            "Franzoesische Republik",
+            "Franzosische Republik",
+            "French Republic",
+            "Republic of france",
+            "Republik Frans",
+            "Republique francaise",
+            "République française"
+          ],
+          "description": "country in Western Europe and other continents (through its overseas territories in America, Africa and Oceania)",
+          "popularity": 428,
+          "tier": "plankton"
+        },
+        {
+          "id": "q414",
+          "name": "Argentina",
+          "aliases": [
+            "Airgintin",
+            "Argentine Republic",
+            "Argentinie",
+            "Nacion Argentina",
+            "Republic of Argentina",
+            "Republica Argentina",
+            "República Argentina"
+          ],
+          "description": "country in South America",
+          "popularity": 372,
+          "tier": "plankton"
+        },
+        {
+          "id": "q739",
+          "name": "Colombia",
+          "aliases": [
+            "Colombiá",
+            "Republic of Colombia",
+            "The Republic of Colombia"
+          ],
+          "description": "country in South America",
+          "popularity": 367,
+          "tier": "plankton"
+        },
+        {
+          "id": "q717",
+          "name": "Venezuela",
+          "aliases": [
+            "BR Venezuela",
+            "Bolivarian Republic of Venezuela",
+            "Vzla"
+          ],
+          "description": "country in South America",
+          "popularity": 347,
+          "tier": "plankton"
+        },
+        {
+          "id": "q419",
+          "name": "Peru",
+          "aliases": [
+            "El Perú",
+            "Perù",
+            "Perú",
+            "Pérou",
+            "Republic of Peru",
+            "Republica del Peru",
+            "República del Perú"
+          ],
+          "description": "sovereign state in South America",
+          "popularity": 333,
+          "tier": "schooler"
+        },
+        {
+          "id": "q77",
+          "name": "Uruguay",
+          "aliases": [
+            "Eastern Republic of Uruguay",
+            "Oriental Republic of Uruguay",
+            "Republic of Uruguay"
+          ],
+          "description": "sovereign state in South America",
+          "popularity": 325,
+          "tier": "schooler"
+        },
+        {
+          "id": "q750",
+          "name": "Bolivia",
+          "aliases": [
+            "Plurinational State of Bolivia",
+            "Republic of Bolivia",
+            "The Plurinational State of Bolivia",
+            "Volívia"
+          ],
+          "description": "sovereign state in South America",
+          "popularity": 314,
+          "tier": "schooler"
+        },
+        {
+          "id": "q733",
+          "name": "Paraguay",
+          "aliases": [
+            "Heart of South America",
+            "Republic of Paraguay"
+          ],
+          "description": "sovereign state in South America",
+          "popularity": 312,
+          "tier": "rare"
+        },
+        {
+          "id": "q730",
+          "name": "Suriname",
+          "aliases": [
+            "Dutch Guiana",
+            "Republic of Surinam",
+            "Republic of Suriname",
+            "Surinam",
+            "Surrinam"
+          ],
+          "description": "country in South America",
+          "popularity": 288,
+          "tier": "rare"
+        },
+        {
+          "id": "q734",
+          "name": "Guyana",
+          "aliases": [
+            "Co-operative Republic of Guyana",
+            "Cooperative Republic of Guyana",
+            "Republic of Guyana"
+          ],
+          "description": "country in South America",
+          "popularity": 287,
+          "tier": "deep-cut"
+        }
+      ]
+    },
+    {
+      "id": "countries-bordering-q159",
+      "text": "Name a country that shares a land border with Russia",
+      "source": "https://www.wikidata.org/wiki/Q159 (Wikidata, CC0; aliases from English Wikipedia redirects, CC BY-SA; as of 2026-12-01)",
+      "topic": "geography",
+      "family": "countries-bordering",
+      "answers": [
+        {
+          "id": "q33",
+          "name": "Finland",
+          "aliases": [
+            "Finnia",
+            "Land of Thousand Lakes",
+            "Republic of Finland",
+            "Republiken Finland",
+            "Suomen tasavalta",
+            "Suomi"
+          ],
+          "description": "country in Northern Europe",
+          "popularity": 403,
+          "tier": "plankton"
+        },
+        {
+          "id": "q148",
+          "name": "People's Republic of China",
+          "aliases": [
+            "China",
+            "China PR",
+            "China, The People's Republic",
+            "Communist China",
+            "P. R. China",
+            "P.R. China",
+            "P.R.C.",
+            "PR China",
+            "PRC",
+            "PRoC",
+            "Peoples Republic of China",
+            "Peoples' Republic of China",
+            "People’s Republic of China",
+            "Red China",
+            "Zhong Guo",
+            "Zhongguo",
+            "Zhonghua Renmin Gongheguo",
+            "Zhonghuá rénmín gònghéguó",
+            "the People's Republic of China"
+          ],
+          "description": "country in East Asia",
+          "popularity": 401,
+          "tier": "plankton"
+        },
+        {
+          "id": "q20",
+          "name": "Norway",
+          "aliases": [
+            "Kingdom of Norway",
+            "Norge",
+            "Norwegian Realm"
+          ],
+          "description": "country in Northern Europe",
+          "popularity": 394,
+          "tier": "plankton"
+        },
+        {
+          "id": "q36",
+          "name": "Poland",
+          "aliases": [
+            "Polonia",
+            "Republic of Poland",
+            "Rzeczpospolita Polska"
+          ],
+          "description": "country in Central Europe",
+          "popularity": 391,
+          "tier": "plankton"
+        },
+        {
+          "id": "q212",
+          "name": "Ukraine",
+          "aliases": [
+            "Ucrania",
+            "Ukr.",
+            "Ukra'jina",
+            "Ukraina",
+            "Ukrainia",
+            "Ukraïna",
+            "Ukraïne",
+            "🇺🇦"
+          ],
+          "description": "country in Eastern Europe",
+          "popularity": 390,
+          "tier": "plankton"
+        },
+        {
+          "id": "q227",
+          "name": "Azerbaijan",
+          "aliases": [
+            "Azerbaidzan",
+            "Azərbaycan",
+            "Azərbaycan Respublikası",
+            "North Azerbaijan",
+            "Republic of Azerbaijan"
+          ],
+          "description": "country in the Caucasus in Eastern Europe and Western Asia",
+          "popularity": 364,
+          "tier": "plankton"
+        },
+        {
+          "id": "q184",
+          "name": "Belarus",
+          "aliases": [
+            "Belorussia",
+            "Bielarus",
+            "Bielaruś",
+            "Bielorussia",
+            "Byelarossia",
+            "Byeloruss",
+            "Byelorussia",
+            "Republic of Belarus",
+            "Respublika Belarus'",
+            "Respublika Bielaruś",
+            "White Russia",
+            "White Ruthenia",
+            "Республика Беларусь",
+            "Рэспубліка Беларусь"
+          ],
+          "description": "country in Eastern Europe",
+          "popularity": 360,
+          "tier": "schooler"
+        },
+        {
+          "id": "q191",
+          "name": "Estonia",
+          "aliases": [
+            "Eesti",
+            "Eesti Vabariik",
+            "Estland",
+            "Republic of Estonia"
+          ],
+          "description": "country in Northern Europe",
+          "popularity": 354,
+          "tier": "schooler"
+        },
+        {
+          "id": "q37",
+          "name": "Lithuania",
+          "aliases": [
+            "Lietuvos Respublika",
+            "Lithuanian republic",
+            "Republic of Lithuania",
+            "🇱🇹"
+          ],
+          "description": "country in northeastern Europe",
+          "popularity": 352,
+          "tier": "schooler"
+        },
+        {
+          "id": "q230",
+          "name": "Georgia",
+          "aliases": [
+            "Georgia Republic",
+            "Georgia country",
+            "Republic of Georgia",
+            "Sakartvelo"
+          ],
+          "description": "country in the Caucasus region of Europe and Asia",
+          "popularity": 351,
+          "tier": "schooler"
+        },
+        {
+          "id": "q232",
+          "name": "Kazakhstan",
+          "aliases": [
+            "Qazaqstan",
+            "Republic of Kazakhstan",
+            "Republic of Qazaqstan"
+          ],
+          "description": "sovereign state in Eastern Europe and Central Asia",
+          "popularity": 350,
+          "tier": "rare"
+        },
+        {
+          "id": "q211",
+          "name": "Latvia",
+          "aliases": [
+            "Latveja",
+            "Latvejas Republika",
+            "Latvian Republic",
+            "Latvija",
+            "Latvijas Republika",
+            "Lettonia",
+            "Leţmо̄",
+            "Leţmо̄ Vabāmо̄",
+            "Republic of Latvia"
+          ],
+          "description": "sovereign state in northeastern Europe",
+          "popularity": 336,
+          "tier": "rare"
+        },
+        {
+          "id": "q711",
+          "name": "Mongolia",
+          "aliases": [
+            "Mongol State",
+            "Republic of Mongolia",
+            "State of Mongolia"
+          ],
+          "description": "country in East Asia",
+          "popularity": 323,
+          "tier": "rare"
+        },
+        {
+          "id": "q423",
+          "name": "North Korea",
+          "aliases": [
+            "Choson Minjujuui Inmin Konghwaguk",
+            "DPR Korea",
+            "DPRK",
+            "Democratic People's Republic of Korea",
+            "N. Korea",
+            "Pukchoson",
+            "The DPRK",
+            "The Democratic People’s Republic of Korea"
+          ],
+          "description": "sovereign state in East Asia",
+          "popularity": 314,
+          "tier": "deep-cut"
+        }
+      ]
+    },
+    {
+      "id": "countries-bordering-q183",
+      "text": "Name a country that shares a land border with Germany",
+      "source": "https://www.wikidata.org/wiki/Q183 (Wikidata, CC0; aliases from English Wikipedia redirects, CC BY-SA; as of 2026-12-01)",
+      "topic": "geography",
+      "family": "countries-bordering",
+      "answers": [
+        {
+          "id": "q142",
+          "name": "France",
+          "aliases": [
+            "Francia",
+            "Frankrich",
+            "Franzoesische Republik",
+            "Franzosische Republik",
+            "French Republic",
+            "Republic of france",
+            "Republik Frans",
+            "Republique francaise",
+            "République française"
+          ],
+          "description": "country in Western Europe and other continents (through its overseas territories in America, Africa and Oceania)",
+          "popularity": 428,
+          "tier": "plankton"
+        },
+        {
+          "id": "q36",
+          "name": "Poland",
+          "aliases": [
+            "Polonia",
+            "Republic of Poland",
+            "Rzeczpospolita Polska"
+          ],
+          "description": "country in Central Europe",
+          "popularity": 391,
+          "tier": "plankton"
+        },
+        {
+          "id": "q39",
+          "name": "Switzerland",
+          "aliases": [
+            "Confederation Suisse",
+            "Confederazione Svizzera",
+            "Confoederatio Helvetica",
+            "Schweizerische Eidgenossenschaft",
+            "Swiss",
+            "Swiss Confederation",
+            "The Swiss Confederation"
+          ],
+          "description": "country in Central Europe",
+          "popularity": 387,
+          "tier": "plankton"
+        },
+        {
+          "id": "q31",
+          "name": "Belgium",
+          "aliases": [
+            "Belgie",
+            "Cockpit of Europe",
+            "Kingdom of Belgium",
+            "Kingdom of the Belgians",
+            "Koenigreich Belgien",
+            "Konigreich Belgien",
+            "Koninkrijk Belgie",
+            "Koninkrijk België",
+            "Königreich Belgien",
+            "Royaume de Belgique"
+          ],
+          "description": "country in western Europe",
+          "popularity": 385,
+          "tier": "schooler"
+        },
+        {
+          "id": "q40",
+          "name": "Austria",
+          "aliases": [
+            "Osterreich",
+            "Republic of Austria",
+            "Republik Osterreich"
+          ],
+          "description": "country in Central Europe",
+          "popularity": 372,
+          "tier": "schooler"
+        },
+        {
+          "id": "q213",
+          "name": "Czech Republic",
+          "aliases": [
+            "Cechia",
+            "Ceska republika",
+            "Cesko",
+            "Csehorszag",
+            "Csehország",
+            "Czech Country",
+            "Czech Rep",
+            "the Czech Republic",
+            "Česká republika"
+          ],
+          "description": "country in Central Europe",
+          "popularity": 355,
+          "tier": "rare"
+        },
+        {
+          "id": "q32",
+          "name": "Luxembourg",
+          "aliases": [
+            "Country Luxembourg",
+            "Grand Duchy of Luxembourg",
+            "Grand Duchy of Luxemburg",
+            "Grand-Duchy of Luxembourg",
+            "Grossherzogtum Luxemburg",
+            "Letzebuerg",
+            "Luxemburg",
+            "State of Luxembourg"
+          ],
+          "description": "country in Western Europe",
+          "popularity": 335,
+          "tier": "rare"
+        }
+      ]
+    },
+    {
+      "id": "countries-bordering-q184",
+      "text": "Name a country that shares a land border with Belarus",
+      "source": "https://www.wikidata.org/wiki/Q184 (Wikidata, CC0; aliases from English Wikipedia redirects, CC BY-SA; as of 2026-12-01)",
+      "topic": "geography",
+      "family": "countries-bordering",
+      "answers": [
+        {
+          "id": "q159",
+          "name": "Russia",
+          "aliases": [
+            "Rossiyskaya Federatsiya",
+            "Russian Federation",
+            "The Russian Federation",
+            "Росси́йская Федера́ция"
+          ],
+          "description": "country in Eastern Europe and Northern Asia, the largest in the world by area",
+          "popularity": 421,
+          "tier": "plankton"
+        },
+        {
+          "id": "q36",
+          "name": "Poland",
+          "aliases": [
+            "Republic of Poland",
+            "Rzeczpospolita Polska"
+          ],
+          "description": "country in Central Europe",
+          "popularity": 391,
+          "tier": "plankton"
+        },
+        {
+          "id": "q212",
+          "name": "Ukraine",
+          "aliases": [
+            "Ucrania",
+            "Ukr.",
+            "Ukra'jina",
+            "Ukraina",
+            "Ukrainia",
+            "Ukraïna",
+            "Ukraïne",
+            "🇺🇦"
+          ],
+          "description": "country in Eastern Europe",
+          "popularity": 390,
+          "tier": "schooler"
+        },
+        {
+          "id": "q37",
+          "name": "Lithuania",
+          "aliases": [
+            "Lietuvos Respublika",
+            "Lithuanian republic",
+            "Republic of Lithuania",
+            "🇱🇹"
+          ],
+          "description": "country in northeastern Europe",
+          "popularity": 352,
+          "tier": "schooler"
+        },
+        {
+          "id": "q211",
+          "name": "Latvia",
+          "aliases": [
+            "Latveja",
+            "Latvejas Republika",
+            "Latvian Republic",
+            "Latvija",
+            "Latvijas Republika",
+            "Lettonia",
+            "Leţmо̄",
+            "Leţmо̄ Vabāmо̄",
+            "Republic of Latvia"
+          ],
+          "description": "sovereign state in northeastern Europe",
+          "popularity": 336,
+          "tier": "rare"
+        }
+      ]
+    },
+    {
+      "id": "countries-bordering-q211",
+      "text": "Name a country that shares a land border with Latvia",
+      "source": "https://www.wikidata.org/wiki/Q211 (Wikidata, CC0; aliases from English Wikipedia redirects, CC BY-SA; as of 2026-12-01)",
+      "topic": "geography",
+      "family": "countries-bordering",
+      "answers": [
+        {
+          "id": "q159",
+          "name": "Russia",
+          "aliases": [
+            "Rossiyskaya Federatsiya",
+            "Russian Federation",
+            "The Russian Federation",
+            "Росси́йская Федера́ция"
+          ],
+          "description": "country in Eastern Europe and Northern Asia, the largest in the world by area",
+          "popularity": 421,
+          "tier": "plankton"
+        },
+        {
+          "id": "q184",
+          "name": "Belarus",
+          "aliases": [
+            "Belorussia",
+            "Bielarus",
+            "Bielaruś",
+            "Bielorussia",
+            "Byelarossia",
+            "Byeloruss",
+            "Republic of Belarus",
+            "Respublika Belarus'",
+            "Respublika Bielaruś",
+            "White Russia",
+            "White Ruthenia",
+            "Республика Беларусь",
+            "Рэспубліка Беларусь"
+          ],
+          "description": "country in Eastern Europe",
+          "popularity": 360,
+          "tier": "plankton"
+        },
+        {
+          "id": "q191",
+          "name": "Estonia",
+          "aliases": [
+            "Eesti",
+            "Eesti Vabariik",
+            "Estland",
+            "Republic of Estonia"
+          ],
+          "description": "country in Northern Europe",
+          "popularity": 354,
+          "tier": "schooler"
+        },
+        {
+          "id": "q37",
+          "name": "Lithuania",
+          "aliases": [
+            "Lietuvos Respublika",
+            "Lithuanian republic",
+            "Republic of Lithuania",
+            "🇱🇹"
+          ],
+          "description": "country in northeastern Europe",
+          "popularity": 352,
+          "tier": "rare"
+        }
+      ]
+    },
+    {
+      "id": "countries-bordering-q212",
+      "text": "Name a country that shares a land border with Ukraine",
+      "source": "https://www.wikidata.org/wiki/Q212 (Wikidata, CC0; aliases from English Wikipedia redirects, CC BY-SA; as of 2026-12-01)",
+      "topic": "geography",
+      "family": "countries-bordering",
+      "answers": [
+        {
+          "id": "q159",
+          "name": "Russia",
+          "aliases": [
+            "Rossiyskaya Federatsiya",
+            "Russian Federation",
+            "The Russian Federation",
+            "Росси́йская Федера́ция"
+          ],
+          "description": "country in Eastern Europe and Northern Asia, the largest in the world by area",
+          "popularity": 421,
+          "tier": "plankton"
+        },
+        {
+          "id": "q36",
+          "name": "Poland",
+          "aliases": [
+            "Polonia",
+            "Republic of Poland",
+            "Rzeczpospolita Polska"
+          ],
+          "description": "country in Central Europe",
+          "popularity": 391,
+          "tier": "plankton"
+        },
+        {
+          "id": "q184",
+          "name": "Belarus",
+          "aliases": [
+            "Belorussia",
+            "Bielarus",
+            "Bielaruś",
+            "Bielorussia",
+            "Byelarossia",
+            "Byeloruss",
+            "Byelorussia",
+            "Republic of Belarus",
+            "Respublika Belarus'",
+            "Respublika Bielaruś",
+            "White Russia",
+            "White Ruthenia",
+            "Рэспубліка Беларусь"
+          ],
+          "description": "country in Eastern Europe",
+          "popularity": 360,
+          "tier": "plankton"
+        },
+        {
+          "id": "q28",
+          "name": "Hungary",
+          "aliases": [
+            "Magyar Koeztarsasag",
+            "Magyar Koztarsasag",
+            "Magyarorszag"
+          ],
+          "description": "country in Central Europe",
+          "popularity": 359,
+          "tier": "schooler"
+        },
+        {
+          "id": "q218",
+          "name": "Romania",
+          "aliases": [
+            "România",
+            "Roumania",
+            "Rumania"
+          ],
+          "description": "country in Southeast Europe",
+          "popularity": 349,
+          "tier": "schooler"
+        },
+        {
+          "id": "q214",
+          "name": "Slovakia",
+          "aliases": [
+            "Slovak Republic",
+            "Szlovákia"
+          ],
+          "description": "country in Central Europe",
+          "popularity": 341,
+          "tier": "rare"
+        },
+        {
+          "id": "q217",
+          "name": "Moldova",
+          "aliases": [
+            "Moldova, Republic of",
+            "Republic of Moldova",
+            "Republica Moldova"
+          ],
+          "description": "country in Eastern Europe",
+          "popularity": 331,
+          "tier": "rare"
+        }
+      ]
+    },
+    {
+      "id": "countries-bordering-q214",
+      "text": "Name a country that shares a land border with Slovakia",
+      "source": "https://www.wikidata.org/wiki/Q214 (Wikidata, CC0; aliases from English Wikipedia redirects, CC BY-SA; as of 2026-12-01)",
+      "topic": "geography",
+      "family": "countries-bordering",
+      "answers": [
+        {
+          "id": "q36",
+          "name": "Poland",
+          "aliases": [
+            "Polonia",
+            "Republic of Poland",
+            "Rzeczpospolita Polska"
+          ],
+          "description": "country in Central Europe",
+          "popularity": 391,
+          "tier": "plankton"
+        },
+        {
+          "id": "q212",
+          "name": "Ukraine",
+          "aliases": [
+            "Ucrania",
+            "Ukr.",
+            "Ukra'jina",
+            "Ukraina",
+            "Ukrainia",
+            "Ukraïna",
+            "Ukraïne",
+            "🇺🇦"
+          ],
+          "description": "country in Eastern Europe",
+          "popularity": 390,
+          "tier": "plankton"
+        },
+        {
+          "id": "q40",
+          "name": "Austria",
+          "aliases": [
+            "Osterreich",
+            "Republic of Austria",
+            "Republik Osterreich"
+          ],
+          "description": "country in Central Europe",
+          "popularity": 372,
+          "tier": "schooler"
+        },
+        {
+          "id": "q28",
+          "name": "Hungary",
+          "aliases": [
+            "Magyar Koeztarsasag",
+            "Magyar Koztarsasag",
+            "Magyarorszag"
+          ],
+          "description": "country in Central Europe",
+          "popularity": 359,
+          "tier": "schooler"
+        },
+        {
+          "id": "q213",
+          "name": "Czech Republic",
+          "aliases": [
+            "Cechia",
+            "Cesko",
+            "Csehorszag",
+            "Csehország",
+            "Czech Country",
+            "Czech Rep",
+            "Czechia",
+            "the Czech Republic",
+            "Česká republika"
+          ],
+          "description": "country in Central Europe",
+          "popularity": 355,
+          "tier": "rare"
+        }
+      ]
+    },
+    {
+      "id": "countries-bordering-q215",
+      "text": "Name a country that shares a land border with Slovenia",
+      "source": "https://www.wikidata.org/wiki/Q215 (Wikidata, CC0; aliases from English Wikipedia redirects, CC BY-SA; as of 2026-12-01)",
+      "topic": "geography",
+      "family": "countries-bordering",
+      "answers": [
+        {
+          "id": "q38",
+          "name": "Italy",
+          "aliases": [
+            "Italian Republic",
+            "Republic of Italy"
+          ],
+          "description": "country in southern Europe",
+          "popularity": 409,
+          "tier": "plankton"
+        },
+        {
+          "id": "q40",
+          "name": "Austria",
+          "aliases": [
+            "Osterreich",
+            "Republic of Austria",
+            "Republik Osterreich"
+          ],
+          "description": "country in Central Europe",
+          "popularity": 372,
+          "tier": "plankton"
+        },
+        {
+          "id": "q28",
+          "name": "Hungary",
+          "aliases": [
+            "Magyar Koeztarsasag",
+            "Magyar Koztarsasag",
+            "Magyarorszag"
+          ],
+          "description": "country in Central Europe",
+          "popularity": 359,
+          "tier": "schooler"
+        },
+        {
+          "id": "q224",
+          "name": "Croatia",
+          "aliases": [
+            "Republic of Croatia"
+          ],
+          "description": "country in Central Europe",
+          "popularity": 357,
+          "tier": "rare"
+        }
+      ]
+    },
+    {
+      "id": "countries-bordering-q218",
+      "text": "Name a country that shares a land border with Romania",
+      "source": "https://www.wikidata.org/wiki/Q218 (Wikidata, CC0; aliases from English Wikipedia redirects, CC BY-SA; as of 2026-12-01)",
+      "topic": "geography",
+      "family": "countries-bordering",
+      "answers": [
+        {
+          "id": "q212",
+          "name": "Ukraine",
+          "aliases": [
+            "Ucrania",
+            "Ukr.",
+            "Ukra'jina",
+            "Ukraina",
+            "Ukrainia",
+            "Ukraïne",
+            "🇺🇦"
+          ],
+          "description": "country in Eastern Europe",
+          "popularity": 390,
+          "tier": "plankton"
+        },
+        {
+          "id": "q219",
+          "name": "Bulgaria",
+          "aliases": [
+            "Bulgarian Republic",
+            "Republic of Bulgaria"
+          ],
+          "description": "country in southeast Europe",
+          "popularity": 361,
+          "tier": "plankton"
+        },
+        {
+          "id": "q28",
+          "name": "Hungary",
+          "aliases": [
+            "Magyar Koeztarsasag",
+            "Magyar Koztarsasag",
+            "Magyarorszag"
+          ],
+          "description": "country in Central Europe",
+          "popularity": 359,
+          "tier": "schooler"
+        },
+        {
+          "id": "q403",
+          "name": "Serbia",
+          "aliases": [
+            "Republic of Serbia",
+            "Republika Srbija",
+            "Република Србија"
+          ],
+          "description": "country in Southeast Europe",
+          "popularity": 352,
+          "tier": "schooler"
+        },
+        {
+          "id": "q217",
+          "name": "Moldova",
+          "aliases": [
+            "Moldova, Republic of",
+            "Republic of Moldova",
+            "Republica Moldova"
+          ],
+          "description": "country in Eastern Europe",
+          "popularity": 331,
+          "tier": "rare"
+        }
+      ]
+    },
+    {
+      "id": "countries-bordering-q219",
+      "text": "Name a country that shares a land border with Bulgaria",
+      "source": "https://www.wikidata.org/wiki/Q219 (Wikidata, CC0; aliases from English Wikipedia redirects, CC BY-SA; as of 2026-12-01)",
+      "topic": "geography",
+      "family": "countries-bordering",
+      "answers": [
+        {
+          "id": "q43",
+          "name": "Turkey",
+          "aliases": [
+            "Republic of Turkey",
+            "Republic of Turkiye",
+            "Republic of Türkiye",
+            "The Republic of Turkey",
+            "Tuerkiye Cumhuriyeti",
+            "Turkiye",
+            "Turkiye Cumhuriyeti",
+            "Turkïye",
+            "Türkiye"
+          ],
+          "description": "country in West Asia and Southeast Europe",
+          "popularity": 434,
+          "tier": "plankton"
+        },
+        {
+          "id": "q41",
+          "name": "Greece",
+          "aliases": [
+            "Eladha",
+            "Ellada",
+            "Elliniki Dimokratia",
+            "Elláda",
+            "Ellīnikī́ Dīmokratía",
+            "Eládha",
+            "Grcka",
+            "Greek Republic",
+            "Grčka",
+            "Hellas",
+            "Hellas, Greece",
+            "Hellenic Republic",
+            "Helláda",
+            "Heláda",
+            "Ελλάδα",
+            "Ελλαδα",
+            "Ελληνική Δημοκρατία",
+            "Ελληνικη Δημοκρατια"
+          ],
+          "description": "country in Southeast Europe",
+          "popularity": 378,
+          "tier": "plankton"
+        },
+        {
+          "id": "q403",
+          "name": "Serbia",
+          "aliases": [
+            "Republic of Serbia",
+            "Republika Srbija",
+            "Република Србија"
+          ],
+          "description": "country in Southeast Europe",
+          "popularity": 352,
+          "tier": "schooler"
+        },
+        {
+          "id": "q218",
+          "name": "Romania",
+          "aliases": [
+            "România",
+            "Rumania"
+          ],
+          "description": "country in Southeast Europe",
+          "popularity": 349,
+          "tier": "schooler"
+        },
+        {
+          "id": "q221",
+          "name": "North Macedonia",
+          "aliases": [
+            "FYR Macedonia",
+            "Former Yugoslav Republic of Macedonia",
+            "Macedonia",
+            "Macedonia-Skopje",
+            "Makedonia",
+            "N Macedonia",
+            "N. Macedonia",
+            "Republic of Macedonia",
+            "Republic of North Macedonia",
+            "Republic of Northern Macedonia",
+            "The Republic of Macedonia"
+          ],
+          "description": "country in southeastern Europe",
+          "popularity": 327,
+          "tier": "rare"
+        }
+      ]
+    },
+    {
+      "id": "countries-bordering-q221",
+      "text": "Name a country that shares a land border with North Macedonia",
+      "source": "https://www.wikidata.org/wiki/Q221 (Wikidata, CC0; aliases from English Wikipedia redirects, CC BY-SA; as of 2026-12-01)",
+      "topic": "geography",
+      "family": "countries-bordering",
+      "answers": [
+        {
+          "id": "q222",
+          "name": "Albania",
+          "aliases": [
+            "Albanian state",
+            "People's Republic of Albania",
+            "Republic of Albania",
+            "Republika Popullore Socialiste e Shqiperise",
+            "Republika Popullore e Shqiperise",
+            "Republika e Shqipërisë",
+            "Shqiperi",
+            "Shqipni",
+            "Shqipnia",
+            "Shqipëri",
+            "Shqipëria",
+            "Shqipërisë",
+            "Αλβανία"
+          ],
+          "description": "country in southeastern Europe",
+          "popularity": 387,
+          "tier": "plankton"
+        },
+        {
+          "id": "q41",
+          "name": "Greece",
+          "aliases": [
+            "Eladha",
+            "Ellada",
+            "Elliniki Dimokratia",
+            "Elláda",
+            "Ellīnikī́ Dīmokratía",
+            "Eládha",
+            "Grcka",
+            "Greek Republic",
+            "Grčka",
+            "Hellas",
+            "Hellas, Greece",
+            "Hellenic Republic",
+            "Helláda",
+            "Heláda",
+            "Ελλάδα",
+            "Ελλαδα",
+            "Ελληνική Δημοκρατία",
+            "Ελληνικη Δημοκρατια"
+          ],
+          "description": "country in Southeast Europe",
+          "popularity": 378,
+          "tier": "plankton"
+        },
+        {
+          "id": "q219",
+          "name": "Bulgaria",
+          "aliases": [
+            "Bulgarian Republic",
+            "Republic of Bulgaria"
+          ],
+          "description": "country in southeast Europe",
+          "popularity": 361,
+          "tier": "schooler"
+        },
+        {
+          "id": "q403",
+          "name": "Serbia",
+          "aliases": [
+            "Republic of Serbia",
+            "Republika Srbija",
+            "Република Србија"
+          ],
+          "description": "country in Southeast Europe",
+          "popularity": 352,
+          "tier": "schooler"
+        },
+        {
+          "id": "q1246",
+          "name": "Kosovo",
+          "aliases": [
+            "Kosova",
+            "Kosove",
+            "Kosovo*",
+            "Republic of Kosovo",
+            "Republika e Kosoves",
+            "🇽🇰"
+          ],
+          "description": "country in southeastern Europe",
+          "popularity": 285,
+          "tier": "rare"
+        }
+      ]
+    },
+    {
+      "id": "countries-bordering-q222",
+      "text": "Name a country that shares a land border with Albania",
+      "source": "https://www.wikidata.org/wiki/Q222 (Wikidata, CC0; aliases from English Wikipedia redirects, CC BY-SA; as of 2026-12-01)",
+      "topic": "geography",
+      "family": "countries-bordering",
+      "answers": [
+        {
+          "id": "q41",
+          "name": "Greece",
+          "aliases": [
+            "Eladha",
+            "Ellada",
+            "Elliniki Dimokratia",
+            "Elláda",
+            "Ellīnikī́ Dīmokratía",
+            "Eládha",
+            "Grcka",
+            "Greek Republic",
+            "Grčka",
+            "Hellas",
+            "Hellas, Greece",
+            "Hellenic Republic",
+            "Helláda",
+            "Heláda",
+            "Ελλάδα",
+            "Ελλαδα",
+            "Ελληνική Δημοκρατία",
+            "Ελληνικη Δημοκρατια"
+          ],
+          "description": "country in Southeast Europe",
+          "popularity": 378,
+          "tier": "plankton"
+        },
+        {
+          "id": "q403",
+          "name": "Serbia",
+          "aliases": [
+            "Republic of Serbia",
+            "Republika Srbija",
+            "Република Србија"
+          ],
+          "description": "country in Southeast Europe",
+          "popularity": 352,
+          "tier": "plankton"
+        },
+        {
+          "id": "q221",
+          "name": "North Macedonia",
+          "aliases": [
+            "Former Yugoslav Republic of Macedonia",
+            "Macedonia",
+            "Macedonia-Skopje",
+            "Makedonia",
+            "N Macedonia",
+            "N. Macedonia",
+            "Republic of Macedonia",
+            "Republic of North Macedonia",
+            "Republic of Northern Macedonia",
+            "The Republic of Macedonia"
+          ],
+          "description": "country in southeastern Europe",
+          "popularity": 327,
+          "tier": "schooler"
+        },
+        {
+          "id": "q236",
+          "name": "Montenegro",
+          "aliases": [
+            "Cernogoria",
+            "Monténégro",
+            "Republic of Montenegro"
+          ],
+          "description": "country in southeastern Europe",
+          "popularity": 323,
+          "tier": "schooler"
+        },
+        {
+          "id": "q1246",
+          "name": "Kosovo",
+          "aliases": [
+            "Kosova",
+            "Kosove",
+            "Kosovo*",
+            "Republic of Kosovo",
+            "Republika e Kosoves",
+            "🇽🇰"
+          ],
+          "description": "country in southeastern Europe",
+          "popularity": 285,
+          "tier": "rare"
+        }
+      ]
+    },
+    {
+      "id": "countries-bordering-q224",
+      "text": "Name a country that shares a land border with Croatia",
+      "source": "https://www.wikidata.org/wiki/Q224 (Wikidata, CC0; aliases from English Wikipedia redirects, CC BY-SA; as of 2026-12-01)",
+      "topic": "geography",
+      "family": "countries-bordering",
+      "answers": [
+        {
+          "id": "q28",
+          "name": "Hungary",
+          "aliases": [
+            "Magyar Koeztarsasag",
+            "Magyar Koztarsasag",
+            "Magyarorszag"
+          ],
+          "description": "country in Central Europe",
+          "popularity": 359,
+          "tier": "plankton"
+        },
+        {
+          "id": "q403",
+          "name": "Serbia",
+          "aliases": [
+            "Republic of Serbia",
+            "Republika Srbija",
+            "Република Србија"
+          ],
+          "description": "country in Southeast Europe",
+          "popularity": 352,
+          "tier": "plankton"
+        },
+        {
+          "id": "q225",
+          "name": "Bosnia and Herzegovina",
+          "aliases": [
+            "Bosne i Hercegovine",
+            "Bosnia & Herzegovina",
+            "Bosnia and Hercegovina",
+            "Bosnia-Herzegovina"
+          ],
+          "description": "country in Southeast Europe",
+          "popularity": 342,
+          "tier": "schooler"
+        },
+        {
+          "id": "q215",
+          "name": "Slovenia",
+          "aliases": [
+            "Republic of Slovenia",
+            "Republika Slovenija",
+            "Slovenija",
+            "Szlovenia"
+          ],
+          "description": "country in Central Europe",
+          "popularity": 332,
+          "tier": "schooler"
+        },
+        {
+          "id": "q236",
+          "name": "Montenegro",
+          "aliases": [
+            "Cernogoria",
+            "Monténégro",
+            "Republic of Montenegro"
+          ],
+          "description": "country in southeastern Europe",
+          "popularity": 323,
+          "tier": "rare"
+        }
+      ]
+    },
+    {
+      "id": "countries-bordering-q227",
+      "text": "Name a country that shares a land border with Azerbaijan",
+      "source": "https://www.wikidata.org/wiki/Q227 (Wikidata, CC0; aliases from English Wikipedia redirects, CC BY-SA; as of 2026-12-01)",
+      "topic": "geography",
+      "family": "countries-bordering",
+      "answers": [
+        {
+          "id": "q43",
+          "name": "Turkey",
+          "aliases": [
+            "Republic of Turkey",
+            "Republic of Turkiye",
+            "Republic of Türkiye",
+            "The Republic of Turkey",
+            "Tuerkiye Cumhuriyeti",
+            "Turkiye",
+            "Turkiye Cumhuriyeti",
+            "Turkïye",
+            "Türkiye"
+          ],
+          "description": "country in West Asia and Southeast Europe",
+          "popularity": 434,
+          "tier": "plankton"
+        },
+        {
+          "id": "q159",
+          "name": "Russia",
+          "aliases": [
+            "Rossiyskaya Federatsiya",
+            "Russian Federation",
+            "The Russian Federation",
+            "Росси́йская Федера́ция"
+          ],
+          "description": "country in Eastern Europe and Northern Asia, the largest in the world by area",
+          "popularity": 421,
+          "tier": "plankton"
+        },
+        {
+          "id": "q794",
+          "name": "Iran",
+          "aliases": [
+            "Iran, Islamic Republic of",
+            "Irân",
+            "Irān",
+            "Islamic Rep. Iran",
+            "Islamic Republic of Iran",
+            "Jomhuri-ye Eslami-ye Iran",
+            "Republic of Iran",
+            "Revolutionary Iran"
+          ],
+          "description": "country in Western Asia",
+          "popularity": 378,
+          "tier": "schooler"
+        },
+        {
+          "id": "q399",
+          "name": "Armenia",
+          "aliases": [
+            "Hayastan",
+            "Hayastani Hanrapetut’yun",
+            "Հայաստան"
+          ],
+          "description": "sovereign state in the South Caucasus region of Eurasia",
+          "popularity": 357,
+          "tier": "schooler"
+        },
+        {
+          "id": "q230",
+          "name": "Georgia",
+          "aliases": [
+            "Georgia Republic",
+            "Georgia country",
+            "Republic of Georgia",
+            "Sakartvelo"
+          ],
+          "description": "country in the Caucasus region of Europe and Asia",
+          "popularity": 351,
+          "tier": "rare"
+        }
+      ]
+    },
+    {
+      "id": "countries-bordering-q230",
+      "text": "Name a country that shares a land border with Georgia",
+      "source": "https://www.wikidata.org/wiki/Q230 (Wikidata, CC0; aliases from English Wikipedia redirects, CC BY-SA; as of 2026-12-01)",
+      "topic": "geography",
+      "family": "countries-bordering",
+      "answers": [
+        {
+          "id": "q43",
+          "name": "Turkey",
+          "aliases": [
+            "Republic of Turkey",
+            "Republic of Turkiye",
+            "The Republic of Turkey",
+            "Tuerkiye Cumhuriyeti",
+            "Turkiye",
+            "Turkiye Cumhuriyeti",
+            "Turkïye",
+            "Türkiye"
+          ],
+          "description": "country in West Asia and Southeast Europe",
+          "popularity": 434,
+          "tier": "plankton"
+        },
+        {
+          "id": "q159",
+          "name": "Russia",
+          "aliases": [
+            "Rossiyskaya Federatsiya",
+            "Russian Federation",
+            "The Russian Federation",
+            "Росси́йская Федера́ция"
+          ],
+          "description": "country in Eastern Europe and Northern Asia, the largest in the world by area",
+          "popularity": 421,
+          "tier": "plankton"
+        },
+        {
+          "id": "q227",
+          "name": "Azerbaijan",
+          "aliases": [
+            "Azerbaidzan",
+            "Azərbaycan",
+            "Azərbaycan Respublikası",
+            "North Azerbaijan",
+            "Republic of Azerbaijan"
+          ],
+          "description": "country in the Caucasus in Eastern Europe and Western Asia",
+          "popularity": 364,
+          "tier": "schooler"
+        },
+        {
+          "id": "q399",
+          "name": "Armenia",
+          "aliases": [
+            "Hayastan",
+            "Hayastani Hanrapetut’yun",
+            "Republic of Armenia",
+            "Հայաստան"
+          ],
+          "description": "sovereign state in the South Caucasus region of Eurasia",
+          "popularity": 357,
+          "tier": "rare"
+        }
+      ]
+    },
+    {
+      "id": "countries-bordering-q232",
+      "text": "Name a country that shares a land border with Kazakhstan",
+      "source": "https://www.wikidata.org/wiki/Q232 (Wikidata, CC0; aliases from English Wikipedia redirects, CC BY-SA; as of 2026-12-01)",
+      "topic": "geography",
+      "family": "countries-bordering",
+      "answers": [
+        {
+          "id": "q159",
+          "name": "Russia",
+          "aliases": [
+            "Rossiyskaya Federatsiya",
+            "Russian Federation",
+            "The Russian Federation",
+            "Росси́йская Федера́ция"
+          ],
+          "description": "country in Eastern Europe and Northern Asia, the largest in the world by area",
+          "popularity": 421,
+          "tier": "plankton"
+        },
+        {
+          "id": "q148",
+          "name": "People's Republic of China",
+          "aliases": [
+            "China",
+            "China PR",
+            "China, The People's Republic",
+            "Communist China",
+            "P. R. China",
+            "P.R. China",
+            "P.R.C.",
+            "PR China",
+            "PRC",
+            "PRoC",
+            "Peoples Republic of China",
+            "Peoples' Republic of China",
+            "People’s Republic of China",
+            "Red China",
+            "The PRC",
+            "Zhong Guo",
+            "Zhongguo",
+            "Zhonghua Renmin Gongheguo",
+            "the People's Republic of China"
+          ],
+          "description": "country in East Asia",
+          "popularity": 401,
+          "tier": "plankton"
+        },
+        {
+          "id": "q813",
+          "name": "Kyrgyzstan",
+          "aliases": [
+            "Kyrgyz Republic",
+            "Republic of Kyrgyzstan"
+          ],
+          "description": "sovereign state in Central Asia",
+          "popularity": 321,
+          "tier": "schooler"
+        },
+        {
+          "id": "q265",
+          "name": "Uzbekistan",
+          "aliases": [
+            "Republic of Uzbekistan"
+          ],
+          "description": "sovereign state in Central Asia",
+          "popularity": 310,
+          "tier": "schooler"
+        },
+        {
+          "id": "q874",
+          "name": "Turkmenistan",
+          "aliases": [
+            "Tuerkmenistan",
+            "Turkmenia",
+            "Türkmenistan"
+          ],
+          "description": "country in Central Asia",
+          "popularity": 299,
+          "tier": "rare"
+        }
+      ]
+    },
+    {
+      "id": "countries-bordering-q236",
+      "text": "Name a country that shares a land border with Montenegro",
+      "source": "https://www.wikidata.org/wiki/Q236 (Wikidata, CC0; aliases from English Wikipedia redirects, CC BY-SA; as of 2026-12-01)",
+      "topic": "geography",
+      "family": "countries-bordering",
+      "answers": [
+        {
+          "id": "q222",
+          "name": "Albania",
+          "aliases": [
+            "Albanian state",
+            "People's Republic of Albania",
+            "People's Socialist Republic of Albania",
+            "Republic of Albania",
+            "Republika Popullore Socialiste e Shqiperise",
+            "Republika Popullore e Shqiperise",
+            "Republika e Shqipërisë",
+            "Shqiperi",
+            "Shqipni",
+            "Shqipnia",
+            "Shqipëri",
+            "Shqipëria",
+            "Shqipërisë",
+            "Αλβανία"
+          ],
+          "description": "country in southeastern Europe",
+          "popularity": 387,
+          "tier": "plankton"
+        },
+        {
+          "id": "q224",
+          "name": "Croatia",
+          "aliases": [
+            "Republic of Croatia"
+          ],
+          "description": "country in Central Europe",
+          "popularity": 357,
+          "tier": "plankton"
+        },
+        {
+          "id": "q403",
+          "name": "Serbia",
+          "aliases": [
+            "Republic of Serbia",
+            "Republika Srbija",
+            "Република Србија"
+          ],
+          "description": "country in Southeast Europe",
+          "popularity": 352,
+          "tier": "schooler"
+        },
+        {
+          "id": "q225",
+          "name": "Bosnia and Herzegovina",
+          "aliases": [
+            "Bosne i Hercegovine",
+            "Bosnia",
+            "Bosnia and Hercegovina",
+            "Bosnia-Herzegovina"
+          ],
+          "description": "country in Southeast Europe",
+          "popularity": 342,
+          "tier": "schooler"
+        },
+        {
+          "id": "q1246",
+          "name": "Kosovo",
+          "aliases": [
+            "Kosova",
+            "Kosove",
+            "Kosovo*",
+            "Republic of Kosovo",
+            "Republika e Kosoves",
+            "🇽🇰"
+          ],
+          "description": "country in southeastern Europe",
+          "popularity": 285,
+          "tier": "rare"
+        }
+      ]
+    },
+    {
+      "id": "countries-bordering-q258",
+      "text": "Name a country that shares a land border with South Africa",
+      "source": "https://www.wikidata.org/wiki/Q258 (Wikidata, CC0; aliases from English Wikipedia redirects, CC BY-SA; as of 2026-12-01)",
+      "topic": "geography",
+      "family": "countries-bordering",
+      "answers": [
+        {
+          "id": "q954",
+          "name": "Zimbabwe",
+          "aliases": [
+            "Republic of Zimbabwe",
+            "Rhodesia",
+            "Southern Rhodesia",
+            "Zimbabwe Rhodesia",
+            "🇿🇼"
+          ],
+          "description": "sovereign state in southern Africa",
+          "popularity": 320,
+          "tier": "plankton"
+        },
+        {
+          "id": "q1030",
+          "name": "Namibia",
+          "aliases": [
+            "Rephaboliki ya Namibia",
+            "Republic of Namibia",
+            "Republiki Namibiab dib"
+          ],
+          "description": "country in Southern Africa",
+          "popularity": 317,
+          "tier": "plankton"
+        },
+        {
+          "id": "q963",
+          "name": "Botswana",
+          "aliases": [
+            "Lefatshe la Botswana",
+            "Republic of Botswana"
+          ],
+          "description": "sovereign state in Southern Africa",
+          "popularity": 315,
+          "tier": "plankton"
+        },
+        {
+          "id": "q1029",
+          "name": "Mozambique",
+          "aliases": [
+            "Moçambique",
+            "Republic of Mozambique",
+            "República de Moçambique"
+          ],
+          "description": "country in Southeastern Africa; the current form of Mozambique since 1975",
+          "popularity": 303,
+          "tier": "schooler"
+        },
+        {
+          "id": "q1050",
+          "name": "Eswatini",
+          "aliases": [
+            "Kingdom of Swaziland",
+            "Swatiland",
+            "Swaziland",
+            "Umbuso weSwatini"
+          ],
+          "description": "sovereign state in southern Africa",
+          "popularity": 287,
+          "tier": "schooler"
+        },
+        {
+          "id": "q1013",
+          "name": "Lesotho",
+          "aliases": [
+            "Kingdom of Lesotho",
+            "Lethoto",
+            "The Kingdom in the Sky",
+            "The Mountain Kingdom"
+          ],
+          "description": "sovereign state in southern Africa",
+          "popularity": 283,
+          "tier": "rare"
+        }
+      ]
+    },
+    {
+      "id": "countries-bordering-q262",
+      "text": "Name a country that shares a land border with Algeria",
+      "source": "https://www.wikidata.org/wiki/Q262 (Wikidata, CC0; aliases from English Wikipedia redirects, CC BY-SA; as of 2026-12-01)",
+      "topic": "geography",
+      "family": "countries-bordering",
+      "answers": [
+        {
+          "id": "q1028",
+          "name": "Morocco",
+          "aliases": [
+            "Al-Mamlaka al-Maghrebia",
+            "Al-Mamlakah al-Maġribiyya",
+            "Kingdom of Morocco",
+            "Lmaġrib",
+            "Maroc",
+            "Marocco",
+            "al-Maġrib"
+          ],
+          "description": "sovereign state in North Africa",
+          "popularity": 335,
+          "tier": "plankton"
+        },
+        {
+          "id": "q1016",
+          "name": "Libya",
+          "aliases": [
+            "Libyan Republic",
+            "State of Libya"
+          ],
+          "description": "sovereign state in North Africa",
+          "popularity": 334,
+          "tier": "plankton"
+        },
+        {
+          "id": "q948",
+          "name": "Tunisia",
+          "aliases": [
+            "Republic of Tunisia",
+            "Tunesia",
+            "Tunisian Republic"
+          ],
+          "description": "country in North Africa",
+          "popularity": 329,
+          "tier": "plankton"
+        },
+        {
+          "id": "q912",
+          "name": "Mali",
+          "aliases": [
+            "Malinese",
+            "Republic of Mali"
+          ],
+          "description": "country in West Africa",
+          "popularity": 312,
+          "tier": "schooler"
+        },
+        {
+          "id": "q1025",
+          "name": "Mauritania",
+          "aliases": [
+            "Gannaar",
+            "Gànnaar",
+            "Islamic Republic of Mauritania",
+            "Mauretania",
+            "Moritani",
+            "Muritanya",
+            "Murutaane",
+            "Republic of Mauritania",
+            "The Islamic Republic of Mauritania"
+          ],
+          "description": "sovereign state in West Africa and North Africa",
+          "popularity": 307,
+          "tier": "schooler"
+        },
+        {
+          "id": "q1032",
+          "name": "Niger",
+          "aliases": [
+            "Republic Niger",
+            "Republic of Niger",
+            "Republic of the Niger",
+            "The Niger"
+          ],
+          "description": "sovereign state in western Africa",
+          "popularity": 302,
+          "tier": "rare"
+        }
+      ]
+    },
+    {
+      "id": "countries-bordering-q28",
+      "text": "Name a country that shares a land border with Hungary",
+      "source": "https://www.wikidata.org/wiki/Q28 (Wikidata, CC0; aliases from English Wikipedia redirects, CC BY-SA; as of 2026-12-01)",
+      "topic": "geography",
+      "family": "countries-bordering",
+      "answers": [
+        {
+          "id": "q212",
+          "name": "Ukraine",
+          "aliases": [
+            "Ucrania",
+            "Ukra'jina",
+            "Ukraina",
+            "Ukrainia",
+            "Ukraïna",
+            "Ukraïne",
+            "🇺🇦"
+          ],
+          "description": "country in Eastern Europe",
+          "popularity": 390,
+          "tier": "plankton"
+        },
+        {
+          "id": "q40",
+          "name": "Austria",
+          "aliases": [
+            "Osterreich",
+            "Republic of Austria",
+            "Republik Osterreich"
+          ],
+          "description": "country in Central Europe",
+          "popularity": 372,
+          "tier": "plankton"
+        },
+        {
+          "id": "q224",
+          "name": "Croatia",
+          "aliases": [
+            "Republic of Croatia"
+          ],
+          "description": "country in Central Europe",
+          "popularity": 357,
+          "tier": "plankton"
+        },
+        {
+          "id": "q403",
+          "name": "Serbia",
+          "aliases": [
+            "Republic of Serbia",
+            "Republika Srbija",
+            "Република Србија"
+          ],
+          "description": "country in Southeast Europe",
+          "popularity": 352,
+          "tier": "schooler"
+        },
+        {
+          "id": "q218",
+          "name": "Romania",
+          "aliases": [
+            "România",
+            "Roumania",
+            "Rumania"
+          ],
+          "description": "country in Southeast Europe",
+          "popularity": 349,
+          "tier": "schooler"
+        },
+        {
+          "id": "q214",
+          "name": "Slovakia",
+          "aliases": [
+            "Slovak Republic",
+            "Szlovákia"
+          ],
+          "description": "country in Central Europe",
+          "popularity": 341,
+          "tier": "rare"
+        },
+        {
+          "id": "q215",
+          "name": "Slovenia",
+          "aliases": [
+            "Republic of Slovenia",
+            "Republika Slovenija",
+            "Slovenija",
+            "Szlovenia"
+          ],
+          "description": "country in Central Europe",
+          "popularity": 332,
+          "tier": "rare"
+        }
+      ]
+    },
+    {
+      "id": "countries-bordering-q36",
+      "text": "Name a country that shares a land border with Poland",
+      "source": "https://www.wikidata.org/wiki/Q36 (Wikidata, CC0; aliases from English Wikipedia redirects, CC BY-SA; as of 2026-12-01)",
+      "topic": "geography",
+      "family": "countries-bordering",
+      "answers": [
+        {
+          "id": "q183",
+          "name": "Germany",
+          "aliases": [
+            "Bundesrepublik Deutschland",
+            "Federal Republic of Germany"
+          ],
+          "description": "country in Central Europe",
+          "popularity": 405,
+          "tier": "plankton"
+        },
+        {
+          "id": "q212",
+          "name": "Ukraine",
+          "aliases": [
+            "Ucrania",
+            "Ukr.",
+            "Ukra'jina",
+            "Ukraina",
+            "Ukrainia",
+            "Ukraïna",
+            "Ukraïne",
+            "🇺🇦"
+          ],
+          "description": "country in Eastern Europe",
+          "popularity": 390,
+          "tier": "plankton"
+        },
+        {
+          "id": "q184",
+          "name": "Belarus",
+          "aliases": [
+            "Belorussia",
+            "Bielarus",
+            "Bielaruś",
+            "Bielorussia",
+            "Byelarossia",
+            "Byeloruss",
+            "Byelorussia",
+            "Republic of Belarus",
+            "Respublika Belarus'",
+            "Respublika Bielaruś",
+            "White Russia",
+            "White Ruthenia",
+            "Республика Беларусь",
+            "Рэспубліка Беларусь"
+          ],
+          "description": "country in Eastern Europe",
+          "popularity": 360,
+          "tier": "schooler"
+        },
+        {
+          "id": "q213",
+          "name": "Czech Republic",
+          "aliases": [
+            "Cechia",
+            "Ceska republika",
+            "Cesko",
+            "Csehorszag",
+            "Csehország",
+            "Czech Country",
+            "Czech Rep",
+            "the Czech Republic",
+            "Česká republika"
+          ],
+          "description": "country in Central Europe",
+          "popularity": 355,
+          "tier": "schooler"
+        },
+        {
+          "id": "q214",
+          "name": "Slovakia",
+          "aliases": [
+            "Slovak Republic",
+            "Szlovákia"
+          ],
+          "description": "country in Central Europe",
+          "popularity": 341,
+          "tier": "rare"
+        }
+      ]
+    },
+    {
+      "id": "countries-bordering-q37",
+      "text": "Name a country that shares a land border with Lithuania",
+      "source": "https://www.wikidata.org/wiki/Q37 (Wikidata, CC0; aliases from English Wikipedia redirects, CC BY-SA; as of 2026-12-01)",
+      "topic": "geography",
+      "family": "countries-bordering",
+      "answers": [
+        {
+          "id": "q159",
+          "name": "Russia",
+          "aliases": [
+            "Rossiyskaya Federatsiya",
+            "Russian Federation",
+            "The Russian Federation",
+            "Росси́йская Федера́ция"
+          ],
+          "description": "country in Eastern Europe and Northern Asia, the largest in the world by area",
+          "popularity": 421,
+          "tier": "plankton"
+        },
+        {
+          "id": "q36",
+          "name": "Poland",
+          "aliases": [
+            "Polonia",
+            "Republic of Poland"
+          ],
+          "description": "country in Central Europe",
+          "popularity": 391,
+          "tier": "plankton"
+        },
+        {
+          "id": "q184",
+          "name": "Belarus",
+          "aliases": [
+            "Belorussia",
+            "Bielarus",
+            "Bielaruś",
+            "Bielorussia",
+            "Byelarossia",
+            "Byeloruss",
+            "Byelorussia",
+            "Republic of Belarus",
+            "Respublika Belarus'",
+            "Respublika Bielaruś",
+            "White Russia",
+            "White Ruthenia",
+            "Республика Беларусь",
+            "Рэспубліка Беларусь"
+          ],
+          "description": "country in Eastern Europe",
+          "popularity": 360,
+          "tier": "schooler"
+        },
+        {
+          "id": "q211",
+          "name": "Latvia",
+          "aliases": [
+            "Latveja",
+            "Latvejas Republika",
+            "Latvian Republic",
+            "Latvija",
+            "Latvijas Republika",
+            "Lettonia",
+            "Leţmо̄",
+            "Leţmо̄ Vabāmо̄",
+            "Republic of Latvia"
+          ],
+          "description": "sovereign state in northeastern Europe",
+          "popularity": 336,
+          "tier": "rare"
+        }
+      ]
+    },
+    {
+      "id": "countries-bordering-q38",
+      "text": "Name a country that shares a land border with Italy",
+      "source": "https://www.wikidata.org/wiki/Q38 (Wikidata, CC0; aliases from English Wikipedia redirects, CC BY-SA; as of 2026-12-01)",
+      "topic": "geography",
+      "family": "countries-bordering",
+      "answers": [
+        {
+          "id": "q142",
+          "name": "France",
+          "aliases": [
+            "Francia",
+            "Frankrich",
+            "Franzoesische Republik",
+            "Franzosische Republik",
+            "French Republic",
+            "Republic of france",
+            "Republik Frans",
+            "Republique francaise",
+            "République française"
+          ],
+          "description": "country in Western Europe and other continents (through its overseas territories in America, Africa and Oceania)",
+          "popularity": 428,
+          "tier": "plankton"
+        },
+        {
+          "id": "q39",
+          "name": "Switzerland",
+          "aliases": [
+            "Confederation Suisse",
+            "Confederazione Svizzera",
+            "Confoederatio Helvetica",
+            "Schweizerische Eidgenossenschaft",
+            "Swiss",
+            "Swiss Confederation",
+            "The Swiss Confederation"
+          ],
+          "description": "country in Central Europe",
+          "popularity": 387,
+          "tier": "plankton"
+        },
+        {
+          "id": "q40",
+          "name": "Austria",
+          "aliases": [
+            "Osterreich",
+            "Republik Osterreich"
+          ],
+          "description": "country in Central Europe",
+          "popularity": 372,
+          "tier": "plankton"
+        },
+        {
+          "id": "q237",
+          "name": "Vatican City",
+          "aliases": [
+            "CittA del vaticano",
+            "CittÃ del vaticano",
+            "Città del Vaticano",
+            "Civitas Vaticana",
+            "Holy See",
+            "Papal State",
+            "Roman Catholicism in the Vatican City",
+            "State of Vatican City",
+            "Stato della Città del Vaticano",
+            "Status Civitatis Vaticanae",
+            "The Vatican",
+            "The Vatican City",
+            "Vatican",
+            "Vatican City State"
+          ],
+          "description": "Holy See's independent state, an enclave within Rome, Italy",
+          "popularity": 343,
+          "tier": "schooler"
+        },
+        {
+          "id": "q215",
+          "name": "Slovenia",
+          "aliases": [
+            "Republic of Slovenia",
+            "Republika Slovenija",
+            "Slovenija",
+            "Szlovenia"
+          ],
+          "description": "country in Central Europe",
+          "popularity": 332,
+          "tier": "schooler"
+        },
+        {
+          "id": "q238",
+          "name": "San Marino",
+          "aliases": [
+            "Most Serene Republic of San Marino",
+            "Republic of San Marino",
+            "Ripóbblica d' San Marein"
+          ],
+          "description": "sovereign state in southern Europe, enclaved within Italy",
+          "popularity": 314,
+          "tier": "rare"
+        }
+      ]
+    },
+    {
+      "id": "countries-bordering-q39",
+      "text": "Name a country that shares a land border with Switzerland",
+      "source": "https://www.wikidata.org/wiki/Q39 (Wikidata, CC0; aliases from English Wikipedia redirects, CC BY-SA; as of 2026-12-01)",
+      "topic": "geography",
+      "family": "countries-bordering",
+      "answers": [
+        {
+          "id": "q142",
+          "name": "France",
+          "aliases": [
+            "Francia",
+            "Frankrich",
+            "Franzoesische Republik",
+            "French Republic",
+            "Republic of france",
+            "Republik Frans",
+            "Republique francaise",
+            "République française"
+          ],
+          "description": "country in Western Europe and other continents (through its overseas territories in America, Africa and Oceania)",
+          "popularity": 428,
+          "tier": "plankton"
+        },
+        {
+          "id": "q38",
+          "name": "Italy",
+          "aliases": [
+            "Italia",
+            "Italian Republic",
+            "Republic of Italy"
+          ],
+          "description": "country in southern Europe",
+          "popularity": 409,
+          "tier": "plankton"
+        },
+        {
+          "id": "q183",
+          "name": "Germany",
+          "aliases": [
+            "Bundesrepublik Deutschland",
+            "Federal Republic of Germany"
+          ],
+          "description": "country in Central Europe",
+          "popularity": 405,
+          "tier": "schooler"
+        },
+        {
+          "id": "q40",
+          "name": "Austria",
+          "aliases": [
+            "Osterreich",
+            "Republic of Austria",
+            "Republik Osterreich"
+          ],
+          "description": "country in Central Europe",
+          "popularity": 372,
+          "tier": "schooler"
+        },
+        {
+          "id": "q347",
+          "name": "Liechtenstein",
+          "aliases": [
+            "Furstentum Liechtenstein",
+            "Principality of Lichtenstein",
+            "Principality of Liechtenstein"
+          ],
+          "description": "country in Central Europe",
+          "popularity": 316,
+          "tier": "rare"
+        }
+      ]
+    },
+    {
+      "id": "countries-bordering-q40",
+      "text": "Name a country that shares a land border with Austria",
+      "source": "https://www.wikidata.org/wiki/Q40 (Wikidata, CC0; aliases from English Wikipedia redirects, CC BY-SA; as of 2026-12-01)",
+      "topic": "geography",
+      "family": "countries-bordering",
+      "answers": [
+        {
+          "id": "q38",
+          "name": "Italy",
+          "aliases": [
+            "Italia",
+            "Italian Republic",
+            "Republic of Italy"
+          ],
+          "description": "country in southern Europe",
+          "popularity": 409,
+          "tier": "plankton"
+        },
+        {
+          "id": "q183",
+          "name": "Germany",
+          "aliases": [
+            "Bundesrepublik Deutschland",
+            "Federal Republic of Germany"
+          ],
+          "description": "country in Central Europe",
+          "popularity": 405,
+          "tier": "plankton"
+        },
+        {
+          "id": "q39",
+          "name": "Switzerland",
+          "aliases": [
+            "Confederation Suisse",
+            "Confederazione Svizzera",
+            "Confoederatio Helvetica",
+            "Schweizerische Eidgenossenschaft",
+            "Swiss",
+            "Swiss Confederation",
+            "The Swiss Confederation"
+          ],
+          "description": "country in Central Europe",
+          "popularity": 387,
+          "tier": "plankton"
+        },
+        {
+          "id": "q28",
+          "name": "Hungary",
+          "aliases": [
+            "Magyar Koeztarsasag",
+            "Magyar Koztarsasag",
+            "Magyarorszag"
+          ],
+          "description": "country in Central Europe",
+          "popularity": 359,
+          "tier": "plankton"
+        },
+        {
+          "id": "q213",
+          "name": "Czech Republic",
+          "aliases": [
+            "Cechia",
+            "Ceska republika",
+            "Cesko",
+            "Csehorszag",
+            "Csehország",
+            "Czech Rep",
+            "Czechia",
+            "the Czech Republic",
+            "Česká republika"
+          ],
+          "description": "country in Central Europe",
+          "popularity": 355,
+          "tier": "schooler"
+        },
+        {
+          "id": "q214",
+          "name": "Slovakia",
+          "aliases": [
+            "Slovak Republic",
+            "Szlovákia"
+          ],
+          "description": "country in Central Europe",
+          "popularity": 341,
+          "tier": "schooler"
+        },
+        {
+          "id": "q215",
+          "name": "Slovenia",
+          "aliases": [
+            "Republic of Slovenia",
+            "Republika Slovenija",
+            "Slovenija",
+            "Szlovenia"
+          ],
+          "description": "country in Central Europe",
+          "popularity": 332,
+          "tier": "rare"
+        },
+        {
+          "id": "q347",
+          "name": "Liechtenstein",
+          "aliases": [
+            "Furstentum Liechtenstein",
+            "Principality of Lichtenstein",
+            "Principality of Liechtenstein"
+          ],
+          "description": "country in Central Europe",
+          "popularity": 316,
+          "tier": "rare"
+        }
+      ]
+    },
+    {
+      "id": "countries-bordering-q403",
+      "text": "Name a country that shares a land border with Serbia",
+      "source": "https://www.wikidata.org/wiki/Q403 (Wikidata, CC0; aliases from English Wikipedia redirects, CC BY-SA; as of 2026-12-01)",
+      "topic": "geography",
+      "family": "countries-bordering",
+      "answers": [
+        {
+          "id": "q222",
+          "name": "Albania",
+          "aliases": [
+            "People's Republic of Albania",
+            "People's Socialist Republic of Albania",
+            "Republic of Albania",
+            "Republika Popullore Socialiste e Shqiperise",
+            "Republika Popullore e Shqiperise",
+            "Republika e Shqipërisë",
+            "Shqiperi",
+            "Shqipni",
+            "Shqipnia",
+            "Shqipëri",
+            "Shqipëria",
+            "Shqipërisë",
+            "Αλβανία"
+          ],
+          "description": "country in southeastern Europe",
+          "popularity": 387,
+          "tier": "plankton"
+        },
+        {
+          "id": "q219",
+          "name": "Bulgaria",
+          "aliases": [
+            "Bulgarian Republic",
+            "Republic of Bulgaria"
+          ],
+          "description": "country in southeast Europe",
+          "popularity": 361,
+          "tier": "plankton"
+        },
+        {
+          "id": "q28",
+          "name": "Hungary",
+          "aliases": [
+            "Magyar Koeztarsasag",
+            "Magyar Koztarsasag",
+            "Magyarorszag"
+          ],
+          "description": "country in Central Europe",
+          "popularity": 359,
+          "tier": "plankton"
+        },
+        {
+          "id": "q224",
+          "name": "Croatia",
+          "aliases": [
+            "Republic of Croatia"
+          ],
+          "description": "country in Central Europe",
+          "popularity": 357,
+          "tier": "plankton"
+        },
+        {
+          "id": "q218",
+          "name": "Romania",
+          "aliases": [
+            "România",
+            "Roumania",
+            "Rumania"
+          ],
+          "description": "country in Southeast Europe",
+          "popularity": 349,
+          "tier": "schooler"
+        },
+        {
+          "id": "q225",
+          "name": "Bosnia and Herzegovina",
+          "aliases": [
+            "Bosne i Hercegovine",
+            "Bosnia",
+            "Bosnia & Herzegovina",
+            "Bosnia and Hercegovina",
+            "Bosnia-Herzegovina"
+          ],
+          "description": "country in Southeast Europe",
+          "popularity": 342,
+          "tier": "schooler"
+        },
+        {
+          "id": "q221",
+          "name": "North Macedonia",
+          "aliases": [
+            "FYR Macedonia",
+            "Former Yugoslav Republic of Macedonia",
+            "Macedonia",
+            "Macedonia-Skopje",
+            "Makedonia",
+            "N Macedonia",
+            "N. Macedonia",
+            "Republic of Macedonia",
+            "Republic of North Macedonia",
+            "Republic of Northern Macedonia",
+            "The Republic of Macedonia"
+          ],
+          "description": "country in southeastern Europe",
+          "popularity": 327,
+          "tier": "schooler"
+        },
+        {
+          "id": "q236",
+          "name": "Montenegro",
+          "aliases": [
+            "Cernogoria",
+            "Monténégro",
+            "Republic of Montenegro"
+          ],
+          "description": "country in southeastern Europe",
+          "popularity": 323,
+          "tier": "rare"
+        },
+        {
+          "id": "q1246",
+          "name": "Kosovo",
+          "aliases": [
+            "Kosova",
+            "Kosove",
+            "Kosovo*",
+            "Republic of Kosovo",
+            "Republika e Kosoves",
+            "🇽🇰"
+          ],
+          "description": "country in southeastern Europe",
+          "popularity": 285,
+          "tier": "rare"
+        }
+      ]
+    },
+    {
+      "id": "countries-bordering-q41",
+      "text": "Name a country that shares a land border with Greece",
+      "source": "https://www.wikidata.org/wiki/Q41 (Wikidata, CC0; aliases from English Wikipedia redirects, CC BY-SA; as of 2026-12-01)",
+      "topic": "geography",
+      "family": "countries-bordering",
+      "answers": [
+        {
+          "id": "q43",
+          "name": "Turkey",
+          "aliases": [
+            "Republic of Turkey",
+            "Republic of Turkiye",
+            "Republic of Türkiye",
+            "The Republic of Turkey",
+            "Tuerkiye Cumhuriyeti",
+            "Turkiye",
+            "Turkiye Cumhuriyeti",
+            "Turkïye",
+            "Türkiye"
+          ],
+          "description": "country in West Asia and Southeast Europe",
+          "popularity": 434,
+          "tier": "plankton"
+        },
+        {
+          "id": "q222",
+          "name": "Albania",
+          "aliases": [
+            "Albanian state",
+            "People's Republic of Albania",
+            "People's Socialist Republic of Albania",
+            "Republic of Albania",
+            "Republika Popullore Socialiste e Shqiperise",
+            "Republika Popullore e Shqiperise",
+            "Republika e Shqipërisë",
+            "Shqiperi",
+            "Shqipni",
+            "Shqipnia",
+            "Shqipëri",
+            "Shqipëria",
+            "Shqipërisë",
+            "Αλβανία"
+          ],
+          "description": "country in southeastern Europe",
+          "popularity": 387,
+          "tier": "plankton"
+        },
+        {
+          "id": "q219",
+          "name": "Bulgaria",
+          "aliases": [
+            "Bulgarian Republic",
+            "Republic of Bulgaria"
+          ],
+          "description": "country in southeast Europe",
+          "popularity": 361,
+          "tier": "schooler"
+        },
+        {
+          "id": "q221",
+          "name": "North Macedonia",
+          "aliases": [
+            "FYR Macedonia",
+            "Former Yugoslav Republic of Macedonia",
+            "Macedonia",
+            "Macedonia-Skopje",
+            "Makedonia",
+            "N. Macedonia",
+            "Republic of Macedonia",
+            "Republic of North Macedonia",
+            "Republic of Northern Macedonia",
+            "The Republic of Macedonia"
+          ],
+          "description": "country in southeastern Europe",
+          "popularity": 327,
+          "tier": "rare"
+        }
+      ]
+    },
+    {
+      "id": "countries-bordering-q414",
+      "text": "Name a country that shares a land border with Argentina",
+      "source": "https://www.wikidata.org/wiki/Q414 (Wikidata, CC0; aliases from English Wikipedia redirects, CC BY-SA; as of 2026-12-01)",
+      "topic": "geography",
+      "family": "countries-bordering",
+      "answers": [
+        {
+          "id": "q155",
+          "name": "Brazil",
+          "aliases": [
+            "Brasil",
+            "Federative Republic of Brazil",
+            "Republic of Brazil",
+            "Republica Federativa do Brasil"
+          ],
+          "description": "country in South America",
+          "popularity": 387,
+          "tier": "plankton"
+        },
+        {
+          "id": "q298",
+          "name": "Chile",
+          "aliases": [
+            "Chilean Republic",
+            "Chilé",
+            "Republic of Chile",
+            "State of Chile"
+          ],
+          "description": "country in South America",
+          "popularity": 384,
+          "tier": "plankton"
+        },
+        {
+          "id": "q77",
+          "name": "Uruguay",
+          "aliases": [
+            "Eastern Republic of Uruguay",
+            "Oriental Republic of Uruguay",
+            "Republic of Uruguay"
+          ],
+          "description": "sovereign state in South America",
+          "popularity": 325,
+          "tier": "schooler"
+        },
+        {
+          "id": "q750",
+          "name": "Bolivia",
+          "aliases": [
+            "Plurinational State of Bolivia",
+            "Republic of Bolivia",
+            "The Plurinational State of Bolivia",
+            "Volívia"
+          ],
+          "description": "sovereign state in South America",
+          "popularity": 314,
+          "tier": "schooler"
+        },
+        {
+          "id": "q733",
+          "name": "Paraguay",
+          "aliases": [
+            "Heart of South America",
+            "Republic of Paraguay"
+          ],
+          "description": "sovereign state in South America",
+          "popularity": 312,
+          "tier": "rare"
+        }
+      ]
+    },
+    {
+      "id": "countries-bordering-q419",
+      "text": "Name a country that shares a land border with Peru",
+      "source": "https://www.wikidata.org/wiki/Q419 (Wikidata, CC0; aliases from English Wikipedia redirects, CC BY-SA; as of 2026-12-01)",
+      "topic": "geography",
+      "family": "countries-bordering",
+      "answers": [
+        {
+          "id": "q155",
+          "name": "Brazil",
+          "aliases": [
+            "Brasil",
+            "Federative Republic of Brazil",
+            "Republic of Brazil",
+            "Republica Federativa do Brasil"
+          ],
+          "description": "country in South America",
+          "popularity": 387,
+          "tier": "plankton"
+        },
+        {
+          "id": "q298",
+          "name": "Chile",
+          "aliases": [
+            "Chilean Republic",
+            "Republic of Chile",
+            "República de Chile",
+            "State of Chile"
+          ],
+          "description": "country in South America",
+          "popularity": 384,
+          "tier": "plankton"
+        },
+        {
+          "id": "q739",
+          "name": "Colombia",
+          "aliases": [
+            "Colombiá",
+            "Republic of Colombia",
+            "The Republic of Colombia"
+          ],
+          "description": "country in South America",
+          "popularity": 367,
+          "tier": "schooler"
+        },
+        {
+          "id": "q736",
+          "name": "Ecuador",
+          "aliases": [
+            "Republic of Ecuador",
+            "Republic of Equator",
+            "Republic of the Equator",
+            "Republica del Ecuador",
+            "República del Ecuador",
+            "The Ecuadorian State"
+          ],
+          "description": "sovereign state in South America",
+          "popularity": 317,
+          "tier": "schooler"
+        },
+        {
+          "id": "q750",
+          "name": "Bolivia",
+          "aliases": [
+            "Plurinational State of Bolivia",
+            "Republic of Bolivia",
+            "The Plurinational State of Bolivia",
+            "Volívia"
+          ],
+          "description": "sovereign state in South America",
+          "popularity": 314,
+          "tier": "rare"
+        }
+      ]
+    },
+    {
+      "id": "countries-bordering-q43",
+      "text": "Name a country that shares a land border with Turkey",
+      "source": "https://www.wikidata.org/wiki/Q43 (Wikidata, CC0; aliases from English Wikipedia redirects, CC BY-SA; as of 2026-12-01)",
+      "topic": "geography",
+      "family": "countries-bordering",
+      "answers": [
+        {
+          "id": "q41",
+          "name": "Greece",
+          "aliases": [
+            "Eladha",
+            "Ellada",
+            "Elliniki Dimokratia",
+            "Elláda",
+            "Ellīnikī́ Dīmokratía",
+            "Eládha",
+            "Grcka",
+            "Greek Republic",
+            "Grčka",
+            "Hellas",
+            "Hellas, Greece",
+            "Hellenic Republic",
+            "Helláda",
+            "Heláda",
+            "Ελλάδα",
+            "Ελλαδα",
+            "Ελληνική Δημοκρατία",
+            "Ελληνικη Δημοκρατια"
+          ],
+          "description": "country in Southeast Europe",
+          "popularity": 378,
+          "tier": "plankton"
+        },
+        {
+          "id": "q794",
+          "name": "Iran",
+          "aliases": [
+            "Iran, Islamic Republic of",
+            "Irân",
+            "Irān",
+            "Islamic Rep. Iran",
+            "Islamic Republic of Iran",
+            "Jomhuri-ye Eslami-ye Iran",
+            "Republic of Iran",
+            "Revolutionary Iran"
+          ],
+          "description": "country in Western Asia",
+          "popularity": 378,
+          "tier": "plankton"
+        },
+        {
+          "id": "q227",
+          "name": "Azerbaijan",
+          "aliases": [
+            "Azərbaycan",
+            "Azərbaycan Respublikası",
+            "North Azerbaijan",
+            "Republic of Azerbaijan"
+          ],
+          "description": "country in the Caucasus in Eastern Europe and Western Asia",
+          "popularity": 364,
+          "tier": "plankton"
+        },
+        {
+          "id": "q219",
+          "name": "Bulgaria",
+          "aliases": [
+            "Bulgarian Republic",
+            "Republic of Bulgaria"
+          ],
+          "description": "country in southeast Europe",
+          "popularity": 361,
+          "tier": "plankton"
+        },
+        {
+          "id": "q399",
+          "name": "Armenia",
+          "aliases": [
+            "Hayastan",
+            "Hayastani Hanrapetut’yun",
+            "Republic of Armenia",
+            "Հայաստան"
+          ],
+          "description": "sovereign state in the South Caucasus region of Eurasia",
+          "popularity": 357,
+          "tier": "schooler"
+        },
+        {
+          "id": "q230",
+          "name": "Georgia",
+          "aliases": [
+            "Georgia Republic",
+            "Georgia country",
+            "Republic of Georgia",
+            "Sakartvelo"
+          ],
+          "description": "country in the Caucasus region of Europe and Asia",
+          "popularity": 351,
+          "tier": "schooler"
+        },
+        {
+          "id": "q796",
+          "name": "Iraq",
+          "aliases": [
+            "Al-‘Irāq",
+            "Iraqê",
+            "Irāq",
+            "Jumhuriyyat ul-ʿIraq",
+            "Jumhūriyyat ul-ʿIrāq",
+            "Republic of Iraq"
+          ],
+          "description": "sovereign state in Western Asia",
+          "popularity": 350,
+          "tier": "rare"
+        },
+        {
+          "id": "q858",
+          "name": "Syria",
+          "aliases": [
+            "Fourth Syrian Republic",
+            "Syrian Arab Republic",
+            "Sūriyā",
+            "الجمهورية العربية السوريا",
+            "الجمهورية العربية السورية",
+            "اَلْجُمْهُورِيَّةُ ٱلْعَرَبِيَّةُ ٱلْسُورِيَا",
+            "اَلْجُمْهُورِيَّةُ ٱلْعَرَبِيَّةُ ٱلْسُوْرِيَّة"
+          ],
+          "description": "country in West Asia",
+          "popularity": 338,
+          "tier": "rare"
+        }
+      ]
+    },
+    {
+      "id": "countries-bordering-q668",
+      "text": "Name a country that shares a land border with India",
+      "source": "https://www.wikidata.org/wiki/Q668 (Wikidata, CC0; aliases from English Wikipedia redirects, CC BY-SA; as of 2026-12-01)",
+      "topic": "geography",
+      "family": "countries-bordering",
+      "answers": [
+        {
+          "id": "q148",
+          "name": "People's Republic of China",
+          "aliases": [
+            "China",
+            "China PR",
+            "China, The People's Republic",
+            "Communist China",
+            "P. R. China",
+            "P.R. China",
+            "P.R.C.",
+            "PR China",
+            "PRC",
+            "PRoC",
+            "Peoples Republic of China",
+            "Peoples' Republic of China",
+            "People’s Republic of China",
+            "Red China",
+            "The PRC",
+            "Zhong Guo",
+            "Zhongguo",
+            "Zhonghua Renmin Gongheguo",
+            "Zhonghuá rénmín gònghéguó",
+            "the People's Republic of China"
+          ],
+          "description": "country in East Asia",
+          "popularity": 401,
+          "tier": "plankton"
+        },
+        {
+          "id": "q843",
+          "name": "Pakistan",
+          "aliases": [
+            "Hồi Quốc",
+            "Islamic Republic of Pakistan",
+            "Republic of Pakistan",
+            "Tây Hồi",
+            "اسلامی جمہوریہ پاکستان"
+          ],
+          "description": "sovereign state in South Asia",
+          "popularity": 357,
+          "tier": "plankton"
+        },
+        {
+          "id": "q902",
+          "name": "Bangladesh",
+          "aliases": [
+            "Bangla Desh",
+            "Country of Bengal",
+            "Land of Bengal",
+            "People's Republic of Bangladesh",
+            "Republic of Bangladesh"
+          ],
+          "description": "country in South Asia",
+          "popularity": 349,
+          "tier": "plankton"
+        },
+        {
+          "id": "q837",
+          "name": "Nepal",
+          "aliases": [
+            "Bal-bo",
+            "Bal-po'i yul",
+            "Bal-yul",
+            "Balbo",
+            "Balpo",
+            "Balpo-yul",
+            "Democratic Republic of Nepal",
+            "Federal Democratic Republic of Nepal",
+            "Federal Republic of Nepal",
+            "Naipala",
+            "Naipál",
+            "Naipála",
+            "Ne-pel",
+            "Necbal",
+            "Nehpal",
+            "Nei-pal",
+            "Nekbal",
+            "Nekpal",
+            "Nepala",
+            "Nepall",
+            "Nepaul",
+            "Nepál",
+            "Nercerri",
+            "Ni-po-lo",
+            "Ni-po-louo",
+            "Niepal",
+            "Nipal",
+            "Népaal",
+            "Népál",
+            "Pa-eul-pou",
+            "Pa-le-pou",
+            "Pa-lo-pou",
+            "Pai-pou",
+            "Palpa",
+            "Palpou",
+            "Paï-pou",
+            "Republic of Nepal"
+          ],
+          "description": "country in South Asia",
+          "popularity": 325,
+          "tier": "schooler"
+        },
+        {
+          "id": "q836",
+          "name": "Myanmar",
+          "aliases": [
+            "Birma",
+            "Birmania",
+            "Burma",
+            "Burma/Myanmar",
+            "Myanmar/Burma",
+            "Republic of Myanmar",
+            "Republic of the Union of Myanmar",
+            "Union of Burma"
+          ],
+          "description": "country in Southeast Asia",
+          "popularity": 318,
+          "tier": "schooler"
+        },
+        {
+          "id": "q917",
+          "name": "Bhutan",
+          "aliases": [
+            "Kingdom of Bhutan"
+          ],
+          "description": "sovereign state in South Asia",
+          "popularity": 306,
+          "tier": "rare"
+        }
+      ]
+    },
+    {
+      "id": "countries-bordering-q739",
+      "text": "Name a country that shares a land border with Colombia",
+      "source": "https://www.wikidata.org/wiki/Q739 (Wikidata, CC0; aliases from English Wikipedia redirects, CC BY-SA; as of 2026-12-01)",
+      "topic": "geography",
+      "family": "countries-bordering",
+      "answers": [
+        {
+          "id": "q155",
+          "name": "Brazil",
+          "aliases": [
+            "Brasil",
+            "Federative Republic of Brazil",
+            "Republic of Brazil",
+            "Republica Federativa do Brasil"
+          ],
+          "description": "country in South America",
+          "popularity": 387,
+          "tier": "plankton"
+        },
+        {
+          "id": "q717",
+          "name": "Venezuela",
+          "aliases": [
+            "BR Venezuela",
+            "Bolivarian Republic of Venezuela",
+            "Republic of Venezuela",
+            "Vzla"
+          ],
+          "description": "country in South America",
+          "popularity": 347,
+          "tier": "plankton"
+        },
+        {
+          "id": "q419",
+          "name": "Peru",
+          "aliases": [
+            "El Perú",
+            "Perù",
+            "Perú",
+            "Pérou",
+            "Republic of Peru",
+            "Republica del Peru",
+            "República del Perú"
+          ],
+          "description": "sovereign state in South America",
+          "popularity": 333,
+          "tier": "schooler"
+        },
+        {
+          "id": "q736",
+          "name": "Ecuador",
+          "aliases": [
+            "Republic of Ecuador",
+            "Republic of Equator",
+            "Republica del Ecuador",
+            "República del Ecuador",
+            "The Ecuadorian State"
+          ],
+          "description": "sovereign state in South America",
+          "popularity": 317,
+          "tier": "rare"
+        }
+      ]
+    },
+    {
+      "id": "countries-bordering-q79",
+      "text": "Name a country that shares a land border with Egypt",
+      "source": "https://www.wikidata.org/wiki/Q79 (Wikidata, CC0; aliases from English Wikipedia redirects, CC BY-SA; as of 2026-12-01)",
+      "topic": "geography",
+      "family": "countries-bordering",
+      "answers": [
+        {
+          "id": "q801",
+          "name": "Israel",
+          "aliases": [
+            "Dawlat Isra'il",
+            "Dawlat Isrā'īl",
+            "Israël",
+            "Medīnat Yisrā'el",
+            "State of Israel",
+            "Yisrael"
+          ],
+          "description": "country in West Asia",
+          "popularity": 380,
+          "tier": "plankton"
+        },
+        {
+          "id": "q1049",
+          "name": "Sudan",
+          "aliases": [
+            "Republic of Sudan",
+            "Republic of the Sudan",
+            "Soudan",
+            "Sudanese Republic",
+            "al-Sudan",
+            "as-Sudan",
+            "as-Sūdān",
+            "the Sudan"
+          ],
+          "description": "country in Northeast Africa",
+          "popularity": 335,
+          "tier": "plankton"
+        },
+        {
+          "id": "q1016",
+          "name": "Libya",
+          "aliases": [
+            "Libyan Republic",
+            "State of Libya"
+          ],
+          "description": "sovereign state in North Africa",
+          "popularity": 334,
+          "tier": "schooler"
+        },
+        {
+          "id": "q219060",
+          "name": "Palestine",
+          "aliases": [
+            "Occupied Palestinian Territory",
+            "Occupied Palestinian territories",
+            "Palestine State",
+            "Palestines",
+            "Palestinian Territory",
+            "Palestinian Territory, Occupied",
+            "Palestinian territories",
+            "State of Palestine",
+            "West Bank & Gaza Strip"
+          ],
+          "description": "political entity that enjoys incomplete recognition as a state, located in West Asia",
+          "popularity": 226,
+          "tier": "rare"
+        }
+      ]
+    },
+    {
+      "id": "countries-bordering-q794",
+      "text": "Name a country that shares a land border with Iran",
+      "source": "https://www.wikidata.org/wiki/Q794 (Wikidata, CC0; aliases from English Wikipedia redirects, CC BY-SA; as of 2026-12-01)",
+      "topic": "geography",
+      "family": "countries-bordering",
+      "answers": [
+        {
+          "id": "q43",
+          "name": "Turkey",
+          "aliases": [
+            "Republic of Turkey",
+            "Republic of Turkiye",
+            "Republic of Türkiye",
+            "The Republic of Turkey",
+            "Tuerkiye Cumhuriyeti",
+            "Turkiye",
+            "Turkïye",
+            "Türkiye"
+          ],
+          "description": "country in West Asia and Southeast Europe",
+          "popularity": 434,
+          "tier": "plankton"
+        },
+        {
+          "id": "q227",
+          "name": "Azerbaijan",
+          "aliases": [
+            "Azerbaidzan",
+            "Azərbaycan",
+            "Azərbaycan Respublikası",
+            "North Azerbaijan",
+            "Republic of Azerbaijan"
+          ],
+          "description": "country in the Caucasus in Eastern Europe and Western Asia",
+          "popularity": 364,
+          "tier": "plankton"
+        },
+        {
+          "id": "q889",
+          "name": "Afghanistan",
+          "aliases": [
+            "Affghanistan",
+            "Affghanisthan",
+            "Affghaunistan",
+            "Afghania",
+            "Afghanisthan",
+            "Afghaunistan",
+            "Afghaunistaun",
+            "Islamic Emirate of Afghanistan",
+            "New Afghanistan",
+            "Taliban Afghanistan",
+            "Talibani Afghanistan"
+          ],
+          "description": "country in Central and South Asia",
+          "popularity": 364,
+          "tier": "plankton"
+        },
+        {
+          "id": "q399",
+          "name": "Armenia",
+          "aliases": [
+            "Hayastan",
+            "Hayastani Hanrapetut’yun",
+            "Republic of Armenia",
+            "Հայաստան"
+          ],
+          "description": "sovereign state in the South Caucasus region of Eurasia",
+          "popularity": 357,
+          "tier": "schooler"
+        },
+        {
+          "id": "q843",
+          "name": "Pakistan",
+          "aliases": [
+            "Hồi Quốc",
+            "Islamic Republic of Pakistan",
+            "Republic of Pakistan",
+            "Tây Hồi",
+            "اسلامی جمہوریہ پاکستان"
+          ],
+          "description": "sovereign state in South Asia",
+          "popularity": 357,
+          "tier": "schooler"
+        },
+        {
+          "id": "q796",
+          "name": "Iraq",
+          "aliases": [
+            "Al-‘Irāq",
+            "Iraqê",
+            "Irāq",
+            "Jumhuriyyat ul-ʿIraq",
+            "Jumhūriyyat ul-ʿIrāq",
+            "Republic of Iraq"
+          ],
+          "description": "sovereign state in Western Asia",
+          "popularity": 350,
+          "tier": "rare"
+        },
+        {
+          "id": "q874",
+          "name": "Turkmenistan",
+          "aliases": [
+            "Tuerkmenistan",
+            "Turkmenia",
+            "Türkmenistan"
+          ],
+          "description": "country in Central Asia",
+          "popularity": 299,
+          "tier": "rare"
+        }
+      ]
+    },
+    {
+      "id": "countries-bordering-q796",
+      "text": "Name a country that shares a land border with Iraq",
+      "source": "https://www.wikidata.org/wiki/Q796 (Wikidata, CC0; aliases from English Wikipedia redirects, CC BY-SA; as of 2026-12-01)",
+      "topic": "geography",
+      "family": "countries-bordering",
+      "answers": [
+        {
+          "id": "q43",
+          "name": "Turkey",
+          "aliases": [
+            "Republic of Turkey",
+            "Republic of Turkiye",
+            "Republic of Türkiye",
+            "The Republic of Turkey",
+            "Tuerkiye Cumhuriyeti",
+            "Turkiye",
+            "Turkiye Cumhuriyeti",
+            "Turkïye",
+            "Türkiye"
+          ],
+          "description": "country in West Asia and Southeast Europe",
+          "popularity": 434,
+          "tier": "plankton"
+        },
+        {
+          "id": "q794",
+          "name": "Iran",
+          "aliases": [
+            "Iran, Islamic Republic of",
+            "Irân",
+            "Irān",
+            "Islamic Rep. Iran",
+            "Islamic Republic of Iran",
+            "Jomhuri-ye Eslami-ye Iran",
+            "Republic of Iran",
+            "Revolutionary Iran"
+          ],
+          "description": "country in Western Asia",
+          "popularity": 378,
+          "tier": "plankton"
+        },
+        {
+          "id": "q851",
+          "name": "Saudi Arabia",
+          "aliases": [
+            "Kingdom of Saudi Arabia",
+            "S. Arabia",
+            "Saudi",
+            "Saudi Arab"
+          ],
+          "description": "country in West Asia",
+          "popularity": 351,
+          "tier": "plankton"
+        },
+        {
+          "id": "q858",
+          "name": "Syria",
+          "aliases": [
+            "Fourth Syrian Republic",
+            "Syrian Arab Republic",
+            "الجمهورية العربية السوريا",
+            "الجمهورية العربية السورية",
+            "اَلْجُمْهُورِيَّةُ ٱلْعَرَبِيَّةُ ٱلْسُورِيَا",
+            "اَلْجُمْهُورِيَّةُ ٱلْعَرَبِيَّةُ ٱلْسُوْرِيَّة"
+          ],
+          "description": "country in West Asia",
+          "popularity": 338,
+          "tier": "schooler"
+        },
+        {
+          "id": "q810",
+          "name": "Jordan",
+          "aliases": [
+            "Giordania",
+            "Hashemite Jordan",
+            "Hashemite Kingdom",
+            "Hashemite Kingdom of Jordan",
+            "ISO 3166-1:JO",
+            "Kingdom of Jordan",
+            "State of Jordan",
+            "Yarden"
+          ],
+          "description": "country in West Asia",
+          "popularity": 314,
+          "tier": "schooler"
+        },
+        {
+          "id": "q817",
+          "name": "Kuwait",
+          "aliases": [
+            "Koweït",
+            "State of Kuwait"
+          ],
+          "description": "sovereign state in Western Asia",
+          "popularity": 306,
+          "tier": "rare"
+        }
+      ]
+    },
+    {
+      "id": "countries-bordering-q801",
+      "text": "Name a country that shares a land border with Israel",
+      "source": "https://www.wikidata.org/wiki/Q801 (Wikidata, CC0; aliases from English Wikipedia redirects, CC BY-SA; as of 2026-12-01)",
+      "topic": "geography",
+      "family": "countries-bordering",
+      "answers": [
+        {
+          "id": "q79",
+          "name": "Egypt",
+          "aliases": [
+            "Arab Rep. Egypt",
+            "Arab Republic of Egypt",
+            "Misr",
+            "Rep. Egypt",
+            "Republic of Egypt"
+          ],
+          "description": "country in Northeast Africa and Southwest Asia",
+          "popularity": 392,
+          "tier": "plankton"
+        },
+        {
+          "id": "q858",
+          "name": "Syria",
+          "aliases": [
+            "Fourth Syrian Republic",
+            "Syrian Arab Republic",
+            "Sūriyā",
+            "الجمهورية العربية السوريا",
+            "الجمهورية العربية السورية",
+            "اَلْجُمْهُورِيَّةُ ٱلْعَرَبِيَّةُ ٱلْسُورِيَا",
+            "اَلْجُمْهُورِيَّةُ ٱلْعَرَبِيَّةُ ٱلْسُوْرِيَّة"
+          ],
+          "description": "country in West Asia",
+          "popularity": 338,
+          "tier": "plankton"
+        },
+        {
+          "id": "q822",
+          "name": "Lebanon",
+          "aliases": [
+            "Lebanese Republic",
+            "Liban",
+            "Lubnan",
+            "Republic of Lebanon",
+            "State of Lebanon"
+          ],
+          "description": "country in West Asia",
+          "popularity": 330,
+          "tier": "schooler"
+        },
+        {
+          "id": "q810",
+          "name": "Jordan",
+          "aliases": [
+            "Giordania",
+            "Hashemite Jordan",
+            "Hashemite Kingdom",
+            "Hashemite Kingdom of Jordan",
+            "ISO 3166-1:JO",
+            "Kingdom of Jordan",
+            "State of Jordan",
+            "Yarden"
+          ],
+          "description": "country in West Asia",
+          "popularity": 314,
+          "tier": "rare"
+        }
+      ]
+    },
+    {
+      "id": "countries-bordering-q813",
+      "text": "Name a country that shares a land border with Kyrgyzstan",
+      "source": "https://www.wikidata.org/wiki/Q813 (Wikidata, CC0; aliases from English Wikipedia redirects, CC BY-SA; as of 2026-12-01)",
+      "topic": "geography",
+      "family": "countries-bordering",
+      "answers": [
+        {
+          "id": "q148",
+          "name": "People's Republic of China",
+          "aliases": [
+            "China",
+            "China PR",
+            "China, The People's Republic",
+            "Communist China",
+            "P. R. China",
+            "P.R. China",
+            "P.R.C.",
+            "PR China",
+            "PRC",
+            "PRoC",
+            "Peoples Republic of China",
+            "Peoples' Republic of China",
+            "People’s Republic of China",
+            "Red China",
+            "Zhong Guo",
+            "Zhongguo",
+            "Zhonghua Renmin Gongheguo",
+            "Zhonghuá rénmín gònghéguó",
+            "the People's Republic of China"
+          ],
+          "description": "country in East Asia",
+          "popularity": 401,
+          "tier": "plankton"
+        },
+        {
+          "id": "q232",
+          "name": "Kazakhstan",
+          "aliases": [
+            "Qazaqstan",
+            "Republic of Kazakhstan",
+            "Republic of Qazaqstan"
+          ],
+          "description": "sovereign state in Eastern Europe and Central Asia",
+          "popularity": 350,
+          "tier": "plankton"
+        },
+        {
+          "id": "q265",
+          "name": "Uzbekistan",
+          "aliases": [
+            "Republic of Uzbekistan"
+          ],
+          "description": "sovereign state in Central Asia",
+          "popularity": 310,
+          "tier": "schooler"
+        },
+        {
+          "id": "q863",
+          "name": "Tajikistan",
+          "aliases": [
+            "Republic of Tajikistan",
+            "Tadzikistan"
+          ],
+          "description": "sovereign state in Central Asia",
+          "popularity": 308,
+          "tier": "rare"
+        }
+      ]
+    },
+    {
+      "id": "countries-bordering-q843",
+      "text": "Name a country that shares a land border with Pakistan",
+      "source": "https://www.wikidata.org/wiki/Q843 (Wikidata, CC0; aliases from English Wikipedia redirects, CC BY-SA; as of 2026-12-01)",
+      "topic": "geography",
+      "family": "countries-bordering",
+      "answers": [
+        {
+          "id": "q668",
+          "name": "India",
+          "aliases": [
+            "Al Hind",
+            "Bharat",
+            "Bharat Ganarajya",
+            "Bharat country",
+            "Bharata",
+            "Bharatvarsh",
+            "Bhārat",
+            "Hindoostan",
+            "Hindustan",
+            "Indostan",
+            "Republic of India",
+            "Tenjiku",
+            "Tianzhu",
+            "印度共和国",
+            "印度共和國"
+          ],
+          "description": "country in South Asia",
+          "popularity": 404,
+          "tier": "plankton"
+        },
+        {
+          "id": "q148",
+          "name": "People's Republic of China",
+          "aliases": [
+            "China",
+            "China PR",
+            "China, The People's Republic",
+            "Communist China",
+            "P. R. China",
+            "P.R. China",
+            "P.R.C.",
+            "PR China",
+            "PRC",
+            "PRoC",
+            "Peoples' Republic of China",
+            "People’s Republic of China",
+            "Red China",
+            "The PRC",
+            "Zhong Guo",
+            "Zhongguo",
+            "Zhonghua Renmin Gongheguo",
+            "Zhonghuá rénmín gònghéguó",
+            "the People's Republic of China"
+          ],
+          "description": "country in East Asia",
+          "popularity": 401,
+          "tier": "plankton"
+        },
+        {
+          "id": "q794",
+          "name": "Iran",
+          "aliases": [
+            "Iran, Islamic Republic of",
+            "Irân",
+            "Irān",
+            "Islamic Rep. Iran",
+            "Islamic Republic of Iran",
+            "Jomhuri-ye Eslami-ye Iran",
+            "Republic of Iran",
+            "Revolutionary Iran"
+          ],
+          "description": "country in Western Asia",
+          "popularity": 378,
+          "tier": "schooler"
+        },
+        {
+          "id": "q889",
+          "name": "Afghanistan",
+          "aliases": [
+            "Affghanistan",
+            "Affghanisthan",
+            "Affghaunistan",
+            "Afghania",
+            "Afghanisthan",
+            "Afghaunistan",
+            "Afghaunistaun",
+            "Islamic Emirate of Afghanistan",
+            "New Afghanistan",
+            "Taliban Afghanistan",
+            "Talibani Afghanistan"
+          ],
+          "description": "country in Central and South Asia",
+          "popularity": 364,
+          "tier": "rare"
+        }
+      ]
+    },
+    {
+      "id": "countries-bordering-q858",
+      "text": "Name a country that shares a land border with Syria",
+      "source": "https://www.wikidata.org/wiki/Q858 (Wikidata, CC0; aliases from English Wikipedia redirects, CC BY-SA; as of 2026-12-01)",
+      "topic": "geography",
+      "family": "countries-bordering",
+      "answers": [
+        {
+          "id": "q43",
+          "name": "Turkey",
+          "aliases": [
+            "Republic of Turkey",
+            "Republic of Turkiye",
+            "Republic of Türkiye",
+            "The Republic of Turkey",
+            "Tuerkiye Cumhuriyeti",
+            "Turkiye",
+            "Turkiye Cumhuriyeti",
+            "Turkïye",
+            "Türkiye"
+          ],
+          "description": "country in West Asia and Southeast Europe",
+          "popularity": 434,
+          "tier": "plankton"
+        },
+        {
+          "id": "q801",
+          "name": "Israel",
+          "aliases": [
+            "Dawlat Isra'il",
+            "Dawlat Isrā'īl",
+            "Israël",
+            "Medīnat Yisrā'el",
+            "State of Israel",
+            "Yisrael"
+          ],
+          "description": "country in West Asia",
+          "popularity": 380,
+          "tier": "plankton"
+        },
+        {
+          "id": "q796",
+          "name": "Iraq",
+          "aliases": [
+            "Al-‘Irāq",
+            "Iraqê",
+            "Irāq",
+            "Jumhuriyyat ul-ʿIraq",
+            "Jumhūriyyat ul-ʿIrāq",
+            "Republic of Iraq"
+          ],
+          "description": "sovereign state in Western Asia",
+          "popularity": 350,
+          "tier": "schooler"
+        },
+        {
+          "id": "q822",
+          "name": "Lebanon",
+          "aliases": [
+            "Lebanese Republic",
+            "Liban",
+            "Lubnan",
+            "State of Lebanon"
+          ],
+          "description": "country in West Asia",
+          "popularity": 330,
+          "tier": "schooler"
+        },
+        {
+          "id": "q810",
+          "name": "Jordan",
+          "aliases": [
+            "Giordania",
+            "Hashemite Jordan",
+            "Hashemite Kingdom",
+            "Hashemite Kingdom of Jordan",
+            "ISO 3166-1:JO",
+            "Kingdom of Jordan",
+            "State of Jordan",
+            "Yarden"
+          ],
+          "description": "country in West Asia",
+          "popularity": 314,
+          "tier": "rare"
+        }
+      ]
+    },
+    {
+      "id": "countries-bordering-q869",
+      "text": "Name a country that shares a land border with Thailand",
+      "source": "https://www.wikidata.org/wiki/Q869 (Wikidata, CC0; aliases from English Wikipedia redirects, CC BY-SA; as of 2026-12-01)",
+      "topic": "geography",
+      "family": "countries-bordering",
+      "answers": [
+        {
+          "id": "q833",
+          "name": "Malaysia",
+          "aliases": [
+            "Federation of Malaysia",
+            "Malaysia Federation"
+          ],
+          "description": "country in Southeast Asia",
+          "popularity": 342,
+          "tier": "plankton"
+        },
+        {
+          "id": "q424",
+          "name": "Cambodia",
+          "aliases": [
+            "Camboya",
+            "Campuchia",
+            "Kambodzha",
+            "Kamboja",
+            "Kingdom of Cambodia",
+            "Kâmpuchea",
+            "Preah Reacheanachakr Kampuchea"
+          ],
+          "description": "country in Southeast Asia",
+          "popularity": 333,
+          "tier": "plankton"
+        },
+        {
+          "id": "q819",
+          "name": "Laos",
+          "aliases": [
+            "LPDR",
+            "Lao PDR",
+            "Lao People's Democratic Republic"
+          ],
+          "description": "country in Southeast Asia",
+          "popularity": 318,
+          "tier": "schooler"
+        },
+        {
+          "id": "q836",
+          "name": "Myanmar",
+          "aliases": [
+            "Birma",
+            "Birmania",
+            "Burma",
+            "Burma/Myanmar",
+            "Myanmar/Burma",
+            "Republic of Myanmar",
+            "Republic of the Union of Myanmar",
+            "Union of Burma"
+          ],
+          "description": "country in Southeast Asia",
+          "popularity": 318,
+          "tier": "schooler"
+        }
+      ]
+    },
+    {
+      "id": "countries-bordering-q889",
+      "text": "Name a country that shares a land border with Afghanistan",
+      "source": "https://www.wikidata.org/wiki/Q889 (Wikidata, CC0; aliases from English Wikipedia redirects, CC BY-SA; as of 2026-12-01)",
+      "topic": "geography",
+      "family": "countries-bordering",
+      "answers": [
+        {
+          "id": "q148",
+          "name": "People's Republic of China",
+          "aliases": [
+            "China",
+            "China PR",
+            "China, The People's Republic",
+            "Communist China",
+            "P. R. China",
+            "P.R. China",
+            "P.R.C.",
+            "PR China",
+            "PRC",
+            "PRoC",
+            "Peoples Republic of China",
+            "Peoples' Republic of China",
+            "People’s Republic of China",
+            "Red China",
+            "The PRC",
+            "Zhong Guo",
+            "Zhongguo",
+            "Zhonghua Renmin Gongheguo",
+            "Zhonghuá rénmín gònghéguó",
+            "the People's Republic of China"
+          ],
+          "description": "country in East Asia",
+          "popularity": 401,
+          "tier": "plankton"
+        },
+        {
+          "id": "q794",
+          "name": "Iran",
+          "aliases": [
+            "Iran, Islamic Republic of",
+            "Irân",
+            "Irān",
+            "Islamic Republic of Iran",
+            "Jomhuri-ye Eslami-ye Iran",
+            "Republic of Iran",
+            "Revolutionary Iran"
+          ],
+          "description": "country in Western Asia",
+          "popularity": 378,
+          "tier": "plankton"
+        },
+        {
+          "id": "q843",
+          "name": "Pakistan",
+          "aliases": [
+            "Hồi Quốc",
+            "Islamic Republic of Pakistan",
+            "Republic of Pakistan",
+            "Tây Hồi",
+            "اسلامی جمہوریہ پاکستان"
+          ],
+          "description": "sovereign state in South Asia",
+          "popularity": 357,
+          "tier": "plankton"
+        },
+        {
+          "id": "q265",
+          "name": "Uzbekistan",
+          "aliases": [
+            "Republic of Uzbekistan"
+          ],
+          "description": "sovereign state in Central Asia",
+          "popularity": 310,
+          "tier": "schooler"
+        },
+        {
+          "id": "q863",
+          "name": "Tajikistan",
+          "aliases": [
+            "Republic of Tajikistan",
+            "Tadzikistan"
+          ],
+          "description": "sovereign state in Central Asia",
+          "popularity": 308,
+          "tier": "schooler"
+        },
+        {
+          "id": "q874",
+          "name": "Turkmenistan",
+          "aliases": [
+            "Tuerkmenistan",
+            "Turkmenia",
+            "Türkmenistan"
+          ],
+          "description": "country in Central Asia",
+          "popularity": 299,
+          "tier": "rare"
+        }
+      ]
+    },
+    {
+      "id": "countries-bordering-q916",
+      "text": "Name a country that shares a land border with Angola",
+      "source": "https://www.wikidata.org/wiki/Q916 (Wikidata, CC0; aliases from English Wikipedia redirects, CC BY-SA; as of 2026-12-01)",
+      "topic": "geography",
+      "family": "countries-bordering",
+      "answers": [
+        {
+          "id": "q974",
+          "name": "Democratic Republic of the Congo",
+          "aliases": [
+            "Congo Kinshasa",
+            "Congo-Kinshasa",
+            "Congo–Kinshasa",
+            "D.R.C.",
+            "DR Congo",
+            "DR Kongo",
+            "DRC",
+            "Dem Rep of Congo",
+            "Dem Rep of the Congo",
+            "Dem. Rep. Congo",
+            "Dem. Republic of Congo",
+            "Dem. Republic of the Congo",
+            "Democratic Republic of Congo",
+            "Kongo-Kinshasa",
+            "Republique democratique du Congo",
+            "République Démocratique du Congo",
+            "The Democratic Republic of the Congo",
+            "Zaire"
+          ],
+          "description": "country in Central Africa",
+          "popularity": 335,
+          "tier": "plankton"
+        },
+        {
+          "id": "q1030",
+          "name": "Namibia",
+          "aliases": [
+            "Rephaboliki ya Namibia",
+            "Republic of Namibia",
+            "Republiki Namibiab dib"
+          ],
+          "description": "country in Southern Africa",
+          "popularity": 317,
+          "tier": "plankton"
+        },
+        {
+          "id": "q953",
+          "name": "Zambia",
+          "aliases": [
+            "Republic of Zambia"
+          ],
+          "description": "country at the crossroads of Central and Southern Africa",
+          "popularity": 309,
+          "tier": "schooler"
+        },
+        {
+          "id": "q971",
+          "name": "Republic of the Congo",
+          "aliases": [
+            "Braza",
+            "Congo Brazzaville",
+            "Congo Republic",
+            "Congo-Brazzaville",
+            "Congo–Brazzaville",
+            "RO Congo",
+            "Rep of Congo",
+            "Rep. Congo",
+            "Republic of Congo",
+            "Republique du Congo",
+            "République du Congo",
+            "The Republic of the Congo",
+            "West Congo"
+          ],
+          "description": "country in Central Africa, capital Brazzaville",
+          "popularity": 300,
+          "tier": "rare"
+        }
+      ]
+    },
+    {
+      "id": "countries-bordering-q974",
+      "text": "Name a country that shares a land border with Democratic Republic of the Congo",
+      "source": "https://www.wikidata.org/wiki/Q974 (Wikidata, CC0; aliases from English Wikipedia redirects, CC BY-SA; as of 2026-12-01)",
+      "topic": "geography",
+      "family": "countries-bordering",
+      "answers": [
+        {
+          "id": "q916",
+          "name": "Angola",
+          "aliases": [
+            "Ngola",
+            "Republic of Angola",
+            "🇦🇴️"
+          ],
+          "description": "country on the west coast of Southern Africa",
+          "popularity": 325,
+          "tier": "plankton"
+        },
+        {
+          "id": "q924",
+          "name": "Tanzania",
+          "aliases": [
+            "Republic of Tanzania",
+            "Tanzania, United Republic of",
+            "United Republic of Tanganyika and Zanzibar",
+            "United Republic of Tanzania"
+          ],
+          "description": "country in East Africa",
+          "popularity": 321,
+          "tier": "plankton"
+        },
+        {
+          "id": "q1036",
+          "name": "Uganda",
+          "aliases": [
+            "+256",
+            "Ouganda",
+            "Pearl of Africa",
+            "Republic of Uganda",
+            "The Republic of Uganda",
+            "Ugandah"
+          ],
+          "description": "country in East Africa",
+          "popularity": 312,
+          "tier": "plankton"
+        },
+        {
+          "id": "q953",
+          "name": "Zambia",
+          "aliases": [
+            "Republic of Zambia"
+          ],
+          "description": "country at the crossroads of Central and Southern Africa",
+          "popularity": 309,
+          "tier": "plankton"
+        },
+        {
+          "id": "q967",
+          "name": "Burundi",
+          "aliases": [
+            "Gouvernement du Burundi",
+            "Republic of Burundi",
+            "Republika y'Uburundi"
+          ],
+          "description": "sovereign state in Africa",
+          "popularity": 304,
+          "tier": "schooler"
+        },
+        {
+          "id": "q1037",
+          "name": "Rwanda",
+          "aliases": [
+            "Republic of Rwanda",
+            "The Land of a Thousand Hills"
+          ],
+          "description": "country in East Africa",
+          "popularity": 303,
+          "tier": "schooler"
+        },
+        {
+          "id": "q929",
+          "name": "Central African Republic",
+          "aliases": [
+            "CAR",
+            "Central Africa",
+            "Republique centrafricaine",
+            "République Centrafricaine",
+            "The Central African Republic"
+          ],
+          "description": "country in Central Africa",
+          "popularity": 302,
+          "tier": "schooler"
+        },
+        {
+          "id": "q971",
+          "name": "Republic of the Congo",
+          "aliases": [
+            "Braza",
+            "Congo",
+            "Congo Brazzaville",
+            "Congo Republic",
+            "Congo-Brazzaville",
+            "Congo–Brazzaville",
+            "RO Congo",
+            "Rep Congo",
+            "Rep of Congo",
+            "Rep. Congo",
+            "Republic of Congo",
+            "Republique du Congo",
+            "République du Congo",
+            "The Republic of the Congo",
+            "West Congo"
+          ],
+          "description": "country in Central Africa, capital Brazzaville",
+          "popularity": 300,
+          "tier": "rare"
+        },
+        {
+          "id": "q958",
+          "name": "South Sudan",
+          "aliases": [
+            "Republic of South Sudan",
+            "S Sudan",
+            "Southern Sudan",
+            "The Republic of South Sudan"
+          ],
+          "description": "country in East Africa",
+          "popularity": 283,
+          "tier": "rare"
+        }
+      ]
+    }
+  ]
+}

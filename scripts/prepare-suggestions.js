@@ -1,10 +1,24 @@
 import { randomUUID } from 'node:crypto'
-import { renameSync, rmSync, writeFileSync } from 'node:fs'
+import { readdirSync, renameSync, rmSync, writeFileSync } from 'node:fs'
+import { fileURLToPath } from 'node:url'
 import { loadDemoPack } from '../server/demo-pack.js'
 import { artifactPath, createEncoder, digest, dimensions, embeddingRows, encoderRevision, readArtifact, vectorBytes } from '../server/embeddings.js'
 
-const [file] = process.argv.slice(2)
-if (!file) throw new Error('Usage: npm run prepare:suggestions -- <pack-file>')
+// Writes `<pack>.suggestions.bin` beside a pack: one MiniLM vector per answer,
+// for meaning-based suggestions. `--all` prepares every pack in content/packs.
+// Unchanged answers reuse their vectors, and the model loads once.
+const [arg] = process.argv.slice(2)
+if (!arg) throw new Error('Usage: npm run prepare:suggestions -- <pack-file> | --all')
+const folder = fileURLToPath(new URL('../content/packs/', import.meta.url))
+const files = arg === '--all'
+  ? readdirSync(folder).filter((name) => name.endsWith('.json')).sort().map((name) => `${folder}${name}`)
+  : [arg]
+let encoder
+const encode = async (texts) => (await (encoder ??= createEncoder()))(texts)
+
+for (const file of files) await prepare(file)
+
+async function prepare(file) {
 const pack = loadDemoPack(file)
 const rows = embeddingRows(pack)
 const output = artifactPath(file)
@@ -19,7 +33,6 @@ try {
 
 const missing = [...new Map(rows.filter(({ hash }) => !known.has(hash)).map((row) => [row.hash, row])).values()]
 if (missing.length) {
-  const encode = await createEncoder()
   for (let i = 0; i < missing.length; i += 32) {
     const batch = missing.slice(i, i + 32)
     const values = await encode(batch.map(({ text }) => text))
@@ -44,3 +57,4 @@ try {
   rmSync(temporary, { force: true })
 }
 console.log(`Prepared ${rows.length} rows, encoded ${missing.length} distinct records: ${output}`)
+}

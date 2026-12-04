@@ -35,7 +35,7 @@ test('the host chooses the game, and reveals advance unless paused', async ({ br
 
   // Defaults: the server's pack, shuffled, auto-advancing after 10 s.
   const summary = ada.locator('#settings-summary')
-  await expect(summary).toHaveText('Starter pack · 3 rounds, shuffled · 25 s to answer · next prompt after 10 s')
+  await expect(summary).toHaveText('Starter · 3 rounds, shuffled · 25 s to answer · next prompt after 10 s')
 
   // Each change reaches the players at once. Rounds is a stepper bounded by
   // the pack's size; the other choices are button rows.
@@ -43,23 +43,23 @@ test('the host chooses the game, and reveals advance unless paused', async ({ br
   await expect(host.getByRole('button', { name: 'More rounds' })).toBeDisabled()
   await host.getByRole('button', { name: 'Fewer rounds' }).click()
   await expect(rounds).toHaveText('2')
-  await host.getByRole('radio', { name: 'Pack order' }).check()
+  await host.getByRole('radio', { name: 'In order' }).check()
   const group = (name) => host.getByRole('radiogroup', { name })
   await group('Answer time').getByRole('radio', { name: '15 s', exact: true }).check()
   await group('Reveal length').getByRole('radio', { name: '5 s', exact: true }).check()
-  await expect(summary).toHaveText('Starter pack · 2 rounds · 15 s to answer · next prompt after 5 s')
+  await expect(summary).toHaveText('Starter · 2 rounds · 15 s to answer · next prompt after 5 s')
   const auto = host.getByRole('switch', { name: 'Auto-advance' })
   await auto.uncheck()
   await expect(group('Reveal length').getByRole('radio', { name: '5 s', exact: true })).toBeDisabled()
-  await expect(summary).toHaveText('Starter pack · 2 rounds · 15 s to answer · host moves on')
+  await expect(summary).toHaveText('Starter · 2 rounds · 15 s to answer · host moves on')
   await auto.check()
 
   // The pack list switches packs and resets rounds to the new pack's size.
-  await host.getByLabel('Pack', { exact: true }).selectOption('classroom')
+  await host.getByLabel('Topic', { exact: true }).selectOption('classroom')
   await expect(rounds).toHaveText('7')
-  await host.getByLabel('Pack', { exact: true }).selectOption('fixture')
+  await host.getByLabel('Topic', { exact: true }).selectOption('fixture')
   await host.getByRole('button', { name: 'Fewer rounds' }).click()
-  await expect(summary).toHaveText('Starter pack · 2 rounds · 15 s to answer · next prompt after 5 s')
+  await expect(summary).toHaveText('Starter · 2 rounds · 15 s to answer · next prompt after 5 s')
 
   await join(bo, code, 'Bo', '🦙')
   await host.getByRole('button', { name: 'Start the climb (2)' }).click()

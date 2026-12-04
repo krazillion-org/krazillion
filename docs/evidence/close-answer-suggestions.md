@@ -64,3 +64,49 @@ On “Name a programming language.” a player submitted “the one with gorouti
 With the server key and default settings, the game offered **Use Go**.
 Confirming it locked in Go for 30 points. With the same key and `--no-jev`,
 the same submission returned ordinary retry feedback without a suggestion.
+
+## 2026-12-04 · Demo, generated topics and Jev in one server
+
+Milan and Claude, on `bank-and-jev`, following [the plan](../plans/bank-and-jev.md).
+
+- **Merge.** `bank-generator` (generated topic packs and Random) merged into `main` (Jason's Demo pack with Jev). Only `render.yaml`, `server/index.js`, `README.md`, `docs/README.md` and `docs/status.md` conflicted.
+  - The generated-pack test assumed every file in `content/packs/` was generated, so it now skips the curated `professor-demo.json`.
+- **One server for everything.**
+  - `--demo-pack` now works with `--content`. The Demo file is skipped in the topic folder, and Random draws only from the topics.
+  - Prompt ids must be unique across all loaded packs.
+  - The meaning search covers any prompt whose pack has prepared vectors, through one shortlist worker, so MiniLM loads once.
+  - Jev is on for Demo by default. `--jev-topics` adds the topics, and `--no-jev` turns it off.
+  - A pack without vectors stays spelling-only.
+- **Vectors for every pack.**
+  - `npm run prepare:suggestions -- --all` prepared all six packs (5,269 answers, 8.4 MB, gitignored) in 9.6 s on Milan's laptop, including the model's first load.
+  - A rerun reused every vector in 0.2 s.
+  - `render.yaml` now builds with `build:all` and starts with `start:all`.
+- **Memory (RSS, local):**
+
+  | Server configuration | RSS |
+  |---|---|
+  | Spelling only (no key) | 84 MiB |
+  | Jev for Demo | 240 MiB |
+  | Jev for Demo and every topic | 281 MiB |
+
+  Render's free plan allows 512 MB, so measure there after the next deploy.
+- **Shortlist coverage on the generated labels.** This measures how often the intended answer reaches the 20-answer shortlist, with no Jev call:
+
+  | Topic | Tuning | Held-out |
+  |---|---|---|
+  | Books | 25/26 | 9/11 |
+  | Games | 24/25 | 6/6 |
+  | Geography | 23/23 | 11/11 |
+  | Movies & TV | 20/23 | 13/14 |
+  | Music | 24/26 | 12/14 |
+  | **Total** | **116/123 (94%)** | **51/56 (91%)** |
+
+  - Retrieval took about 2 ms at p95.
+  - The misses are mostly foreign-language or alternate titles held back as aliases ("Den siste glæde", "L'assedio", "Obtener Un Si"), which neither meaning nor spelling links to the English name.
+  - This is just under the [suggestions plan](../plans/close-answer-suggestions.md)'s 95% target.
+- Gate:
+  - `npm test` passed 79 tests, adding a network test with a fake Jev. It checks that Demo, a topic with vectors and Random's rounds get suggestions, while a topic without vectors and the built-in packs don't, and that Demo is the default and isn't in Random. It also adds a duplicate-prompt-id test.
+  - Planted bugs each failed a test: Jev for the Demo pack only, no duplicate-id check, and Jev for packs without vectors.
+  - `npm run test:multiplayer` passed 9 tests, and `npm run test:classroom` passed with 30 players and 7 of 7 rounds.
+- **Not yet measured:** Jev itself on the topic labels (`--jev-tuning`, then `--jev-held-out`): correct and wrong suggestions, and cost per 1,000 guesses. That needs `TYPESAFE_API_KEY`, which isn't in this shell. Until then the topics stay spelling-only in `render.yaml`.
+- **Turned on for topics.** Milan tested Jev on the generated topics locally with his key, and it worked. `render.yaml` now starts with `--jev-topics`. The eval measurement above (wrong suggestions and cost per 1,000 guesses) is still to run.

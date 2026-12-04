@@ -1,0 +1,1202 @@
+[
+  {
+    "prompt": "countries-bordering-q1016",
+    "family": "countries-bordering",
+    "kind": "same kind, not an answer",
+    "guess": "Norway",
+    "answer": null,
+    "split": "tuning"
+  },
+  {
+    "prompt": "countries-bordering-q1016",
+    "family": "countries-bordering",
+    "kind": "same kind, not an answer",
+    "guess": "Pakistan",
+    "answer": null,
+    "split": "tuning"
+  },
+  {
+    "prompt": "countries-bordering-q1016",
+    "family": "countries-bordering",
+    "kind": "held-back alias",
+    "guess": "the Sudan",
+    "answer": "q1049",
+    "split": "tuning"
+  },
+  {
+    "prompt": "countries-bordering-q1033",
+    "family": "countries-bordering",
+    "kind": "held-back alias",
+    "guess": "Republic of Niger",
+    "answer": "q1032",
+    "split": "tuning"
+  },
+  {
+    "prompt": "countries-bordering-q1033",
+    "family": "countries-bordering",
+    "kind": "same kind, not an answer",
+    "guess": "Saudi Arabia",
+    "answer": null,
+    "split": "tuning"
+  },
+  {
+    "prompt": "countries-bordering-q1033",
+    "family": "countries-bordering",
+    "kind": "same kind, not an answer",
+    "guess": "Turkey",
+    "answer": null,
+    "split": "tuning"
+  },
+  {
+    "prompt": "countries-bordering-q1049",
+    "family": "countries-bordering",
+    "kind": "held-back alias",
+    "guess": "Arab Rep. Egypt",
+    "answer": "q79",
+    "split": "tuning"
+  },
+  {
+    "prompt": "countries-bordering-q1049",
+    "family": "countries-bordering",
+    "kind": "same kind, not an answer",
+    "guess": "Hungary",
+    "answer": null,
+    "split": "tuning"
+  },
+  {
+    "prompt": "countries-bordering-q1049",
+    "family": "countries-bordering",
+    "kind": "same kind, not an answer",
+    "guess": "Tunisia",
+    "answer": null,
+    "split": "held-out"
+  },
+  {
+    "prompt": "countries-bordering-q114",
+    "family": "countries-bordering",
+    "kind": "same kind, not an answer",
+    "guess": "Chad",
+    "answer": null,
+    "split": "tuning"
+  },
+  {
+    "prompt": "countries-bordering-q114",
+    "family": "countries-bordering",
+    "kind": "same kind, not an answer",
+    "guess": "Croatia",
+    "answer": null,
+    "split": "held-out"
+  },
+  {
+    "prompt": "countries-bordering-q114",
+    "family": "countries-bordering",
+    "kind": "held-back alias",
+    "guess": "Republic of Tanzania",
+    "answer": "q924",
+    "split": "tuning"
+  },
+  {
+    "prompt": "countries-bordering-q115",
+    "family": "countries-bordering",
+    "kind": "same kind, not an answer",
+    "guess": "Israel",
+    "answer": null,
+    "split": "tuning"
+  },
+  {
+    "prompt": "countries-bordering-q115",
+    "family": "countries-bordering",
+    "kind": "held-back alias",
+    "guess": "North Sudan",
+    "answer": "q1049",
+    "split": "tuning"
+  },
+  {
+    "prompt": "countries-bordering-q115",
+    "family": "countries-bordering",
+    "kind": "same kind, not an answer",
+    "guess": "Russia",
+    "answer": null,
+    "split": "held-out"
+  },
+  {
+    "prompt": "countries-bordering-q142",
+    "family": "countries-bordering",
+    "kind": "same kind, not an answer",
+    "guess": "Albania",
+    "answer": null,
+    "split": "tuning"
+  },
+  {
+    "prompt": "countries-bordering-q142",
+    "family": "countries-bordering",
+    "kind": "same kind, not an answer",
+    "guess": "Azerbaijan",
+    "answer": null,
+    "split": "tuning"
+  },
+  {
+    "prompt": "countries-bordering-q142",
+    "family": "countries-bordering",
+    "kind": "held-back alias",
+    "guess": "Kingdom of Belgium",
+    "answer": "q31",
+    "split": "held-out"
+  },
+  {
+    "prompt": "countries-bordering-q148",
+    "family": "countries-bordering",
+    "kind": "held-back alias",
+    "guess": "Afghanisthan",
+    "answer": "q889",
+    "split": "held-out"
+  },
+  {
+    "prompt": "countries-bordering-q148",
+    "family": "countries-bordering",
+    "kind": "same kind, not an answer",
+    "guess": "Azerbaijan",
+    "answer": null,
+    "split": "tuning"
+  },
+  {
+    "prompt": "countries-bordering-q148",
+    "family": "countries-bordering",
+    "kind": "same kind, not an answer",
+    "guess": "Cameroon",
+    "answer": null,
+    "split": "held-out"
+  },
+  {
+    "prompt": "countries-bordering-q155",
+    "family": "countries-bordering",
+    "kind": "same kind, not an answer",
+    "guess": "People's Republic of China",
+    "answer": null,
+    "split": "tuning"
+  },
+  {
+    "prompt": "countries-bordering-q155",
+    "family": "countries-bordering",
+    "kind": "same kind, not an answer",
+    "guess": "Poland",
+    "answer": null,
+    "split": "tuning"
+  },
+  {
+    "prompt": "countries-bordering-q155",
+    "family": "countries-bordering",
+    "kind": "held-back alias",
+    "guess": "Republic of Venezuela",
+    "answer": "q717",
+    "split": "tuning"
+  },
+  {
+    "prompt": "countries-bordering-q159",
+    "family": "countries-bordering",
+    "kind": "same kind, not an answer",
+    "guess": "Angola",
+    "answer": null,
+    "split": "held-out"
+  },
+  {
+    "prompt": "countries-bordering-q159",
+    "family": "countries-bordering",
+    "kind": "same kind, not an answer",
+    "guess": "Chile",
+    "answer": null,
+    "split": "held-out"
+  },
+  {
+    "prompt": "countries-bordering-q159",
+    "family": "countries-bordering",
+    "kind": "held-back alias",
+    "guess": "The PRC",
+    "answer": "q148",
+    "split": "tuning"
+  },
+  {
+    "prompt": "countries-bordering-q183",
+    "family": "countries-bordering",
+    "kind": "same kind, not an answer",
+    "guess": "Albania",
+    "answer": null,
+    "split": "tuning"
+  },
+  {
+    "prompt": "countries-bordering-q183",
+    "family": "countries-bordering",
+    "kind": "held-back alias",
+    "guess": "Czechia",
+    "answer": "q213",
+    "split": "tuning"
+  },
+  {
+    "prompt": "countries-bordering-q183",
+    "family": "countries-bordering",
+    "kind": "same kind, not an answer",
+    "guess": "Libya",
+    "answer": null,
+    "split": "tuning"
+  },
+  {
+    "prompt": "countries-bordering-q184",
+    "family": "countries-bordering",
+    "kind": "same kind, not an answer",
+    "guess": "Colombia",
+    "answer": null,
+    "split": "tuning"
+  },
+  {
+    "prompt": "countries-bordering-q184",
+    "family": "countries-bordering",
+    "kind": "same kind, not an answer",
+    "guess": "Finland",
+    "answer": null,
+    "split": "held-out"
+  },
+  {
+    "prompt": "countries-bordering-q184",
+    "family": "countries-bordering",
+    "kind": "held-back alias",
+    "guess": "Polonia",
+    "answer": "q36",
+    "split": "held-out"
+  },
+  {
+    "prompt": "countries-bordering-q211",
+    "family": "countries-bordering",
+    "kind": "held-back alias",
+    "guess": "Byelorussia",
+    "answer": "q184",
+    "split": "held-out"
+  },
+  {
+    "prompt": "countries-bordering-q211",
+    "family": "countries-bordering",
+    "kind": "same kind, not an answer",
+    "guess": "Chile",
+    "answer": null,
+    "split": "tuning"
+  },
+  {
+    "prompt": "countries-bordering-q211",
+    "family": "countries-bordering",
+    "kind": "same kind, not an answer",
+    "guess": "India",
+    "answer": null,
+    "split": "tuning"
+  },
+  {
+    "prompt": "countries-bordering-q212",
+    "family": "countries-bordering",
+    "kind": "same kind, not an answer",
+    "guess": "Iran",
+    "answer": null,
+    "split": "held-out"
+  },
+  {
+    "prompt": "countries-bordering-q212",
+    "family": "countries-bordering",
+    "kind": "same kind, not an answer",
+    "guess": "Kenya",
+    "answer": null,
+    "split": "tuning"
+  },
+  {
+    "prompt": "countries-bordering-q212",
+    "family": "countries-bordering",
+    "kind": "held-back alias",
+    "guess": "Республика Беларусь",
+    "answer": "q184",
+    "split": "tuning"
+  },
+  {
+    "prompt": "countries-bordering-q214",
+    "family": "countries-bordering",
+    "kind": "held-back alias",
+    "guess": "Ceska republika",
+    "answer": "q213",
+    "split": "held-out"
+  },
+  {
+    "prompt": "countries-bordering-q214",
+    "family": "countries-bordering",
+    "kind": "same kind, not an answer",
+    "guess": "Kazakhstan",
+    "answer": null,
+    "split": "tuning"
+  },
+  {
+    "prompt": "countries-bordering-q214",
+    "family": "countries-bordering",
+    "kind": "same kind, not an answer",
+    "guess": "Norway",
+    "answer": null,
+    "split": "tuning"
+  },
+  {
+    "prompt": "countries-bordering-q215",
+    "family": "countries-bordering",
+    "kind": "held-back alias",
+    "guess": "Italia",
+    "answer": "q38",
+    "split": "tuning"
+  },
+  {
+    "prompt": "countries-bordering-q215",
+    "family": "countries-bordering",
+    "kind": "same kind, not an answer",
+    "guess": "Pakistan",
+    "answer": null,
+    "split": "held-out"
+  },
+  {
+    "prompt": "countries-bordering-q215",
+    "family": "countries-bordering",
+    "kind": "same kind, not an answer",
+    "guess": "Tunisia",
+    "answer": null,
+    "split": "held-out"
+  },
+  {
+    "prompt": "countries-bordering-q218",
+    "family": "countries-bordering",
+    "kind": "same kind, not an answer",
+    "guess": "France",
+    "answer": null,
+    "split": "tuning"
+  },
+  {
+    "prompt": "countries-bordering-q218",
+    "family": "countries-bordering",
+    "kind": "same kind, not an answer",
+    "guess": "Poland",
+    "answer": null,
+    "split": "tuning"
+  },
+  {
+    "prompt": "countries-bordering-q218",
+    "family": "countries-bordering",
+    "kind": "held-back alias",
+    "guess": "Ukraïna",
+    "answer": "q212",
+    "split": "held-out"
+  },
+  {
+    "prompt": "countries-bordering-q219",
+    "family": "countries-bordering",
+    "kind": "same kind, not an answer",
+    "guess": "People's Republic of China",
+    "answer": null,
+    "split": "tuning"
+  },
+  {
+    "prompt": "countries-bordering-q219",
+    "family": "countries-bordering",
+    "kind": "held-back alias",
+    "guess": "Roumania",
+    "answer": "q218",
+    "split": "tuning"
+  },
+  {
+    "prompt": "countries-bordering-q219",
+    "family": "countries-bordering",
+    "kind": "same kind, not an answer",
+    "guess": "Somalia",
+    "answer": null,
+    "split": "held-out"
+  },
+  {
+    "prompt": "countries-bordering-q221",
+    "family": "countries-bordering",
+    "kind": "same kind, not an answer",
+    "guess": "Chile",
+    "answer": null,
+    "split": "held-out"
+  },
+  {
+    "prompt": "countries-bordering-q221",
+    "family": "countries-bordering",
+    "kind": "same kind, not an answer",
+    "guess": "Kazakhstan",
+    "answer": null,
+    "split": "tuning"
+  },
+  {
+    "prompt": "countries-bordering-q221",
+    "family": "countries-bordering",
+    "kind": "held-back alias",
+    "guess": "People's Socialist Republic of Albania",
+    "answer": "q222",
+    "split": "tuning"
+  },
+  {
+    "prompt": "countries-bordering-q222",
+    "family": "countries-bordering",
+    "kind": "held-back alias",
+    "guess": "FYR Macedonia",
+    "answer": "q221",
+    "split": "held-out"
+  },
+  {
+    "prompt": "countries-bordering-q222",
+    "family": "countries-bordering",
+    "kind": "same kind, not an answer",
+    "guess": "Israel",
+    "answer": null,
+    "split": "tuning"
+  },
+  {
+    "prompt": "countries-bordering-q222",
+    "family": "countries-bordering",
+    "kind": "same kind, not an answer",
+    "guess": "Libya",
+    "answer": null,
+    "split": "tuning"
+  },
+  {
+    "prompt": "countries-bordering-q224",
+    "family": "countries-bordering",
+    "kind": "held-back alias",
+    "guess": "Bosnia",
+    "answer": "q225",
+    "split": "tuning"
+  },
+  {
+    "prompt": "countries-bordering-q224",
+    "family": "countries-bordering",
+    "kind": "same kind, not an answer",
+    "guess": "Brazil",
+    "answer": null,
+    "split": "tuning"
+  },
+  {
+    "prompt": "countries-bordering-q224",
+    "family": "countries-bordering",
+    "kind": "same kind, not an answer",
+    "guess": "Italy",
+    "answer": null,
+    "split": "tuning"
+  },
+  {
+    "prompt": "countries-bordering-q227",
+    "family": "countries-bordering",
+    "kind": "same kind, not an answer",
+    "guess": "Austria",
+    "answer": null,
+    "split": "tuning"
+  },
+  {
+    "prompt": "countries-bordering-q227",
+    "family": "countries-bordering",
+    "kind": "same kind, not an answer",
+    "guess": "Germany",
+    "answer": null,
+    "split": "tuning"
+  },
+  {
+    "prompt": "countries-bordering-q227",
+    "family": "countries-bordering",
+    "kind": "held-back alias",
+    "guess": "Republic of Armenia",
+    "answer": "q399",
+    "split": "tuning"
+  },
+  {
+    "prompt": "countries-bordering-q230",
+    "family": "countries-bordering",
+    "kind": "same kind, not an answer",
+    "guess": "Germany",
+    "answer": null,
+    "split": "tuning"
+  },
+  {
+    "prompt": "countries-bordering-q230",
+    "family": "countries-bordering",
+    "kind": "held-back alias",
+    "guess": "Republic of Türkiye",
+    "answer": "q43",
+    "split": "held-out"
+  },
+  {
+    "prompt": "countries-bordering-q230",
+    "family": "countries-bordering",
+    "kind": "same kind, not an answer",
+    "guess": "Somalia",
+    "answer": null,
+    "split": "held-out"
+  },
+  {
+    "prompt": "countries-bordering-q232",
+    "family": "countries-bordering",
+    "kind": "same kind, not an answer",
+    "guess": "Greece",
+    "answer": null,
+    "split": "held-out"
+  },
+  {
+    "prompt": "countries-bordering-q232",
+    "family": "countries-bordering",
+    "kind": "same kind, not an answer",
+    "guess": "Syria",
+    "answer": null,
+    "split": "held-out"
+  },
+  {
+    "prompt": "countries-bordering-q232",
+    "family": "countries-bordering",
+    "kind": "held-back alias",
+    "guess": "Zhonghuá rénmín gònghéguó",
+    "answer": "q148",
+    "split": "tuning"
+  },
+  {
+    "prompt": "countries-bordering-q236",
+    "family": "countries-bordering",
+    "kind": "same kind, not an answer",
+    "guess": "Afghanistan",
+    "answer": null,
+    "split": "held-out"
+  },
+  {
+    "prompt": "countries-bordering-q236",
+    "family": "countries-bordering",
+    "kind": "held-back alias",
+    "guess": "Bosnia & Herzegovina",
+    "answer": "q225",
+    "split": "tuning"
+  },
+  {
+    "prompt": "countries-bordering-q236",
+    "family": "countries-bordering",
+    "kind": "same kind, not an answer",
+    "guess": "Uganda",
+    "answer": null,
+    "split": "held-out"
+  },
+  {
+    "prompt": "countries-bordering-q258",
+    "family": "countries-bordering",
+    "kind": "same kind, not an answer",
+    "guess": "Cameroon",
+    "answer": null,
+    "split": "held-out"
+  },
+  {
+    "prompt": "countries-bordering-q258",
+    "family": "countries-bordering",
+    "kind": "held-back alias",
+    "guess": "Kingdom of Eswatini",
+    "answer": "q1050",
+    "split": "held-out"
+  },
+  {
+    "prompt": "countries-bordering-q258",
+    "family": "countries-bordering",
+    "kind": "same kind, not an answer",
+    "guess": "Spain",
+    "answer": null,
+    "split": "tuning"
+  },
+  {
+    "prompt": "countries-bordering-q262",
+    "family": "countries-bordering",
+    "kind": "held-back alias",
+    "guess": "Agawej",
+    "answer": "q1025",
+    "split": "held-out"
+  },
+  {
+    "prompt": "countries-bordering-q262",
+    "family": "countries-bordering",
+    "kind": "same kind, not an answer",
+    "guess": "Colombia",
+    "answer": null,
+    "split": "held-out"
+  },
+  {
+    "prompt": "countries-bordering-q262",
+    "family": "countries-bordering",
+    "kind": "same kind, not an answer",
+    "guess": "Switzerland",
+    "answer": null,
+    "split": "tuning"
+  },
+  {
+    "prompt": "countries-bordering-q28",
+    "family": "countries-bordering",
+    "kind": "same kind, not an answer",
+    "guess": "People's Republic of China",
+    "answer": null,
+    "split": "held-out"
+  },
+  {
+    "prompt": "countries-bordering-q28",
+    "family": "countries-bordering",
+    "kind": "same kind, not an answer",
+    "guess": "Russia",
+    "answer": null,
+    "split": "tuning"
+  },
+  {
+    "prompt": "countries-bordering-q28",
+    "family": "countries-bordering",
+    "kind": "held-back alias",
+    "guess": "Ukr.",
+    "answer": "q212",
+    "split": "tuning"
+  },
+  {
+    "prompt": "countries-bordering-q36",
+    "family": "countries-bordering",
+    "kind": "held-back alias",
+    "guess": "Czechia",
+    "answer": "q213",
+    "split": "held-out"
+  },
+  {
+    "prompt": "countries-bordering-q36",
+    "family": "countries-bordering",
+    "kind": "same kind, not an answer",
+    "guess": "Kazakhstan",
+    "answer": null,
+    "split": "tuning"
+  },
+  {
+    "prompt": "countries-bordering-q36",
+    "family": "countries-bordering",
+    "kind": "same kind, not an answer",
+    "guess": "Malaysia",
+    "answer": null,
+    "split": "tuning"
+  },
+  {
+    "prompt": "countries-bordering-q37",
+    "family": "countries-bordering",
+    "kind": "same kind, not an answer",
+    "guess": "Pakistan",
+    "answer": null,
+    "split": "tuning"
+  },
+  {
+    "prompt": "countries-bordering-q37",
+    "family": "countries-bordering",
+    "kind": "same kind, not an answer",
+    "guess": "People's Republic of China",
+    "answer": null,
+    "split": "held-out"
+  },
+  {
+    "prompt": "countries-bordering-q37",
+    "family": "countries-bordering",
+    "kind": "held-back alias",
+    "guess": "Rzeczpospolita Polska",
+    "answer": "q36",
+    "split": "held-out"
+  },
+  {
+    "prompt": "countries-bordering-q38",
+    "family": "countries-bordering",
+    "kind": "same kind, not an answer",
+    "guess": "Croatia",
+    "answer": null,
+    "split": "tuning"
+  },
+  {
+    "prompt": "countries-bordering-q38",
+    "family": "countries-bordering",
+    "kind": "same kind, not an answer",
+    "guess": "Namibia",
+    "answer": null,
+    "split": "held-out"
+  },
+  {
+    "prompt": "countries-bordering-q38",
+    "family": "countries-bordering",
+    "kind": "held-back alias",
+    "guess": "Republic of Austria",
+    "answer": "q40",
+    "split": "held-out"
+  },
+  {
+    "prompt": "countries-bordering-q39",
+    "family": "countries-bordering",
+    "kind": "same kind, not an answer",
+    "guess": "Chile",
+    "answer": null,
+    "split": "tuning"
+  },
+  {
+    "prompt": "countries-bordering-q39",
+    "family": "countries-bordering",
+    "kind": "held-back alias",
+    "guess": "Franzosische Republik",
+    "answer": "q142",
+    "split": "held-out"
+  },
+  {
+    "prompt": "countries-bordering-q39",
+    "family": "countries-bordering",
+    "kind": "same kind, not an answer",
+    "guess": "Israel",
+    "answer": null,
+    "split": "tuning"
+  },
+  {
+    "prompt": "countries-bordering-q40",
+    "family": "countries-bordering",
+    "kind": "same kind, not an answer",
+    "guess": "Colombia",
+    "answer": null,
+    "split": "tuning"
+  },
+  {
+    "prompt": "countries-bordering-q40",
+    "family": "countries-bordering",
+    "kind": "held-back alias",
+    "guess": "Czech Country",
+    "answer": "q213",
+    "split": "held-out"
+  },
+  {
+    "prompt": "countries-bordering-q40",
+    "family": "countries-bordering",
+    "kind": "same kind, not an answer",
+    "guess": "Somalia",
+    "answer": null,
+    "split": "held-out"
+  },
+  {
+    "prompt": "countries-bordering-q403",
+    "family": "countries-bordering",
+    "kind": "held-back alias",
+    "guess": "Albanian state",
+    "answer": "q222",
+    "split": "tuning"
+  },
+  {
+    "prompt": "countries-bordering-q403",
+    "family": "countries-bordering",
+    "kind": "same kind, not an answer",
+    "guess": "Norway",
+    "answer": null,
+    "split": "held-out"
+  },
+  {
+    "prompt": "countries-bordering-q403",
+    "family": "countries-bordering",
+    "kind": "same kind, not an answer",
+    "guess": "Ukraine",
+    "answer": null,
+    "split": "tuning"
+  },
+  {
+    "prompt": "countries-bordering-q41",
+    "family": "countries-bordering",
+    "kind": "same kind, not an answer",
+    "guess": "Morocco",
+    "answer": null,
+    "split": "held-out"
+  },
+  {
+    "prompt": "countries-bordering-q41",
+    "family": "countries-bordering",
+    "kind": "held-back alias",
+    "guess": "N Macedonia",
+    "answer": "q221",
+    "split": "tuning"
+  },
+  {
+    "prompt": "countries-bordering-q41",
+    "family": "countries-bordering",
+    "kind": "same kind, not an answer",
+    "guess": "Venezuela",
+    "answer": null,
+    "split": "tuning"
+  },
+  {
+    "prompt": "countries-bordering-q414",
+    "family": "countries-bordering",
+    "kind": "same kind, not an answer",
+    "guess": "Croatia",
+    "answer": null,
+    "split": "tuning"
+  },
+  {
+    "prompt": "countries-bordering-q414",
+    "family": "countries-bordering",
+    "kind": "held-back alias",
+    "guess": "República de Chile",
+    "answer": "q298",
+    "split": "held-out"
+  },
+  {
+    "prompt": "countries-bordering-q414",
+    "family": "countries-bordering",
+    "kind": "same kind, not an answer",
+    "guess": "Syria",
+    "answer": null,
+    "split": "held-out"
+  },
+  {
+    "prompt": "countries-bordering-q419",
+    "family": "countries-bordering",
+    "kind": "same kind, not an answer",
+    "guess": "Cambodia",
+    "answer": null,
+    "split": "tuning"
+  },
+  {
+    "prompt": "countries-bordering-q419",
+    "family": "countries-bordering",
+    "kind": "held-back alias",
+    "guess": "Chilé",
+    "answer": "q298",
+    "split": "tuning"
+  },
+  {
+    "prompt": "countries-bordering-q419",
+    "family": "countries-bordering",
+    "kind": "same kind, not an answer",
+    "guess": "Norway",
+    "answer": null,
+    "split": "held-out"
+  },
+  {
+    "prompt": "countries-bordering-q43",
+    "family": "countries-bordering",
+    "kind": "held-back alias",
+    "guess": "Azerbaidzan",
+    "answer": "q227",
+    "split": "tuning"
+  },
+  {
+    "prompt": "countries-bordering-q43",
+    "family": "countries-bordering",
+    "kind": "same kind, not an answer",
+    "guess": "Israel",
+    "answer": null,
+    "split": "tuning"
+  },
+  {
+    "prompt": "countries-bordering-q43",
+    "family": "countries-bordering",
+    "kind": "same kind, not an answer",
+    "guess": "Sudan",
+    "answer": null,
+    "split": "held-out"
+  },
+  {
+    "prompt": "countries-bordering-q668",
+    "family": "countries-bordering",
+    "kind": "same kind, not an answer",
+    "guess": "Kenya",
+    "answer": null,
+    "split": "held-out"
+  },
+  {
+    "prompt": "countries-bordering-q668",
+    "family": "countries-bordering",
+    "kind": "held-back alias",
+    "guess": "Peoples' Republic of Bangladesh",
+    "answer": "q902",
+    "split": "tuning"
+  },
+  {
+    "prompt": "countries-bordering-q668",
+    "family": "countries-bordering",
+    "kind": "same kind, not an answer",
+    "guess": "Somalia",
+    "answer": null,
+    "split": "held-out"
+  },
+  {
+    "prompt": "countries-bordering-q739",
+    "family": "countries-bordering",
+    "kind": "same kind, not an answer",
+    "guess": "Belarus",
+    "answer": null,
+    "split": "tuning"
+  },
+  {
+    "prompt": "countries-bordering-q739",
+    "family": "countries-bordering",
+    "kind": "held-back alias",
+    "guess": "Republic of the Equator",
+    "answer": "q736",
+    "split": "tuning"
+  },
+  {
+    "prompt": "countries-bordering-q739",
+    "family": "countries-bordering",
+    "kind": "same kind, not an answer",
+    "guess": "Turkey",
+    "answer": null,
+    "split": "held-out"
+  },
+  {
+    "prompt": "countries-bordering-q79",
+    "family": "countries-bordering",
+    "kind": "same kind, not an answer",
+    "guess": "Ethiopia",
+    "answer": null,
+    "split": "held-out"
+  },
+  {
+    "prompt": "countries-bordering-q79",
+    "family": "countries-bordering",
+    "kind": "same kind, not an answer",
+    "guess": "Morocco",
+    "answer": null,
+    "split": "held-out"
+  },
+  {
+    "prompt": "countries-bordering-q79",
+    "family": "countries-bordering",
+    "kind": "held-back alias",
+    "guess": "North Sudan",
+    "answer": "q1049",
+    "split": "tuning"
+  },
+  {
+    "prompt": "countries-bordering-q794",
+    "family": "countries-bordering",
+    "kind": "same kind, not an answer",
+    "guess": "Albania",
+    "answer": null,
+    "split": "held-out"
+  },
+  {
+    "prompt": "countries-bordering-q794",
+    "family": "countries-bordering",
+    "kind": "same kind, not an answer",
+    "guess": "Italy",
+    "answer": null,
+    "split": "tuning"
+  },
+  {
+    "prompt": "countries-bordering-q794",
+    "family": "countries-bordering",
+    "kind": "held-back alias",
+    "guess": "Turkiye Cumhuriyeti",
+    "answer": "q43",
+    "split": "tuning"
+  },
+  {
+    "prompt": "countries-bordering-q796",
+    "family": "countries-bordering",
+    "kind": "same kind, not an answer",
+    "guess": "Kazakhstan",
+    "answer": null,
+    "split": "held-out"
+  },
+  {
+    "prompt": "countries-bordering-q796",
+    "family": "countries-bordering",
+    "kind": "same kind, not an answer",
+    "guess": "Namibia",
+    "answer": null,
+    "split": "tuning"
+  },
+  {
+    "prompt": "countries-bordering-q796",
+    "family": "countries-bordering",
+    "kind": "held-back alias",
+    "guess": "Sūriyā",
+    "answer": "q858",
+    "split": "tuning"
+  },
+  {
+    "prompt": "countries-bordering-q801",
+    "family": "countries-bordering",
+    "kind": "same kind, not an answer",
+    "guess": "Croatia",
+    "answer": null,
+    "split": "tuning"
+  },
+  {
+    "prompt": "countries-bordering-q801",
+    "family": "countries-bordering",
+    "kind": "same kind, not an answer",
+    "guess": "Vietnam",
+    "answer": null,
+    "split": "held-out"
+  },
+  {
+    "prompt": "countries-bordering-q801",
+    "family": "countries-bordering",
+    "kind": "held-back alias",
+    "guess": "جمهورية مصر العربية",
+    "answer": "q79",
+    "split": "held-out"
+  },
+  {
+    "prompt": "countries-bordering-q813",
+    "family": "countries-bordering",
+    "kind": "same kind, not an answer",
+    "guess": "Colombia",
+    "answer": null,
+    "split": "held-out"
+  },
+  {
+    "prompt": "countries-bordering-q813",
+    "family": "countries-bordering",
+    "kind": "same kind, not an answer",
+    "guess": "Pakistan",
+    "answer": null,
+    "split": "tuning"
+  },
+  {
+    "prompt": "countries-bordering-q813",
+    "family": "countries-bordering",
+    "kind": "held-back alias",
+    "guess": "The PRC",
+    "answer": "q148",
+    "split": "tuning"
+  },
+  {
+    "prompt": "countries-bordering-q843",
+    "family": "countries-bordering",
+    "kind": "same kind, not an answer",
+    "guess": "Brazil",
+    "answer": null,
+    "split": "tuning"
+  },
+  {
+    "prompt": "countries-bordering-q843",
+    "family": "countries-bordering",
+    "kind": "same kind, not an answer",
+    "guess": "Democratic Republic of the Congo",
+    "answer": null,
+    "split": "held-out"
+  },
+  {
+    "prompt": "countries-bordering-q843",
+    "family": "countries-bordering",
+    "kind": "held-back alias",
+    "guess": "Peoples Republic of China",
+    "answer": "q148",
+    "split": "tuning"
+  },
+  {
+    "prompt": "countries-bordering-q858",
+    "family": "countries-bordering",
+    "kind": "same kind, not an answer",
+    "guess": "Azerbaijan",
+    "answer": null,
+    "split": "held-out"
+  },
+  {
+    "prompt": "countries-bordering-q858",
+    "family": "countries-bordering",
+    "kind": "same kind, not an answer",
+    "guess": "Belarus",
+    "answer": null,
+    "split": "tuning"
+  },
+  {
+    "prompt": "countries-bordering-q858",
+    "family": "countries-bordering",
+    "kind": "held-back alias",
+    "guess": "Republic of Lebanon",
+    "answer": "q822",
+    "split": "tuning"
+  },
+  {
+    "prompt": "countries-bordering-q869",
+    "family": "countries-bordering",
+    "kind": "same kind, not an answer",
+    "guess": "Belarus",
+    "answer": null,
+    "split": "held-out"
+  },
+  {
+    "prompt": "countries-bordering-q869",
+    "family": "countries-bordering",
+    "kind": "same kind, not an answer",
+    "guess": "Chad",
+    "answer": null,
+    "split": "held-out"
+  },
+  {
+    "prompt": "countries-bordering-q869",
+    "family": "countries-bordering",
+    "kind": "held-back alias",
+    "guess": "Kampuchea",
+    "answer": "q424",
+    "split": "held-out"
+  },
+  {
+    "prompt": "countries-bordering-q889",
+    "family": "countries-bordering",
+    "kind": "same kind, not an answer",
+    "guess": "Bangladesh",
+    "answer": null,
+    "split": "tuning"
+  },
+  {
+    "prompt": "countries-bordering-q889",
+    "family": "countries-bordering",
+    "kind": "same kind, not an answer",
+    "guess": "Ethiopia",
+    "answer": null,
+    "split": "tuning"
+  },
+  {
+    "prompt": "countries-bordering-q889",
+    "family": "countries-bordering",
+    "kind": "held-back alias",
+    "guess": "Islamic Rep. Iran",
+    "answer": "q794",
+    "split": "tuning"
+  },
+  {
+    "prompt": "countries-bordering-q916",
+    "family": "countries-bordering",
+    "kind": "same kind, not an answer",
+    "guess": "Albania",
+    "answer": null,
+    "split": "held-out"
+  },
+  {
+    "prompt": "countries-bordering-q916",
+    "family": "countries-bordering",
+    "kind": "same kind, not an answer",
+    "guess": "Cambodia",
+    "answer": null,
+    "split": "tuning"
+  },
+  {
+    "prompt": "countries-bordering-q916",
+    "family": "countries-bordering",
+    "kind": "held-back alias",
+    "guess": "Rep Congo",
+    "answer": "q971",
+    "split": "tuning"
+  },
+  {
+    "prompt": "countries-bordering-q974",
+    "family": "countries-bordering",
+    "kind": "same kind, not an answer",
+    "guess": "Egypt",
+    "answer": null,
+    "split": "tuning"
+  },
+  {
+    "prompt": "countries-bordering-q974",
+    "family": "countries-bordering",
+    "kind": "same kind, not an answer",
+    "guess": "Hungary",
+    "answer": null,
+    "split": "tuning"
+  },
+  {
+    "prompt": "countries-bordering-q974",
+    "family": "countries-bordering",
+    "kind": "held-back alias",
+    "guess": "S. Sudan",
+    "answer": "q958",
+    "split": "held-out"
+  }
+]
