@@ -45,7 +45,7 @@ async function openGame(browser, hostUrl, initHost) {
   const code = await host.locator('#room-code').textContent()
   await join(ada, code, 'Ada', '🐐')
   await join(bo, code, 'Bo', '🦙')
-  await host.getByRole('radio', { name: 'Pack order' }).check()
+  await host.getByRole('radio', { name: 'In order' }).check()
   await host.getByRole('switch', { name: 'Auto-advance' }).uncheck()
   for (const _ of [1, 2]) await host.getByRole('button', { name: 'Fewer rounds' }).click()
   await expect(host.locator('#setting-rounds')).toHaveText('1')

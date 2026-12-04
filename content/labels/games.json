@@ -1,0 +1,1202 @@
+[
+  {
+    "prompt": "games-in-series-q10640",
+    "family": "games-in-series",
+    "kind": "same kind, not an answer",
+    "guess": "FIFA 20",
+    "answer": null,
+    "split": "held-out"
+  },
+  {
+    "prompt": "games-in-series-q10640",
+    "family": "games-in-series",
+    "kind": "held-back alias",
+    "guess": "FM2026",
+    "answer": "q132173020",
+    "split": "tuning"
+  },
+  {
+    "prompt": "games-in-series-q10640",
+    "family": "games-in-series",
+    "kind": "same kind, not an answer",
+    "guess": "Tom Clancy's Splinter Cell: Pandora Tomorrow",
+    "answer": null,
+    "split": "tuning"
+  },
+  {
+    "prompt": "games-in-series-q1064135",
+    "family": "games-in-series",
+    "kind": "same kind, not an answer",
+    "guess": "Mortal Kombat II",
+    "answer": null,
+    "split": "tuning"
+  },
+  {
+    "prompt": "games-in-series-q1064135",
+    "family": "games-in-series",
+    "kind": "same kind, not an answer",
+    "guess": "Mortal Kombat X",
+    "answer": null,
+    "split": "tuning"
+  },
+  {
+    "prompt": "games-in-series-q1064135",
+    "family": "games-in-series",
+    "kind": "held-back alias",
+    "guess": "Uncharted: TLLR",
+    "answer": "q108482681",
+    "split": "tuning"
+  },
+  {
+    "prompt": "games-in-series-q1139803",
+    "family": "games-in-series",
+    "kind": "held-back alias",
+    "guess": "HHD",
+    "answer": "q19749315",
+    "split": "held-out"
+  },
+  {
+    "prompt": "games-in-series-q1139803",
+    "family": "games-in-series",
+    "kind": "same kind, not an answer",
+    "guess": "Mortal Kombat 3",
+    "answer": null,
+    "split": "held-out"
+  },
+  {
+    "prompt": "games-in-series-q1139803",
+    "family": "games-in-series",
+    "kind": "same kind, not an answer",
+    "guess": "Ratchet & Clank: Going Commando",
+    "answer": null,
+    "split": "held-out"
+  },
+  {
+    "prompt": "games-in-series-q12393",
+    "family": "games-in-series",
+    "kind": "same kind, not an answer",
+    "guess": "Donkey Kong 64",
+    "answer": null,
+    "split": "tuning"
+  },
+  {
+    "prompt": "games-in-series-q12393",
+    "family": "games-in-series",
+    "kind": "same kind, not an answer",
+    "guess": "Hitman 3",
+    "answer": null,
+    "split": "tuning"
+  },
+  {
+    "prompt": "games-in-series-q12393",
+    "family": "games-in-series",
+    "kind": "held-back alias",
+    "guess": "TLoZ: Twilight Princess HD",
+    "answer": "q23008476",
+    "split": "tuning"
+  },
+  {
+    "prompt": "games-in-series-q12397",
+    "family": "games-in-series",
+    "kind": "held-back alias",
+    "guess": "Metroid IV",
+    "answer": "q2478949",
+    "split": "held-out"
+  },
+  {
+    "prompt": "games-in-series-q12397",
+    "family": "games-in-series",
+    "kind": "same kind, not an answer",
+    "guess": "Need for Speed: Underground",
+    "answer": null,
+    "split": "tuning"
+  },
+  {
+    "prompt": "games-in-series-q12397",
+    "family": "games-in-series",
+    "kind": "same kind, not an answer",
+    "guess": "Silent Hill 3",
+    "answer": null,
+    "split": "tuning"
+  },
+  {
+    "prompt": "games-in-series-q132730",
+    "family": "games-in-series",
+    "kind": "held-back alias",
+    "guess": "Grand Theft Auto Vice City",
+    "answer": "q94671",
+    "split": "held-out"
+  },
+  {
+    "prompt": "games-in-series-q132730",
+    "family": "games-in-series",
+    "kind": "same kind, not an answer",
+    "guess": "Metal Gear Solid V: Ground Zeroes",
+    "answer": null,
+    "split": "held-out"
+  },
+  {
+    "prompt": "games-in-series-q132730",
+    "family": "games-in-series",
+    "kind": "same kind, not an answer",
+    "guess": "The Legend of Zelda: The Wind Waker",
+    "answer": null,
+    "split": "held-out"
+  },
+  {
+    "prompt": "games-in-series-q1501747",
+    "family": "games-in-series",
+    "kind": "same kind, not an answer",
+    "guess": "Football Manager 2014",
+    "answer": null,
+    "split": "held-out"
+  },
+  {
+    "prompt": "games-in-series-q1501747",
+    "family": "games-in-series",
+    "kind": "same kind, not an answer",
+    "guess": "SimCity Societies",
+    "answer": null,
+    "split": "tuning"
+  },
+  {
+    "prompt": "games-in-series-q1501747",
+    "family": "games-in-series",
+    "kind": "held-back alias",
+    "guess": "Starfox Zero",
+    "answer": "q17168217",
+    "split": "held-out"
+  },
+  {
+    "prompt": "games-in-series-q15717790",
+    "family": "games-in-series",
+    "kind": "held-back alias",
+    "guess": "CounterStrike: Source",
+    "answer": "q473673",
+    "split": "held-out"
+  },
+  {
+    "prompt": "games-in-series-q15717790",
+    "family": "games-in-series",
+    "kind": "same kind, not an answer",
+    "guess": "Doom 3",
+    "answer": null,
+    "split": "tuning"
+  },
+  {
+    "prompt": "games-in-series-q15717790",
+    "family": "games-in-series",
+    "kind": "same kind, not an answer",
+    "guess": "Ratchet & Clank",
+    "answer": null,
+    "split": "tuning"
+  },
+  {
+    "prompt": "games-in-series-q167835",
+    "family": "games-in-series",
+    "kind": "held-back alias",
+    "guess": "F3",
+    "answer": "q221164",
+    "split": "tuning"
+  },
+  {
+    "prompt": "games-in-series-q167835",
+    "family": "games-in-series",
+    "kind": "same kind, not an answer",
+    "guess": "Magical Tetris Challenge",
+    "answer": null,
+    "split": "tuning"
+  },
+  {
+    "prompt": "games-in-series-q167835",
+    "family": "games-in-series",
+    "kind": "same kind, not an answer",
+    "guess": "Ratchet & Clank: Up Your Arsenal",
+    "answer": null,
+    "split": "tuning"
+  },
+  {
+    "prompt": "games-in-series-q168562",
+    "family": "games-in-series",
+    "kind": "same kind, not an answer",
+    "guess": "Kingdom Hearts II",
+    "answer": null,
+    "split": "held-out"
+  },
+  {
+    "prompt": "games-in-series-q168562",
+    "family": "games-in-series",
+    "kind": "held-back alias",
+    "guess": "Red Alert",
+    "answer": "q388225",
+    "split": "tuning"
+  },
+  {
+    "prompt": "games-in-series-q168562",
+    "family": "games-in-series",
+    "kind": "same kind, not an answer",
+    "guess": "The Legend of Zelda",
+    "answer": null,
+    "split": "tuning"
+  },
+  {
+    "prompt": "games-in-series-q1768977",
+    "family": "games-in-series",
+    "kind": "same kind, not an answer",
+    "guess": "Command & Conquer: Red Alert 3",
+    "answer": null,
+    "split": "tuning"
+  },
+  {
+    "prompt": "games-in-series-q1768977",
+    "family": "games-in-series",
+    "kind": "held-back alias",
+    "guess": "FE:FW",
+    "answer": "q136231263",
+    "split": "tuning"
+  },
+  {
+    "prompt": "games-in-series-q1768977",
+    "family": "games-in-series",
+    "kind": "same kind, not an answer",
+    "guess": "Football Manager Live",
+    "answer": null,
+    "split": "held-out"
+  },
+  {
+    "prompt": "games-in-series-q1868663",
+    "family": "games-in-series",
+    "kind": "held-back alias",
+    "guess": "Civilisation 6",
+    "answer": "q24050047",
+    "split": "tuning"
+  },
+  {
+    "prompt": "games-in-series-q1868663",
+    "family": "games-in-series",
+    "kind": "same kind, not an answer",
+    "guess": "Command & Conquer: Tiberian Sun",
+    "answer": null,
+    "split": "tuning"
+  },
+  {
+    "prompt": "games-in-series-q1868663",
+    "family": "games-in-series",
+    "kind": "same kind, not an answer",
+    "guess": "FIFA 10",
+    "answer": null,
+    "split": "held-out"
+  },
+  {
+    "prompt": "games-in-series-q188196",
+    "family": "games-in-series",
+    "kind": "same kind, not an answer",
+    "guess": "Gran Turismo 4",
+    "answer": null,
+    "split": "tuning"
+  },
+  {
+    "prompt": "games-in-series-q188196",
+    "family": "games-in-series",
+    "kind": "same kind, not an answer",
+    "guess": "Mega Man X2",
+    "answer": null,
+    "split": "tuning"
+  },
+  {
+    "prompt": "games-in-series-q188196",
+    "family": "games-in-series",
+    "kind": "held-back alias",
+    "guess": "MK SC",
+    "answer": "q2068675",
+    "split": "tuning"
+  },
+  {
+    "prompt": "games-in-series-q19308",
+    "family": "games-in-series",
+    "kind": "same kind, not an answer",
+    "guess": "Castlevania: Rondo of Blood",
+    "answer": null,
+    "split": "tuning"
+  },
+  {
+    "prompt": "games-in-series-q19308",
+    "family": "games-in-series",
+    "kind": "held-back alias",
+    "guess": "Hitman Sniper",
+    "answer": "q24806729",
+    "split": "tuning"
+  },
+  {
+    "prompt": "games-in-series-q19308",
+    "family": "games-in-series",
+    "kind": "same kind, not an answer",
+    "guess": "Pokémon Let's Go, Pikachu!",
+    "answer": null,
+    "split": "tuning"
+  },
+  {
+    "prompt": "games-in-series-q19847113",
+    "family": "games-in-series",
+    "kind": "held-back alias",
+    "guess": "Five nights at freddy's RPG",
+    "answer": "q21296963",
+    "split": "tuning"
+  },
+  {
+    "prompt": "games-in-series-q19847113",
+    "family": "games-in-series",
+    "kind": "same kind, not an answer",
+    "guess": "Half-Life: Opposing Force",
+    "answer": null,
+    "split": "tuning"
+  },
+  {
+    "prompt": "games-in-series-q19847113",
+    "family": "games-in-series",
+    "kind": "same kind, not an answer",
+    "guess": "Pokémon Gold",
+    "answer": null,
+    "split": "tuning"
+  },
+  {
+    "prompt": "games-in-series-q216572",
+    "family": "games-in-series",
+    "kind": "held-back alias",
+    "guess": "Heroes 2",
+    "answer": "q532912",
+    "split": "tuning"
+  },
+  {
+    "prompt": "games-in-series-q216572",
+    "family": "games-in-series",
+    "kind": "same kind, not an answer",
+    "guess": "Kingdom Hearts 3D: Dream Drop Distance",
+    "answer": null,
+    "split": "tuning"
+  },
+  {
+    "prompt": "games-in-series-q216572",
+    "family": "games-in-series",
+    "kind": "same kind, not an answer",
+    "guess": "Pokémon Yellow",
+    "answer": null,
+    "split": "tuning"
+  },
+  {
+    "prompt": "games-in-series-q216655",
+    "family": "games-in-series",
+    "kind": "held-back alias",
+    "guess": "METAL GEAR SOLID 2 BANDE DESSINEE",
+    "answer": "q1081217",
+    "split": "tuning"
+  },
+  {
+    "prompt": "games-in-series-q216655",
+    "family": "games-in-series",
+    "kind": "same kind, not an answer",
+    "guess": "Mortal Kombat",
+    "answer": null,
+    "split": "held-out"
+  },
+  {
+    "prompt": "games-in-series-q216655",
+    "family": "games-in-series",
+    "kind": "same kind, not an answer",
+    "guess": "Rome: Total War",
+    "answer": null,
+    "split": "tuning"
+  },
+  {
+    "prompt": "games-in-series-q219623",
+    "family": "games-in-series",
+    "kind": "same kind, not an answer",
+    "guess": "Danmaku Amanojaku ~ Impossible Spell Card",
+    "answer": null,
+    "split": "held-out"
+  },
+  {
+    "prompt": "games-in-series-q219623",
+    "family": "games-in-series",
+    "kind": "same kind, not an answer",
+    "guess": "Mario Kart 7",
+    "answer": null,
+    "split": "held-out"
+  },
+  {
+    "prompt": "games-in-series-q219623",
+    "family": "games-in-series",
+    "kind": "held-back alias",
+    "guess": "Tekken 3D Prime Edition",
+    "answer": "q499635",
+    "split": "tuning"
+  },
+  {
+    "prompt": "games-in-series-q236821",
+    "family": "games-in-series",
+    "kind": "held-back alias",
+    "guess": "Ascension",
+    "answer": "q114771966",
+    "split": "tuning"
+  },
+  {
+    "prompt": "games-in-series-q236821",
+    "family": "games-in-series",
+    "kind": "same kind, not an answer",
+    "guess": "Mario Kart 8",
+    "answer": null,
+    "split": "tuning"
+  },
+  {
+    "prompt": "games-in-series-q236821",
+    "family": "games-in-series",
+    "kind": "same kind, not an answer",
+    "guess": "Need for Speed III: Hot Pursuit",
+    "answer": null,
+    "split": "tuning"
+  },
+  {
+    "prompt": "games-in-series-q241163",
+    "family": "games-in-series",
+    "kind": "same kind, not an answer",
+    "guess": "Metroid Dread",
+    "answer": null,
+    "split": "held-out"
+  },
+  {
+    "prompt": "games-in-series-q241163",
+    "family": "games-in-series",
+    "kind": "held-back alias",
+    "guess": "MKII",
+    "answer": "q843486",
+    "split": "tuning"
+  },
+  {
+    "prompt": "games-in-series-q241163",
+    "family": "games-in-series",
+    "kind": "same kind, not an answer",
+    "guess": "Touhou Kaeidzuka ~ Phantasmagoria of Flower View",
+    "answer": null,
+    "split": "tuning"
+  },
+  {
+    "prompt": "games-in-series-q24558579",
+    "family": "games-in-series",
+    "kind": "same kind, not an answer",
+    "guess": "Half-Life 2: Episode Two",
+    "answer": null,
+    "split": "tuning"
+  },
+  {
+    "prompt": "games-in-series-q24558579",
+    "family": "games-in-series",
+    "kind": "held-back alias",
+    "guess": "Pokemon X",
+    "answer": "q50276547",
+    "split": "tuning"
+  },
+  {
+    "prompt": "games-in-series-q24558579",
+    "family": "games-in-series",
+    "kind": "same kind, not an answer",
+    "guess": "Touhou Fuujinroku ~ Mountain of Faith",
+    "answer": null,
+    "split": "tuning"
+  },
+  {
+    "prompt": "games-in-series-q249854",
+    "family": "games-in-series",
+    "kind": "same kind, not an answer",
+    "guess": "Counter-Strike: Source",
+    "answer": null,
+    "split": "tuning"
+  },
+  {
+    "prompt": "games-in-series-q249854",
+    "family": "games-in-series",
+    "kind": "same kind, not an answer",
+    "guess": "Hitman: Absolution",
+    "answer": null,
+    "split": "tuning"
+  },
+  {
+    "prompt": "games-in-series-q249854",
+    "family": "games-in-series",
+    "kind": "held-back alias",
+    "guess": "シムシティ2000",
+    "answer": "q1767176",
+    "split": "held-out"
+  },
+  {
+    "prompt": "games-in-series-q2514735",
+    "family": "games-in-series",
+    "kind": "same kind, not an answer",
+    "guess": "Half-Life 2: Episode One",
+    "answer": null,
+    "split": "tuning"
+  },
+  {
+    "prompt": "games-in-series-q2514735",
+    "family": "games-in-series",
+    "kind": "held-back alias",
+    "guess": "Tom Clancy's Splinter Cell Essentials",
+    "answer": "q1950734",
+    "split": "tuning"
+  },
+  {
+    "prompt": "games-in-series-q2514735",
+    "family": "games-in-series",
+    "kind": "same kind, not an answer",
+    "guess": "Zelda II: The Adventure of Link",
+    "answer": null,
+    "split": "tuning"
+  },
+  {
+    "prompt": "games-in-series-q2515184",
+    "family": "games-in-series",
+    "kind": "held-back alias",
+    "guess": "Akumajou Dracula",
+    "answer": "q2320111",
+    "split": "tuning"
+  },
+  {
+    "prompt": "games-in-series-q2515184",
+    "family": "games-in-series",
+    "kind": "same kind, not an answer",
+    "guess": "Mario Kart 64",
+    "answer": null,
+    "split": "tuning"
+  },
+  {
+    "prompt": "games-in-series-q2515184",
+    "family": "games-in-series",
+    "kind": "same kind, not an answer",
+    "guess": "Touhou Eiyashou ~ Imperishable Night",
+    "answer": null,
+    "split": "tuning"
+  },
+  {
+    "prompt": "games-in-series-q2569953",
+    "family": "games-in-series",
+    "kind": "same kind, not an answer",
+    "guess": "Assassin's Creed",
+    "answer": null,
+    "split": "tuning"
+  },
+  {
+    "prompt": "games-in-series-q2569953",
+    "family": "games-in-series",
+    "kind": "held-back alias",
+    "guess": "Gather! Kirby",
+    "answer": "q2619376",
+    "split": "tuning"
+  },
+  {
+    "prompt": "games-in-series-q2569953",
+    "family": "games-in-series",
+    "kind": "same kind, not an answer",
+    "guess": "Kingdom Hearts III",
+    "answer": null,
+    "split": "tuning"
+  },
+  {
+    "prompt": "games-in-series-q288035",
+    "family": "games-in-series",
+    "kind": "same kind, not an answer",
+    "guess": "Mario Kart DS",
+    "answer": null,
+    "split": "tuning"
+  },
+  {
+    "prompt": "games-in-series-q288035",
+    "family": "games-in-series",
+    "kind": "same kind, not an answer",
+    "guess": "Metal Gear Rising: Revengeance",
+    "answer": null,
+    "split": "held-out"
+  },
+  {
+    "prompt": "games-in-series-q288035",
+    "family": "games-in-series",
+    "kind": "held-back alias",
+    "guess": "Street Fighter II' Plus",
+    "answer": "q5575485",
+    "split": "held-out"
+  },
+  {
+    "prompt": "games-in-series-q326704",
+    "family": "games-in-series",
+    "kind": "held-back alias",
+    "guess": "FIFA 2009",
+    "answer": "q719740",
+    "split": "tuning"
+  },
+  {
+    "prompt": "games-in-series-q326704",
+    "family": "games-in-series",
+    "kind": "same kind, not an answer",
+    "guess": "Heroes of Might and Magic III",
+    "answer": null,
+    "split": "tuning"
+  },
+  {
+    "prompt": "games-in-series-q326704",
+    "family": "games-in-series",
+    "kind": "same kind, not an answer",
+    "guess": "Kirby 64: The Crystal Shards",
+    "answer": null,
+    "split": "held-out"
+  },
+  {
+    "prompt": "games-in-series-q339944",
+    "family": "games-in-series",
+    "kind": "held-back alias",
+    "guess": "Apollo Justice",
+    "answer": "q2287871",
+    "split": "tuning"
+  },
+  {
+    "prompt": "games-in-series-q339944",
+    "family": "games-in-series",
+    "kind": "same kind, not an answer",
+    "guess": "Battlefield V",
+    "answer": null,
+    "split": "tuning"
+  },
+  {
+    "prompt": "games-in-series-q339944",
+    "family": "games-in-series",
+    "kind": "same kind, not an answer",
+    "guess": "Pokémon Silver",
+    "answer": null,
+    "split": "tuning"
+  },
+  {
+    "prompt": "games-in-series-q34811",
+    "family": "games-in-series",
+    "kind": "held-back alias",
+    "guess": "Age of Empires 1",
+    "answer": "q220767",
+    "split": "tuning"
+  },
+  {
+    "prompt": "games-in-series-q34811",
+    "family": "games-in-series",
+    "kind": "same kind, not an answer",
+    "guess": "Football Manager 2006",
+    "answer": null,
+    "split": "tuning"
+  },
+  {
+    "prompt": "games-in-series-q34811",
+    "family": "games-in-series",
+    "kind": "same kind, not an answer",
+    "guess": "Kirby & the Amazing Mirror",
+    "answer": null,
+    "split": "held-out"
+  },
+  {
+    "prompt": "games-in-series-q380346",
+    "family": "games-in-series",
+    "kind": "same kind, not an answer",
+    "guess": "Assassin's Creed Valhalla",
+    "answer": null,
+    "split": "held-out"
+  },
+  {
+    "prompt": "games-in-series-q380346",
+    "family": "games-in-series",
+    "kind": "same kind, not an answer",
+    "guess": "Star Fox Adventures",
+    "answer": null,
+    "split": "tuning"
+  },
+  {
+    "prompt": "games-in-series-q380346",
+    "family": "games-in-series",
+    "kind": "held-back alias",
+    "guess": "Total War Pharaoh",
+    "answer": "q118630408",
+    "split": "tuning"
+  },
+  {
+    "prompt": "games-in-series-q420292",
+    "family": "games-in-series",
+    "kind": "held-back alias",
+    "guess": "Assassin's Creed Brotherhood",
+    "answer": "q677351",
+    "split": "held-out"
+  },
+  {
+    "prompt": "games-in-series-q420292",
+    "family": "games-in-series",
+    "kind": "same kind, not an answer",
+    "guess": "Silent Hill: Homecoming",
+    "answer": null,
+    "split": "tuning"
+  },
+  {
+    "prompt": "games-in-series-q420292",
+    "family": "games-in-series",
+    "kind": "same kind, not an answer",
+    "guess": "The Legend of Zelda: Link's Awakening",
+    "answer": null,
+    "split": "tuning"
+  },
+  {
+    "prompt": "games-in-series-q436567",
+    "family": "games-in-series",
+    "kind": "held-back alias",
+    "guess": "DMC3",
+    "answer": "q839794",
+    "split": "tuning"
+  },
+  {
+    "prompt": "games-in-series-q436567",
+    "family": "games-in-series",
+    "kind": "same kind, not an answer",
+    "guess": "Kingdom Hearts 3D: Dream Drop Distance",
+    "answer": null,
+    "split": "tuning"
+  },
+  {
+    "prompt": "games-in-series-q436567",
+    "family": "games-in-series",
+    "kind": "same kind, not an answer",
+    "guess": "Total War: Three Kingdoms",
+    "answer": null,
+    "split": "held-out"
+  },
+  {
+    "prompt": "games-in-series-q466530",
+    "family": "games-in-series",
+    "kind": "same kind, not an answer",
+    "guess": "Age of Empires",
+    "answer": null,
+    "split": "tuning"
+  },
+  {
+    "prompt": "games-in-series-q466530",
+    "family": "games-in-series",
+    "kind": "same kind, not an answer",
+    "guess": "Football Manager Live",
+    "answer": null,
+    "split": "tuning"
+  },
+  {
+    "prompt": "games-in-series-q466530",
+    "family": "games-in-series",
+    "kind": "held-back alias",
+    "guess": "TES Morrowind",
+    "answer": "q718448",
+    "split": "tuning"
+  },
+  {
+    "prompt": "games-in-series-q467374",
+    "family": "games-in-series",
+    "kind": "same kind, not an answer",
+    "guess": "Pokémon Legends: Z-A",
+    "answer": null,
+    "split": "held-out"
+  },
+  {
+    "prompt": "games-in-series-q467374",
+    "family": "games-in-series",
+    "kind": "same kind, not an answer",
+    "guess": "The Sims",
+    "answer": null,
+    "split": "tuning"
+  },
+  {
+    "prompt": "games-in-series-q467374",
+    "family": "games-in-series",
+    "kind": "held-back alias",
+    "guess": "World Soccer: Winning Eleven 10",
+    "answer": "q739125",
+    "split": "held-out"
+  },
+  {
+    "prompt": "games-in-series-q474587",
+    "family": "games-in-series",
+    "kind": "held-back alias",
+    "guess": "BF 1942",
+    "answer": "q791439",
+    "split": "held-out"
+  },
+  {
+    "prompt": "games-in-series-q474587",
+    "family": "games-in-series",
+    "kind": "same kind, not an answer",
+    "guess": "Need for Speed: Underground",
+    "answer": null,
+    "split": "held-out"
+  },
+  {
+    "prompt": "games-in-series-q474587",
+    "family": "games-in-series",
+    "kind": "same kind, not an answer",
+    "guess": "Shogun: Total War",
+    "answer": null,
+    "split": "tuning"
+  },
+  {
+    "prompt": "games-in-series-q4802838",
+    "family": "games-in-series",
+    "kind": "same kind, not an answer",
+    "guess": "Castlevania: Circle of the Moon",
+    "answer": null,
+    "split": "tuning"
+  },
+  {
+    "prompt": "games-in-series-q4802838",
+    "family": "games-in-series",
+    "kind": "same kind, not an answer",
+    "guess": "Dragon Quest VI",
+    "answer": null,
+    "split": "tuning"
+  },
+  {
+    "prompt": "games-in-series-q4802838",
+    "family": "games-in-series",
+    "kind": "held-back alias",
+    "guess": "SMG 2",
+    "answer": "q854487",
+    "split": "tuning"
+  },
+  {
+    "prompt": "games-in-series-q4897444",
+    "family": "games-in-series",
+    "kind": "same kind, not an answer",
+    "guess": "Five Nights at Freddy's 3",
+    "answer": null,
+    "split": "tuning"
+  },
+  {
+    "prompt": "games-in-series-q4897444",
+    "family": "games-in-series",
+    "kind": "same kind, not an answer",
+    "guess": "SimCity 4",
+    "answer": null,
+    "split": "held-out"
+  },
+  {
+    "prompt": "games-in-series-q4897444",
+    "family": "games-in-series",
+    "kind": "held-back alias",
+    "guess": "Sims III",
+    "answer": "q185482",
+    "split": "held-out"
+  },
+  {
+    "prompt": "games-in-series-q507898",
+    "family": "games-in-series",
+    "kind": "held-back alias",
+    "guess": "Crash Bandicoot: Mind over Mutant",
+    "answer": "q507396",
+    "split": "tuning"
+  },
+  {
+    "prompt": "games-in-series-q507898",
+    "family": "games-in-series",
+    "kind": "same kind, not an answer",
+    "guess": "Fire Emblem: Shadow Dragon and the Blade of Light",
+    "answer": null,
+    "split": "tuning"
+  },
+  {
+    "prompt": "games-in-series-q507898",
+    "family": "games-in-series",
+    "kind": "same kind, not an answer",
+    "guess": "SimCity 2000",
+    "answer": null,
+    "split": "held-out"
+  },
+  {
+    "prompt": "games-in-series-q5170139",
+    "family": "games-in-series",
+    "kind": "same kind, not an answer",
+    "guess": "Half-Life 2: Episode One",
+    "answer": null,
+    "split": "tuning"
+  },
+  {
+    "prompt": "games-in-series-q5170139",
+    "family": "games-in-series",
+    "kind": "held-back alias",
+    "guess": "Ratchet & Clank 3: Up Your Arsenal",
+    "answer": "q2292483",
+    "split": "tuning"
+  },
+  {
+    "prompt": "games-in-series-q5170139",
+    "family": "games-in-series",
+    "kind": "same kind, not an answer",
+    "guess": "Tom Clancy's Splinter Cell",
+    "answer": null,
+    "split": "tuning"
+  },
+  {
+    "prompt": "games-in-series-q55679",
+    "family": "games-in-series",
+    "kind": "same kind, not an answer",
+    "guess": "FIFA 10",
+    "answer": null,
+    "split": "held-out"
+  },
+  {
+    "prompt": "games-in-series-q55679",
+    "family": "games-in-series",
+    "kind": "same kind, not an answer",
+    "guess": "Football Manager 2016",
+    "answer": null,
+    "split": "tuning"
+  },
+  {
+    "prompt": "games-in-series-q55679",
+    "family": "games-in-series",
+    "kind": "held-back alias",
+    "guess": "Need for Speed VII",
+    "answer": "q247210",
+    "split": "tuning"
+  },
+  {
+    "prompt": "games-in-series-q615908",
+    "family": "games-in-series",
+    "kind": "same kind, not an answer",
+    "guess": "Command & Conquer: Red Alert",
+    "answer": null,
+    "split": "tuning"
+  },
+  {
+    "prompt": "games-in-series-q615908",
+    "family": "games-in-series",
+    "kind": "held-back alias",
+    "guess": "DQV",
+    "answer": "q2309271",
+    "split": "tuning"
+  },
+  {
+    "prompt": "games-in-series-q615908",
+    "family": "games-in-series",
+    "kind": "same kind, not an answer",
+    "guess": "Half-Life: Opposing Force",
+    "answer": null,
+    "split": "tuning"
+  },
+  {
+    "prompt": "games-in-series-q652928",
+    "family": "games-in-series",
+    "kind": "held-back alias",
+    "guess": "Gran Turismo The Real Driving Simulator",
+    "answer": "q944320",
+    "split": "held-out"
+  },
+  {
+    "prompt": "games-in-series-q652928",
+    "family": "games-in-series",
+    "kind": "same kind, not an answer",
+    "guess": "Medieval II: Total War",
+    "answer": null,
+    "split": "tuning"
+  },
+  {
+    "prompt": "games-in-series-q652928",
+    "family": "games-in-series",
+    "kind": "same kind, not an answer",
+    "guess": "Need for Speed: Hot Pursuit",
+    "answer": null,
+    "split": "tuning"
+  },
+  {
+    "prompt": "games-in-series-q655219",
+    "family": "games-in-series",
+    "kind": "held-back alias",
+    "guess": "Doom 4",
+    "answer": "q189784",
+    "split": "tuning"
+  },
+  {
+    "prompt": "games-in-series-q655219",
+    "family": "games-in-series",
+    "kind": "same kind, not an answer",
+    "guess": "Tetris",
+    "answer": null,
+    "split": "held-out"
+  },
+  {
+    "prompt": "games-in-series-q655219",
+    "family": "games-in-series",
+    "kind": "same kind, not an answer",
+    "guess": "The Legend of Zelda: Tears of the Kingdom",
+    "answer": null,
+    "split": "held-out"
+  },
+  {
+    "prompt": "games-in-series-q662004",
+    "family": "games-in-series",
+    "kind": "same kind, not an answer",
+    "guess": "Assassin's Creed Odyssey",
+    "answer": null,
+    "split": "tuning"
+  },
+  {
+    "prompt": "games-in-series-q662004",
+    "family": "games-in-series",
+    "kind": "held-back alias",
+    "guess": "DKL2",
+    "answer": "q2733190",
+    "split": "tuning"
+  },
+  {
+    "prompt": "games-in-series-q662004",
+    "family": "games-in-series",
+    "kind": "same kind, not an answer",
+    "guess": "Half-Life",
+    "answer": null,
+    "split": "tuning"
+  },
+  {
+    "prompt": "games-in-series-q71910",
+    "family": "games-in-series",
+    "kind": "same kind, not an answer",
+    "guess": "Castlevania: Lords of Shadow 2",
+    "answer": null,
+    "split": "tuning"
+  },
+  {
+    "prompt": "games-in-series-q71910",
+    "family": "games-in-series",
+    "kind": "same kind, not an answer",
+    "guess": "Dragon Quest X",
+    "answer": null,
+    "split": "tuning"
+  },
+  {
+    "prompt": "games-in-series-q71910",
+    "family": "games-in-series",
+    "kind": "held-back alias",
+    "guess": "Tetris Axis",
+    "answer": "q7706788",
+    "split": "tuning"
+  },
+  {
+    "prompt": "games-in-series-q752241",
+    "family": "games-in-series",
+    "kind": "held-back alias",
+    "guess": "Half-Life VR",
+    "answer": "q75653574",
+    "split": "held-out"
+  },
+  {
+    "prompt": "games-in-series-q752241",
+    "family": "games-in-series",
+    "kind": "same kind, not an answer",
+    "guess": "Hitman: Blood Money",
+    "answer": null,
+    "split": "tuning"
+  },
+  {
+    "prompt": "games-in-series-q752241",
+    "family": "games-in-series",
+    "kind": "same kind, not an answer",
+    "guess": "Metal Gear 2: Solid Snake",
+    "answer": null,
+    "split": "tuning"
+  },
+  {
+    "prompt": "games-in-series-q755167",
+    "family": "games-in-series",
+    "kind": "same kind, not an answer",
+    "guess": "Final Doom",
+    "answer": null,
+    "split": "tuning"
+  },
+  {
+    "prompt": "games-in-series-q755167",
+    "family": "games-in-series",
+    "kind": "held-back alias",
+    "guess": "KH 1.5",
+    "answer": "q3815455",
+    "split": "held-out"
+  },
+  {
+    "prompt": "games-in-series-q755167",
+    "family": "games-in-series",
+    "kind": "same kind, not an answer",
+    "guess": "Metal Gear 2: Solid Snake",
+    "answer": null,
+    "split": "held-out"
+  },
+  {
+    "prompt": "games-in-series-q7565689",
+    "family": "games-in-series",
+    "kind": "same kind, not an answer",
+    "guess": "Fire Emblem Heroes",
+    "answer": null,
+    "split": "tuning"
+  },
+  {
+    "prompt": "games-in-series-q7565689",
+    "family": "games-in-series",
+    "kind": "held-back alias",
+    "guess": "Rockman X5",
+    "answer": "q2467868",
+    "split": "tuning"
+  },
+  {
+    "prompt": "games-in-series-q7565689",
+    "family": "games-in-series",
+    "kind": "same kind, not an answer",
+    "guess": "Uncharted 4: A Thief's End",
+    "answer": null,
+    "split": "tuning"
+  },
+  {
+    "prompt": "games-in-series-q815739",
+    "family": "games-in-series",
+    "kind": "held-back alias",
+    "guess": "Arclight Rumble",
+    "answer": "q111820912",
+    "split": "tuning"
+  },
+  {
+    "prompt": "games-in-series-q815739",
+    "family": "games-in-series",
+    "kind": "same kind, not an answer",
+    "guess": "Football Manager 2020",
+    "answer": null,
+    "split": "tuning"
+  },
+  {
+    "prompt": "games-in-series-q815739",
+    "family": "games-in-series",
+    "kind": "same kind, not an answer",
+    "guess": "Touhou Kaeidzuka ~ Phantasmagoria of Flower View",
+    "answer": null,
+    "split": "tuning"
+  },
+  {
+    "prompt": "games-in-series-q907907",
+    "family": "games-in-series",
+    "kind": "same kind, not an answer",
+    "guess": "Fallout 4",
+    "answer": null,
+    "split": "held-out"
+  },
+  {
+    "prompt": "games-in-series-q907907",
+    "family": "games-in-series",
+    "kind": "held-back alias",
+    "guess": "MS",
+    "answer": "q5367349",
+    "split": "held-out"
+  },
+  {
+    "prompt": "games-in-series-q907907",
+    "family": "games-in-series",
+    "kind": "same kind, not an answer",
+    "guess": "Super Mario World",
+    "answer": null,
+    "split": "tuning"
+  }
+]

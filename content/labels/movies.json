@@ -1,0 +1,1202 @@
+[
+  {
+    "prompt": "films-by-director-q103949",
+    "family": "films-by-director",
+    "kind": "held-back alias",
+    "guess": "Navigator",
+    "answer": "q1195998",
+    "split": "tuning"
+  },
+  {
+    "prompt": "films-by-director-q103949",
+    "family": "films-by-director",
+    "kind": "same kind, not an answer",
+    "guess": "The Purple Rose of Cairo",
+    "answer": null,
+    "split": "tuning"
+  },
+  {
+    "prompt": "films-by-director-q103949",
+    "family": "films-by-director",
+    "kind": "same kind, not an answer",
+    "guess": "To Catch a Thief",
+    "answer": null,
+    "split": "tuning"
+  },
+  {
+    "prompt": "films-by-director-q104049",
+    "family": "films-by-director",
+    "kind": "same kind, not an answer",
+    "guess": "Hair",
+    "answer": null,
+    "split": "tuning"
+  },
+  {
+    "prompt": "films-by-director-q104049",
+    "family": "films-by-director",
+    "kind": "held-back alias",
+    "guess": "Piece of the Action",
+    "answer": "q4507741",
+    "split": "held-out"
+  },
+  {
+    "prompt": "films-by-director-q104049",
+    "family": "films-by-director",
+    "kind": "same kind, not an answer",
+    "guess": "Two English Girls",
+    "answer": null,
+    "split": "tuning"
+  },
+  {
+    "prompt": "films-by-director-q127330",
+    "family": "films-by-director",
+    "kind": "same kind, not an answer",
+    "guess": "Boccaccio '70",
+    "answer": null,
+    "split": "tuning"
+  },
+  {
+    "prompt": "films-by-director-q127330",
+    "family": "films-by-director",
+    "kind": "same kind, not an answer",
+    "guess": "Sin City",
+    "answer": null,
+    "split": "tuning"
+  },
+  {
+    "prompt": "films-by-director-q127330",
+    "family": "films-by-director",
+    "kind": "held-back alias",
+    "guess": "True Story of Frank Zappa's 200 Motels",
+    "answer": "q2017577",
+    "split": "held-out"
+  },
+  {
+    "prompt": "films-by-director-q160318",
+    "family": "films-by-director",
+    "kind": "held-back alias",
+    "guess": "La cité mystérieuse",
+    "answer": "q95147714",
+    "split": "held-out"
+  },
+  {
+    "prompt": "films-by-director-q160318",
+    "family": "films-by-director",
+    "kind": "same kind, not an answer",
+    "guess": "The Lady Vanishes",
+    "answer": null,
+    "split": "tuning"
+  },
+  {
+    "prompt": "films-by-director-q160318",
+    "family": "films-by-director",
+    "kind": "same kind, not an answer",
+    "guess": "Wall Street: Money Never Sleeps",
+    "answer": null,
+    "split": "tuning"
+  },
+  {
+    "prompt": "films-by-director-q164562",
+    "family": "films-by-director",
+    "kind": "same kind, not an answer",
+    "guess": "Project A",
+    "answer": null,
+    "split": "tuning"
+  },
+  {
+    "prompt": "films-by-director-q164562",
+    "family": "films-by-director",
+    "kind": "held-back alias",
+    "guess": "The Good the Bad and the Ugly",
+    "answer": "q41483",
+    "split": "tuning"
+  },
+  {
+    "prompt": "films-by-director-q164562",
+    "family": "films-by-director",
+    "kind": "same kind, not an answer",
+    "guess": "The Magician",
+    "answer": null,
+    "split": "held-out"
+  },
+  {
+    "prompt": "films-by-director-q179497",
+    "family": "films-by-director",
+    "kind": "same kind, not an answer",
+    "guess": "E.T. the Extra-Terrestrial",
+    "answer": null,
+    "split": "tuning"
+  },
+  {
+    "prompt": "films-by-director-q179497",
+    "family": "films-by-director",
+    "kind": "same kind, not an answer",
+    "guess": "For a Few Dollars More",
+    "answer": null,
+    "split": "held-out"
+  },
+  {
+    "prompt": "films-by-director-q179497",
+    "family": "films-by-director",
+    "kind": "held-back alias",
+    "guess": "Guns, Goons, Gold",
+    "answer": "q1348423",
+    "split": "tuning"
+  },
+  {
+    "prompt": "films-by-director-q2001",
+    "family": "films-by-director",
+    "kind": "same kind, not an answer",
+    "guess": "1900",
+    "answer": null,
+    "split": "held-out"
+  },
+  {
+    "prompt": "films-by-director-q2001",
+    "family": "films-by-director",
+    "kind": "held-back alias",
+    "guess": "2001: Space Odyssey",
+    "answer": "q103474",
+    "split": "tuning"
+  },
+  {
+    "prompt": "films-by-director-q2001",
+    "family": "films-by-director",
+    "kind": "same kind, not an answer",
+    "guess": "The Lord of the Rings: The Fellowship of the Ring",
+    "answer": null,
+    "split": "held-out"
+  },
+  {
+    "prompt": "films-by-director-q2071",
+    "family": "films-by-director",
+    "kind": "held-back alias",
+    "guess": "Chacun son cinema",
+    "answer": "q1144967",
+    "split": "tuning"
+  },
+  {
+    "prompt": "films-by-director-q2071",
+    "family": "films-by-director",
+    "kind": "same kind, not an answer",
+    "guess": "Distant Thunder",
+    "answer": null,
+    "split": "held-out"
+  },
+  {
+    "prompt": "films-by-director-q2071",
+    "family": "films-by-director",
+    "kind": "same kind, not an answer",
+    "guess": "Last Tango in Paris",
+    "answer": null,
+    "split": "tuning"
+  },
+  {
+    "prompt": "films-by-director-q23301",
+    "family": "films-by-director",
+    "kind": "same kind, not an answer",
+    "guess": "Marnie",
+    "answer": null,
+    "split": "held-out"
+  },
+  {
+    "prompt": "films-by-director-q23301",
+    "family": "films-by-director",
+    "kind": "same kind, not an answer",
+    "guess": "That Obscure Object of Desire",
+    "answer": null,
+    "split": "tuning"
+  },
+  {
+    "prompt": "films-by-director-q23301",
+    "family": "films-by-director",
+    "kind": "held-back alias",
+    "guess": "You Upset Me",
+    "answer": "q19276",
+    "split": "tuning"
+  },
+  {
+    "prompt": "films-by-director-q23844",
+    "family": "films-by-director",
+    "kind": "same kind, not an answer",
+    "guess": "Ghost Dad",
+    "answer": null,
+    "split": "tuning"
+  },
+  {
+    "prompt": "films-by-director-q23844",
+    "family": "films-by-director",
+    "kind": "same kind, not an answer",
+    "guess": "Gladiator II",
+    "answer": null,
+    "split": "tuning"
+  },
+  {
+    "prompt": "films-by-director-q23844",
+    "family": "films-by-director",
+    "kind": "held-back alias",
+    "guess": "Ides of March",
+    "answer": "q543581",
+    "split": "tuning"
+  },
+  {
+    "prompt": "films-by-director-q24829",
+    "family": "films-by-director",
+    "kind": "held-back alias",
+    "guess": "Evening with Orson Welles",
+    "answer": "q4749972",
+    "split": "tuning"
+  },
+  {
+    "prompt": "films-by-director-q24829",
+    "family": "films-by-director",
+    "kind": "same kind, not an answer",
+    "guess": "Modern Times",
+    "answer": null,
+    "split": "tuning"
+  },
+  {
+    "prompt": "films-by-director-q24829",
+    "family": "films-by-director",
+    "kind": "same kind, not an answer",
+    "guess": "The Navigator",
+    "answer": null,
+    "split": "held-out"
+  },
+  {
+    "prompt": "films-by-director-q25089",
+    "family": "films-by-director",
+    "kind": "same kind, not an answer",
+    "guess": "Absolute Power",
+    "answer": null,
+    "split": "held-out"
+  },
+  {
+    "prompt": "films-by-director-q25089",
+    "family": "films-by-director",
+    "kind": "held-back alias",
+    "guess": "Concert for New York City",
+    "answer": "q3986392",
+    "split": "tuning"
+  },
+  {
+    "prompt": "films-by-director-q25089",
+    "family": "films-by-director",
+    "kind": "same kind, not an answer",
+    "guess": "Ran",
+    "answer": null,
+    "split": "tuning"
+  },
+  {
+    "prompt": "films-by-director-q25120",
+    "family": "films-by-director",
+    "kind": "held-back alias",
+    "guess": "Il Vangelo secondo Matteo",
+    "answer": "q1167120",
+    "split": "held-out"
+  },
+  {
+    "prompt": "films-by-director-q25120",
+    "family": "films-by-director",
+    "kind": "same kind, not an answer",
+    "guess": "The Exterminating Angel",
+    "answer": null,
+    "split": "tuning"
+  },
+  {
+    "prompt": "films-by-director-q25120",
+    "family": "films-by-director",
+    "kind": "same kind, not an answer",
+    "guess": "Torn Curtain",
+    "answer": null,
+    "split": "tuning"
+  },
+  {
+    "prompt": "films-by-director-q25191",
+    "family": "films-by-director",
+    "kind": "same kind, not an answer",
+    "guess": "Armour of God II: Operation Condor",
+    "answer": null,
+    "split": "tuning"
+  },
+  {
+    "prompt": "films-by-director-q25191",
+    "family": "films-by-director",
+    "kind": "held-back alias",
+    "guess": "Dark Knight",
+    "answer": "q163872",
+    "split": "tuning"
+  },
+  {
+    "prompt": "films-by-director-q25191",
+    "family": "films-by-director",
+    "kind": "same kind, not an answer",
+    "guess": "Oedipus Rex",
+    "answer": null,
+    "split": "held-out"
+  },
+  {
+    "prompt": "films-by-director-q26806",
+    "family": "films-by-director",
+    "kind": "same kind, not an answer",
+    "guess": "Beauty No. 2",
+    "answer": null,
+    "split": "tuning"
+  },
+  {
+    "prompt": "films-by-director-q26806",
+    "family": "films-by-director",
+    "kind": "same kind, not an answer",
+    "guess": "Blue Velvet",
+    "answer": null,
+    "split": "held-out"
+  },
+  {
+    "prompt": "films-by-director-q26806",
+    "family": "films-by-director",
+    "kind": "held-back alias",
+    "guess": "Our House",
+    "answer": "q128934",
+    "split": "tuning"
+  },
+  {
+    "prompt": "films-by-director-q287793",
+    "family": "films-by-director",
+    "kind": "held-back alias",
+    "guess": "Jerk",
+    "answer": "q1808437",
+    "split": "held-out"
+  },
+  {
+    "prompt": "films-by-director-q287793",
+    "family": "films-by-director",
+    "kind": "same kind, not an answer",
+    "guess": "Mamma Roma",
+    "answer": null,
+    "split": "tuning"
+  },
+  {
+    "prompt": "films-by-director-q287793",
+    "family": "films-by-director",
+    "kind": "same kind, not an answer",
+    "guess": "The Cotton Club",
+    "answer": null,
+    "split": "held-out"
+  },
+  {
+    "prompt": "films-by-director-q294927",
+    "family": "films-by-director",
+    "kind": "held-back alias",
+    "guess": "Ladies Man",
+    "answer": "q2394537",
+    "split": "tuning"
+  },
+  {
+    "prompt": "films-by-director-q294927",
+    "family": "films-by-director",
+    "kind": "same kind, not an answer",
+    "guess": "On the Town",
+    "answer": null,
+    "split": "held-out"
+  },
+  {
+    "prompt": "films-by-director-q294927",
+    "family": "films-by-director",
+    "kind": "same kind, not an answer",
+    "guess": "Twin Peaks: Fire Walk with Me",
+    "answer": null,
+    "split": "tuning"
+  },
+  {
+    "prompt": "films-by-director-q36970",
+    "family": "films-by-director",
+    "kind": "held-back alias",
+    "guess": "Brother",
+    "answer": "q3520136",
+    "split": "held-out"
+  },
+  {
+    "prompt": "films-by-director-q36970",
+    "family": "films-by-director",
+    "kind": "same kind, not an answer",
+    "guess": "Dial M for Murder",
+    "answer": null,
+    "split": "tuning"
+  },
+  {
+    "prompt": "films-by-director-q36970",
+    "family": "films-by-director",
+    "kind": "same kind, not an answer",
+    "guess": "The Shining",
+    "answer": null,
+    "split": "tuning"
+  },
+  {
+    "prompt": "films-by-director-q3772",
+    "family": "films-by-director",
+    "kind": "same kind, not an answer",
+    "guess": "Autumn Sonata",
+    "answer": null,
+    "split": "held-out"
+  },
+  {
+    "prompt": "films-by-director-q3772",
+    "family": "films-by-director",
+    "kind": "held-back alias",
+    "guess": "Once Upon a Time in ... Hollywood",
+    "answer": "q47300912",
+    "split": "tuning"
+  },
+  {
+    "prompt": "films-by-director-q3772",
+    "family": "films-by-director",
+    "kind": "same kind, not an answer",
+    "guess": "Rocky II",
+    "answer": null,
+    "split": "tuning"
+  },
+  {
+    "prompt": "films-by-director-q40026",
+    "family": "films-by-director",
+    "kind": "held-back alias",
+    "guess": "Rocky 4",
+    "answer": "q387638",
+    "split": "tuning"
+  },
+  {
+    "prompt": "films-by-director-q40026",
+    "family": "films-by-director",
+    "kind": "same kind, not an answer",
+    "guess": "The King of Comedy",
+    "answer": null,
+    "split": "held-out"
+  },
+  {
+    "prompt": "films-by-director-q40026",
+    "family": "films-by-director",
+    "kind": "same kind, not an answer",
+    "guess": "Wild Strawberries",
+    "answer": null,
+    "split": "tuning"
+  },
+  {
+    "prompt": "films-by-director-q41148",
+    "family": "films-by-director",
+    "kind": "same kind, not an answer",
+    "guess": "Born on the Fourth of July",
+    "answer": null,
+    "split": "held-out"
+  },
+  {
+    "prompt": "films-by-director-q41148",
+    "family": "films-by-director",
+    "kind": "same kind, not an answer",
+    "guess": "Flags of Our Fathers",
+    "answer": null,
+    "split": "tuning"
+  },
+  {
+    "prompt": "films-by-director-q41148",
+    "family": "films-by-director",
+    "kind": "held-back alias",
+    "guess": "Street Scenes 1970",
+    "answer": "q3284269",
+    "split": "tuning"
+  },
+  {
+    "prompt": "films-by-director-q42574",
+    "family": "films-by-director",
+    "kind": "held-back alias",
+    "guess": "Alien 2",
+    "answer": "q104814",
+    "split": "tuning"
+  },
+  {
+    "prompt": "films-by-director-q42574",
+    "family": "films-by-director",
+    "kind": "same kind, not an answer",
+    "guess": "Ikiru",
+    "answer": null,
+    "split": "tuning"
+  },
+  {
+    "prompt": "films-by-director-q42574",
+    "family": "films-by-director",
+    "kind": "same kind, not an answer",
+    "guess": "Seven Samurai",
+    "answer": null,
+    "split": "tuning"
+  },
+  {
+    "prompt": "films-by-director-q43203",
+    "family": "films-by-director",
+    "kind": "held-back alias",
+    "guess": "J Edgar",
+    "answer": "q1137236",
+    "split": "held-out"
+  },
+  {
+    "prompt": "films-by-director-q43203",
+    "family": "films-by-director",
+    "kind": "same kind, not an answer",
+    "guess": "My Life to Live",
+    "answer": null,
+    "split": "tuning"
+  },
+  {
+    "prompt": "films-by-director-q43203",
+    "family": "films-by-director",
+    "kind": "same kind, not an answer",
+    "guess": "Three Ages",
+    "answer": null,
+    "split": "tuning"
+  },
+  {
+    "prompt": "films-by-director-q44221",
+    "family": "films-by-director",
+    "kind": "held-back alias",
+    "guess": "11′09″01 September 11",
+    "answer": "q603857",
+    "split": "held-out"
+  },
+  {
+    "prompt": "films-by-director-q44221",
+    "family": "films-by-director",
+    "kind": "same kind, not an answer",
+    "guess": "Amarcord",
+    "answer": null,
+    "split": "tuning"
+  },
+  {
+    "prompt": "films-by-director-q44221",
+    "family": "films-by-director",
+    "kind": "same kind, not an answer",
+    "guess": "Armour of God",
+    "answer": null,
+    "split": "tuning"
+  },
+  {
+    "prompt": "films-by-director-q4465",
+    "family": "films-by-director",
+    "kind": "same kind, not an answer",
+    "guess": "L’Age d’Or",
+    "answer": null,
+    "split": "tuning"
+  },
+  {
+    "prompt": "films-by-director-q4465",
+    "family": "films-by-director",
+    "kind": "held-back alias",
+    "guess": "The Lord of the Rings, The Fellowship of the Ring",
+    "answer": "q127367",
+    "split": "held-out"
+  },
+  {
+    "prompt": "films-by-director-q4465",
+    "family": "films-by-director",
+    "kind": "same kind, not an answer",
+    "guess": "The Nutty Professor",
+    "answer": null,
+    "split": "tuning"
+  },
+  {
+    "prompt": "films-by-director-q51525",
+    "family": "films-by-director",
+    "kind": "same kind, not an answer",
+    "guess": "Duplex",
+    "answer": null,
+    "split": "tuning"
+  },
+  {
+    "prompt": "films-by-director-q51525",
+    "family": "films-by-director",
+    "kind": "same kind, not an answer",
+    "guess": "Hail Mary",
+    "answer": null,
+    "split": "tuning"
+  },
+  {
+    "prompt": "films-by-director-q51525",
+    "family": "films-by-director",
+    "kind": "held-back alias",
+    "guess": "The Firemans Ball",
+    "answer": "q1193389",
+    "split": "tuning"
+  },
+  {
+    "prompt": "films-by-director-q51545",
+    "family": "films-by-director",
+    "kind": "same kind, not an answer",
+    "guess": "Tess",
+    "answer": null,
+    "split": "tuning"
+  },
+  {
+    "prompt": "films-by-director-q51545",
+    "family": "films-by-director",
+    "kind": "same kind, not an answer",
+    "guess": "The Wolf of Wall Street",
+    "answer": null,
+    "split": "held-out"
+  },
+  {
+    "prompt": "films-by-director-q51545",
+    "family": "films-by-director",
+    "kind": "held-back alias",
+    "guess": "White Trash",
+    "answer": "q2548052",
+    "split": "held-out"
+  },
+  {
+    "prompt": "films-by-director-q51552",
+    "family": "films-by-director",
+    "kind": "same kind, not an answer",
+    "guess": "Indiana Jones and the Kingdom of the Crystal Skull",
+    "answer": null,
+    "split": "tuning"
+  },
+  {
+    "prompt": "films-by-director-q51552",
+    "family": "films-by-director",
+    "kind": "held-back alias",
+    "guess": "The Tragedy of Macbeth",
+    "answer": "q929582",
+    "split": "held-out"
+  },
+  {
+    "prompt": "films-by-director-q51552",
+    "family": "films-by-director",
+    "kind": "same kind, not an answer",
+    "guess": "Unforgiven",
+    "answer": null,
+    "split": "tuning"
+  },
+  {
+    "prompt": "films-by-director-q53001",
+    "family": "films-by-director",
+    "kind": "same kind, not an answer",
+    "guess": "Sawdust and Tinsel",
+    "answer": null,
+    "split": "tuning"
+  },
+  {
+    "prompt": "films-by-director-q53001",
+    "family": "films-by-director",
+    "kind": "held-back alias",
+    "guess": "Une femme est une femme",
+    "answer": "q2625031",
+    "split": "held-out"
+  },
+  {
+    "prompt": "films-by-director-q53001",
+    "family": "films-by-director",
+    "kind": "same kind, not an answer",
+    "guess": "Vertigo",
+    "answer": null,
+    "split": "held-out"
+  },
+  {
+    "prompt": "films-by-director-q53002",
+    "family": "films-by-director",
+    "kind": "same kind, not an answer",
+    "guess": "Chelsea Girls",
+    "answer": null,
+    "split": "tuning"
+  },
+  {
+    "prompt": "films-by-director-q53002",
+    "family": "films-by-director",
+    "kind": "same kind, not an answer",
+    "guess": "Days and Nights in the Forest",
+    "answer": null,
+    "split": "tuning"
+  },
+  {
+    "prompt": "films-by-director-q53002",
+    "family": "films-by-director",
+    "kind": "held-back alias",
+    "guess": "La Femme d'a cote",
+    "answer": "q1117460",
+    "split": "tuning"
+  },
+  {
+    "prompt": "films-by-director-q53009",
+    "family": "films-by-director",
+    "kind": "held-back alias",
+    "guess": "L'assedio",
+    "answer": "q2276844",
+    "split": "tuning"
+  },
+  {
+    "prompt": "films-by-director-q53009",
+    "family": "films-by-director",
+    "kind": "same kind, not an answer",
+    "guess": "Summer with Monika",
+    "answer": null,
+    "split": "held-out"
+  },
+  {
+    "prompt": "films-by-director-q53009",
+    "family": "films-by-director",
+    "kind": "same kind, not an answer",
+    "guess": "The Trial",
+    "answer": null,
+    "split": "held-out"
+  },
+  {
+    "prompt": "films-by-director-q55171",
+    "family": "films-by-director",
+    "kind": "held-back alias",
+    "guess": "¡Átame!",
+    "answer": "q600176",
+    "split": "held-out"
+  },
+  {
+    "prompt": "films-by-director-q55171",
+    "family": "films-by-director",
+    "kind": "same kind, not an answer",
+    "guess": "Macbeth",
+    "answer": null,
+    "split": "tuning"
+  },
+  {
+    "prompt": "films-by-director-q55171",
+    "family": "films-by-director",
+    "kind": "same kind, not an answer",
+    "guess": "One Flew Over the Cuckoo's Nest",
+    "answer": null,
+    "split": "tuning"
+  },
+  {
+    "prompt": "films-by-director-q55415",
+    "family": "films-by-director",
+    "kind": "held-back alias",
+    "guess": "Der Marsch zum Fuehrer",
+    "answer": "q329208",
+    "split": "tuning"
+  },
+  {
+    "prompt": "films-by-director-q55415",
+    "family": "films-by-director",
+    "kind": "same kind, not an answer",
+    "guess": "The 400 Blows",
+    "answer": null,
+    "split": "held-out"
+  },
+  {
+    "prompt": "films-by-director-q55415",
+    "family": "films-by-director",
+    "kind": "same kind, not an answer",
+    "guess": "Two or Three Things I Know About Her",
+    "answer": null,
+    "split": "held-out"
+  },
+  {
+    "prompt": "films-by-director-q55796",
+    "family": "films-by-director",
+    "kind": "same kind, not an answer",
+    "guess": "Edward Scissorhands",
+    "answer": null,
+    "split": "held-out"
+  },
+  {
+    "prompt": "films-by-director-q55796",
+    "family": "films-by-director",
+    "kind": "held-back alias",
+    "guess": "Memed, My Hawk",
+    "answer": "q1239708",
+    "split": "held-out"
+  },
+  {
+    "prompt": "films-by-director-q55796",
+    "family": "films-by-director",
+    "kind": "same kind, not an answer",
+    "guess": "Ran",
+    "answer": null,
+    "split": "held-out"
+  },
+  {
+    "prompt": "films-by-director-q56005",
+    "family": "films-by-director",
+    "kind": "same kind, not an answer",
+    "guess": "Mamma Roma",
+    "answer": null,
+    "split": "tuning"
+  },
+  {
+    "prompt": "films-by-director-q56005",
+    "family": "films-by-director",
+    "kind": "held-back alias",
+    "guess": "Martian",
+    "answer": "q18547944",
+    "split": "held-out"
+  },
+  {
+    "prompt": "films-by-director-q56005",
+    "family": "films-by-director",
+    "kind": "same kind, not an answer",
+    "guess": "Spartacus",
+    "answer": null,
+    "split": "tuning"
+  },
+  {
+    "prompt": "films-by-director-q56008",
+    "family": "films-by-director",
+    "kind": "held-back alias",
+    "guess": "Peewee's Big Adventure",
+    "answer": "q2293972",
+    "split": "held-out"
+  },
+  {
+    "prompt": "films-by-director-q56008",
+    "family": "films-by-director",
+    "kind": "same kind, not an answer",
+    "guess": "Sleep",
+    "answer": null,
+    "split": "tuning"
+  },
+  {
+    "prompt": "films-by-director-q56008",
+    "family": "films-by-director",
+    "kind": "same kind, not an answer",
+    "guess": "The Ninth Gate",
+    "answer": null,
+    "split": "tuning"
+  },
+  {
+    "prompt": "films-by-director-q5603",
+    "family": "films-by-director",
+    "kind": "same kind, not an answer",
+    "guess": "Julieta",
+    "answer": null,
+    "split": "tuning"
+  },
+  {
+    "prompt": "films-by-director-q5603",
+    "family": "films-by-director",
+    "kind": "held-back alias",
+    "guess": "Moe in Bondage",
+    "answer": "q23935037",
+    "split": "held-out"
+  },
+  {
+    "prompt": "films-by-director-q5603",
+    "family": "films-by-director",
+    "kind": "same kind, not an answer",
+    "guess": "Rope",
+    "answer": null,
+    "split": "tuning"
+  },
+  {
+    "prompt": "films-by-director-q56094",
+    "family": "films-by-director",
+    "kind": "held-back alias",
+    "guess": "Apocalypse Now!",
+    "answer": "q182692",
+    "split": "held-out"
+  },
+  {
+    "prompt": "films-by-director-q56094",
+    "family": "films-by-director",
+    "kind": "same kind, not an answer",
+    "guess": "Mahanagar",
+    "answer": null,
+    "split": "tuning"
+  },
+  {
+    "prompt": "films-by-director-q56094",
+    "family": "films-by-director",
+    "kind": "same kind, not an answer",
+    "guess": "Matilda",
+    "answer": null,
+    "split": "tuning"
+  },
+  {
+    "prompt": "films-by-director-q59215",
+    "family": "films-by-director",
+    "kind": "same kind, not an answer",
+    "guess": "JFK",
+    "answer": null,
+    "split": "held-out"
+  },
+  {
+    "prompt": "films-by-director-q59215",
+    "family": "films-by-director",
+    "kind": "held-back alias",
+    "guess": "River Runs Through It",
+    "answer": "q581906",
+    "split": "tuning"
+  },
+  {
+    "prompt": "films-by-director-q59215",
+    "family": "films-by-director",
+    "kind": "same kind, not an answer",
+    "guess": "Salò, or the 120 Days of Sodom",
+    "answer": null,
+    "split": "held-out"
+  },
+  {
+    "prompt": "films-by-director-q73089",
+    "family": "films-by-director",
+    "kind": "held-back alias",
+    "guess": "Cheyenne Social Club",
+    "answer": "q1408667",
+    "split": "held-out"
+  },
+  {
+    "prompt": "films-by-director-q73089",
+    "family": "films-by-director",
+    "kind": "same kind, not an answer",
+    "guess": "Hannibal",
+    "answer": null,
+    "split": "held-out"
+  },
+  {
+    "prompt": "films-by-director-q73089",
+    "family": "films-by-director",
+    "kind": "same kind, not an answer",
+    "guess": "San Diego Surf",
+    "answer": null,
+    "split": "held-out"
+  },
+  {
+    "prompt": "films-by-director-q7371",
+    "family": "films-by-director",
+    "kind": "held-back alias",
+    "guess": "Dolce Vita",
+    "answer": "q18407",
+    "split": "tuning"
+  },
+  {
+    "prompt": "films-by-director-q7371",
+    "family": "films-by-director",
+    "kind": "same kind, not an answer",
+    "guess": "I, a Man",
+    "answer": null,
+    "split": "tuning"
+  },
+  {
+    "prompt": "films-by-director-q7371",
+    "family": "films-by-director",
+    "kind": "same kind, not an answer",
+    "guess": "The Age of Innocence",
+    "answer": null,
+    "split": "tuning"
+  },
+  {
+    "prompt": "films-by-director-q7374",
+    "family": "films-by-director",
+    "kind": "same kind, not an answer",
+    "guess": "A Clockwork Orange",
+    "answer": null,
+    "split": "tuning"
+  },
+  {
+    "prompt": "films-by-director-q7374",
+    "family": "films-by-director",
+    "kind": "same kind, not an answer",
+    "guess": "Goodfellas",
+    "answer": null,
+    "split": "tuning"
+  },
+  {
+    "prompt": "films-by-director-q7374",
+    "family": "films-by-director",
+    "kind": "held-back alias",
+    "guess": "Laugh Track: Secret Agent",
+    "answer": "q510595",
+    "split": "tuning"
+  },
+  {
+    "prompt": "films-by-director-q7546",
+    "family": "films-by-director",
+    "kind": "held-back alias",
+    "guess": "For att inte tala om alla dessa kvinnor",
+    "answer": "q592902",
+    "split": "tuning"
+  },
+  {
+    "prompt": "films-by-director-q7546",
+    "family": "films-by-director",
+    "kind": "same kind, not an answer",
+    "guess": "Natural Born Killers",
+    "answer": null,
+    "split": "tuning"
+  },
+  {
+    "prompt": "films-by-director-q7546",
+    "family": "films-by-director",
+    "kind": "same kind, not an answer",
+    "guess": "Weekend",
+    "answer": null,
+    "split": "tuning"
+  },
+  {
+    "prompt": "films-by-director-q8003",
+    "family": "films-by-director",
+    "kind": "held-back alias",
+    "guess": "Old and New",
+    "answer": "q2581338",
+    "split": "tuning"
+  },
+  {
+    "prompt": "films-by-director-q8003",
+    "family": "films-by-director",
+    "kind": "same kind, not an answer",
+    "guess": "The Hidden Fortress",
+    "answer": null,
+    "split": "tuning"
+  },
+  {
+    "prompt": "films-by-director-q8003",
+    "family": "films-by-director",
+    "kind": "same kind, not an answer",
+    "guess": "Tristana",
+    "answer": null,
+    "split": "tuning"
+  },
+  {
+    "prompt": "films-by-director-q8006",
+    "family": "films-by-director",
+    "kind": "same kind, not an answer",
+    "guess": "Avatar: Fire and Ash",
+    "answer": null,
+    "split": "tuning"
+  },
+  {
+    "prompt": "films-by-director-q8006",
+    "family": "films-by-director",
+    "kind": "same kind, not an answer",
+    "guess": "Hannah and Her Sisters",
+    "answer": null,
+    "split": "tuning"
+  },
+  {
+    "prompt": "films-by-director-q8006",
+    "family": "films-by-director",
+    "kind": "held-back alias",
+    "guess": "What the Birds Knew",
+    "answer": "q2273270",
+    "split": "tuning"
+  },
+  {
+    "prompt": "films-by-director-q83158",
+    "family": "films-by-director",
+    "kind": "same kind, not an answer",
+    "guess": "Bad Education",
+    "answer": null,
+    "split": "held-out"
+  },
+  {
+    "prompt": "films-by-director-q83158",
+    "family": "films-by-director",
+    "kind": "same kind, not an answer",
+    "guess": "King Kong",
+    "answer": null,
+    "split": "tuning"
+  },
+  {
+    "prompt": "films-by-director-q83158",
+    "family": "films-by-director",
+    "kind": "held-back alias",
+    "guess": "La Belle et la Bete",
+    "answer": "q927048",
+    "split": "tuning"
+  },
+  {
+    "prompt": "films-by-director-q853",
+    "family": "films-by-director",
+    "kind": "same kind, not an answer",
+    "guess": "Love and Death",
+    "answer": null,
+    "split": "tuning"
+  },
+  {
+    "prompt": "films-by-director-q853",
+    "family": "films-by-director",
+    "kind": "same kind, not an answer",
+    "guess": "Touch of Evil",
+    "answer": null,
+    "split": "tuning"
+  },
+  {
+    "prompt": "films-by-director-q853",
+    "family": "films-by-director",
+    "kind": "held-back alias",
+    "guess": "Youngest Spy",
+    "answer": "q147878",
+    "split": "tuning"
+  },
+  {
+    "prompt": "films-by-director-q882",
+    "family": "films-by-director",
+    "kind": "held-back alias",
+    "guess": "King in New York",
+    "answer": "q1068968",
+    "split": "tuning"
+  },
+  {
+    "prompt": "films-by-director-q882",
+    "family": "films-by-director",
+    "kind": "same kind, not an answer",
+    "guess": "Match Point",
+    "answer": null,
+    "split": "held-out"
+  },
+  {
+    "prompt": "films-by-director-q882",
+    "family": "films-by-director",
+    "kind": "same kind, not an answer",
+    "guess": "The Dreamers",
+    "answer": null,
+    "split": "tuning"
+  },
+  {
+    "prompt": "films-by-director-q8873",
+    "family": "films-by-director",
+    "kind": "same kind, not an answer",
+    "guess": "A.I. Artificial Intelligence",
+    "answer": null,
+    "split": "held-out"
+  },
+  {
+    "prompt": "films-by-director-q8873",
+    "family": "films-by-director",
+    "kind": "same kind, not an answer",
+    "guess": "Mean Streets",
+    "answer": null,
+    "split": "held-out"
+  },
+  {
+    "prompt": "films-by-director-q8873",
+    "family": "films-by-director",
+    "kind": "held-back alias",
+    "guess": "World of Apu",
+    "answer": "q622376",
+    "split": "tuning"
+  },
+  {
+    "prompt": "films-by-director-q8877",
+    "family": "films-by-director",
+    "kind": "same kind, not an answer",
+    "guess": "Broken Embraces",
+    "answer": null,
+    "split": "held-out"
+  },
+  {
+    "prompt": "films-by-director-q8877",
+    "family": "films-by-director",
+    "kind": "held-back alias",
+    "guess": "Indiana Jones & the Raiders of the Lost Ark",
+    "answer": "q174284",
+    "split": "tuning"
+  },
+  {
+    "prompt": "films-by-director-q8877",
+    "family": "films-by-director",
+    "kind": "same kind, not an answer",
+    "guess": "Macbeth",
+    "answer": null,
+    "split": "held-out"
+  }
+]

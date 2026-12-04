@@ -52,7 +52,15 @@ npm run build && npm run start:classroom
 
 `npm start -- --pack classroom` does the same thing. Without `--pack`, the server uses the three-round fixture pack.
 
-The pack the server starts with is only the default. In the lobby the host chooses the pack (any built-in pack, plus a `--demo-pack`), the number of rounds, shuffled or pack order, the answer time (15, 25 or 40 s), auto-advance and the reveal length (5–20 s, 10 s by default). Shuffled games draw a fresh selection each time. With auto-advance on, each reveal counts down and the next prompt opens by itself, so the host can press Start on the big screen and play from a phone. **Pause** holds the game at a reveal without changing the answer clock, and **Next** skips the countdown. The rules are in [`docs/plans/room-settings.md`](docs/plans/room-settings.md).
+To play the generated topic packs (see [Generated prompt bank](#generated-prompt-bank)), run:
+
+```sh
+npm run build && npm run start:bank
+```
+
+This is `npm start -- --content`: every pack in `content/packs/` becomes a topic, plus **Random**, which draws from all of them and is the default. `--content <dir>` reads another folder, and `--pack classroom` makes that pack the default instead.
+
+The pack the server starts with is only the default. In the lobby the host chooses the topic (any built-in pack, each generated topic pack and Random, or a `--demo-pack`), the number of rounds, shuffled or in order, the answer time (15, 25 or 40 s), auto-advance and the reveal length (5–20 s, 10 s by default). Shuffled games draw a fresh selection each time, never repeating a prompt. A shuffled draw from generated packs also avoids two prompts of the same family (two "films by director" prompts) until every family has been used, and Random spreads its rounds evenly across topics (`server/draw.js`). With auto-advance on, each reveal counts down and the next prompt opens by itself, so the host can press Start on the big screen and play from a phone. **Pause** holds the game at a reveal without changing the answer clock, and **Next** skips the countdown. The rules are in [`docs/plans/room-settings.md`](docs/plans/room-settings.md).
 
 For UI work you can keep `npm start` running and use `npm run dev` in a second terminal. Vite forwards the `/room` socket to port 3000.
 
@@ -68,7 +76,7 @@ The code is in `src/host-scene.js` (the scene), `src/mountain-layout.js` (positi
 
 ## Deploy
 
-The public server is live at <https://krazillion.onrender.com>. Hosts open <https://krazillion.onrender.com/room.html?host>, and players join from the surface menu on any network. The [Render blueprint](render.yaml) builds the site and Demo answer vectors with `npm ci && npm run build:demo` and starts the five-round **Demo** pack with `npm run start:demo`. The server must stay one instance because rooms live in memory, and every deploy or restart ends the rooms that are open.
+The public server is live at <https://krazillion.onrender.com>. Hosts open <https://krazillion.onrender.com/room.html?host>, and players join from the surface menu on any network. The [Render blueprint](render.yaml) builds the site and every pack's answer vectors with `npm ci && npm run build:all`, and starts with `npm run start:all`: the five-round **Demo** pack (the default, with Jev suggestions), every generated topic pack and **Random**, which draws only from the topics. The built-in Starter and Classroom packs stay in the list. The server must stay one instance because rooms live in memory, and every deploy or restart ends the rooms that are open.
 
 **Deploys are manual.** Merging to `main` doesn't change the live site. To deploy the latest `main`, wait until no games are running, then open the `krazillion` service in the Render dashboard and choose **Manual Deploy → Deploy latest commit**. Afterwards, open the live site once to check that the new version loaded. **Clear build cache & deploy** in the same menu helps if a build misbehaves, and **Restart service** restarts without rebuilding. Render can also give a secret deploy hook URL (Settings → Deploy Hook) that deploys on a POST request. Keep it out of the repository.
 
@@ -82,7 +90,7 @@ The free plan sleeps after 15 minutes without traffic and takes about a minute t
 
 ## Tests
 
-- `npm test` runs the Node tests in `test/`: answer grading, the room rules, and the room protocol against a real server.
+- `npm test` runs the Node tests in `test/`: answer grading, the room rules, the room protocol against a real server, and the prompt-bank generator, including a check that every pack in `content/packs/` is valid.
 - Browser tests in `e2e/` use Playwright against the built site and a server the test starts on port 4173. One-time setup after `npm ci` is `npx playwright install chromium`, which downloads Playwright's Chromium. Then run:
 
   ```sh
@@ -97,6 +105,43 @@ The free plan sleeps after 15 minutes without traffic and takes about a minute t
 
   The report has labelled screenshots of the live host chart, both phones at that moment, the buzzer reveal and the final standings, plus a table of expected and observed totals for each round. To use an installed Google Chrome instead of downloading Chromium, set `PLAYWRIGHT_CHANNEL=chrome`. Reports and traces go to the ignored `playwright-report/` and `test-results/` folders.
 - `npm run test:classroom` rehearses the class demo at normal timings in under a minute. It starts the real server with the classroom pack, connects one host and 30 scripted players over WebSockets, and plays all seven prompts. One round closes at the buzzer, one player disconnects across that deadline, and the host reloads during a reveal. The script prints each player's expected and observed rank and depth, and exits with a failure on any mismatch. It plays the pack in order with the host advancing each reveal. `npm run test:classroom -- --auto-advance` plays the same game with 5-second reveals that move on by themselves.
+
+### Generated prompt bank
+
+`npm run bank:generate -- all` generates every prompt family from Wikidata and
+English Wikipedia, following the
+[generated prompt bank plan](docs/plans/generated-prompt-bank.md). Name one or
+more families instead of `all` to regenerate only those:
+
+| Family | Topic pack | Prompt |
+| --- | --- | --- |
+| `films-by-director` | `movies` | Name a feature film directed by … |
+| `albums-by-artist` | `music` | Name a studio album by … |
+| `novels-by-author` | `books` | Name a novel by … |
+| `countries-bordering` | `geography` | Name a country that shares a land border with … |
+| `games-in-series` | `games` | Name a game in the … series |
+
+Each run writes three committed files per topic:
+
+- `content/packs/<topic>.json`: a demo pack in the format below, with `topic`,
+  `family` and `popularity` (Wikipedia language editions) added. Tiers come
+  from popularity rank within each prompt.
+- `content/reports/<topic>.json`: every rejected candidate and why.
+- `content/labels/<topic>.json`: labelled test guesses for
+  `npm run eval:suggestions`.
+
+A family is a short file in `pipeline/families/` that calls `defineFamily`
+(see `pipeline/families/define.js`): the Wikidata property linking an answer
+to the prompt's subject, the kinds of item that count, the wording, and
+optional clean-ups. List a new family in `pipeline/families/index.js`.
+
+Every response is cached in the ignored `pipeline/.cache/`, so a rerun makes
+no requests and writes identical files. Add `--offline` to fail instead of
+fetching, and delete the cache to pick up newer data. Queries go to the
+QLever Wikidata endpoint; set `KRAZILLION_SPARQL_ENDPOINT` to use another.
+The fixed rules (topics, tier split, which redirects count as aliases) are
+in `pipeline/rules.js`. Play the generated packs with `npm run start:bank`
+(see [Play a multiplayer room](#play-a-multiplayer-room)).
 
 ### Large multiplayer packs
 

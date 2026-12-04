@@ -1,0 +1,19 @@
+{
+  "families": {
+    "countries-bordering": {
+      "asOf": "2026-12-01",
+      "endpoint": "https://qlever.cs.uni-freiburg.de/api/wikidata",
+      "candidates": 79,
+      "kept": 50,
+      "rejected": [],
+      "notes": [
+        {
+          "prompt": "countries-bordering-q916",
+          "merged": [],
+          "droppedAliases": 2,
+          "unnamed": 0
+        }
+      ]
+    }
+  }
+}

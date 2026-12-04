@@ -1,0 +1,1178 @@
+[
+  {
+    "prompt": "albums-by-artist-q11036",
+    "family": "albums-by-artist",
+    "kind": "same kind, not an answer",
+    "guess": "Anak Putih Abu Abu",
+    "answer": null,
+    "split": "held-out"
+  },
+  {
+    "prompt": "albums-by-artist-q11036",
+    "family": "albums-by-artist",
+    "kind": "held-back alias",
+    "guess": "Exile on Main Street",
+    "answer": "q217248",
+    "split": "held-out"
+  },
+  {
+    "prompt": "albums-by-artist-q11036",
+    "family": "albums-by-artist",
+    "kind": "same kind, not an answer",
+    "guess": "Loved Me Back to Life",
+    "answer": null,
+    "split": "held-out"
+  },
+  {
+    "prompt": "albums-by-artist-q11637",
+    "family": "albums-by-artist",
+    "kind": "same kind, not an answer",
+    "guess": "A Christmas Story - An Axe, An Apple and a Buckskin Jacket",
+    "answer": null,
+    "split": "tuning"
+  },
+  {
+    "prompt": "albums-by-artist-q11637",
+    "family": "albums-by-artist",
+    "kind": "same kind, not an answer",
+    "guess": "Empty Sky",
+    "answer": null,
+    "split": "held-out"
+  },
+  {
+    "prompt": "albums-by-artist-q11637",
+    "family": "albums-by-artist",
+    "kind": "held-back alias",
+    "guess": "SW 1710",
+    "answer": "q7735882",
+    "split": "held-out"
+  },
+  {
+    "prompt": "albums-by-artist-q11975",
+    "family": "albums-by-artist",
+    "kind": "held-back alias",
+    "guess": "Britney Spears: In the Zone",
+    "answer": "q27166",
+    "split": "tuning"
+  },
+  {
+    "prompt": "albums-by-artist-q11975",
+    "family": "albums-by-artist",
+    "kind": "same kind, not an answer",
+    "guess": "March ör Die",
+    "answer": null,
+    "split": "tuning"
+  },
+  {
+    "prompt": "albums-by-artist-q11975",
+    "family": "albums-by-artist",
+    "kind": "same kind, not an answer",
+    "guess": "The Rise and Fall of Ziggy Stardust and the Spiders from Mars",
+    "answer": null,
+    "split": "tuning"
+  },
+  {
+    "prompt": "albums-by-artist-q11998",
+    "family": "albums-by-artist",
+    "kind": "same kind, not an answer",
+    "guess": "Bubbling Over",
+    "answer": null,
+    "split": "held-out"
+  },
+  {
+    "prompt": "albums-by-artist-q11998",
+    "family": "albums-by-artist",
+    "kind": "held-back alias",
+    "guess": "If I Was Your Lover",
+    "answer": "q726663",
+    "split": "tuning"
+  },
+  {
+    "prompt": "albums-by-artist-q11998",
+    "family": "albums-by-artist",
+    "kind": "same kind, not an answer",
+    "guess": "Time Out of Mind",
+    "answer": null,
+    "split": "tuning"
+  },
+  {
+    "prompt": "albums-by-artist-q12003",
+    "family": "albums-by-artist",
+    "kind": "held-back alias",
+    "guess": "Gypsys, Tramps and Thieves",
+    "answer": "q2532938",
+    "split": "tuning"
+  },
+  {
+    "prompt": "albums-by-artist-q12003",
+    "family": "albums-by-artist",
+    "kind": "same kind, not an answer",
+    "guess": "Screem Writers Guild",
+    "answer": null,
+    "split": "held-out"
+  },
+  {
+    "prompt": "albums-by-artist-q12003",
+    "family": "albums-by-artist",
+    "kind": "same kind, not an answer",
+    "guess": "The Freewheelin' Bob Dylan",
+    "answer": null,
+    "split": "tuning"
+  },
+  {
+    "prompt": "albums-by-artist-q1203",
+    "family": "albums-by-artist",
+    "kind": "same kind, not an answer",
+    "guess": "Confessions on a Dance Floor",
+    "answer": null,
+    "split": "tuning"
+  },
+  {
+    "prompt": "albums-by-artist-q1203",
+    "family": "albums-by-artist",
+    "kind": "same kind, not an answer",
+    "guess": "Slow Dancing with the Moon",
+    "answer": null,
+    "split": "tuning"
+  },
+  {
+    "prompt": "albums-by-artist-q1203",
+    "family": "albums-by-artist",
+    "kind": "held-back alias",
+    "guess": "Wedding",
+    "answer": "q631765",
+    "split": "tuning"
+  },
+  {
+    "prompt": "albums-by-artist-q125121",
+    "family": "albums-by-artist",
+    "kind": "same kind, not an answer",
+    "guess": "9 to 5 and Odd Jobs",
+    "answer": null,
+    "split": "held-out"
+  },
+  {
+    "prompt": "albums-by-artist-q125121",
+    "family": "albums-by-artist",
+    "kind": "held-back alias",
+    "guess": "Dr. Feelgood",
+    "answer": "q595440",
+    "split": "tuning"
+  },
+  {
+    "prompt": "albums-by-artist-q125121",
+    "family": "albums-by-artist",
+    "kind": "same kind, not an answer",
+    "guess": "Light Years",
+    "answer": null,
+    "split": "tuning"
+  },
+  {
+    "prompt": "albums-by-artist-q1276",
+    "family": "albums-by-artist",
+    "kind": "same kind, not an answer",
+    "guess": "Ringo 2012",
+    "answer": null,
+    "split": "tuning"
+  },
+  {
+    "prompt": "albums-by-artist-q1276",
+    "family": "albums-by-artist",
+    "kind": "same kind, not an answer",
+    "guess": "Waterloo",
+    "answer": null,
+    "split": "tuning"
+  },
+  {
+    "prompt": "albums-by-artist-q1299",
+    "family": "albums-by-artist",
+    "kind": "held-back alias",
+    "guess": "'''A Hard Day's Night'''",
+    "answer": "q182518",
+    "split": "tuning"
+  },
+  {
+    "prompt": "albums-by-artist-q1299",
+    "family": "albums-by-artist",
+    "kind": "same kind, not an answer",
+    "guess": "I'm Your Man",
+    "answer": null,
+    "split": "tuning"
+  },
+  {
+    "prompt": "albums-by-artist-q1299",
+    "family": "albums-by-artist",
+    "kind": "same kind, not an answer",
+    "guess": "Rockstar",
+    "answer": null,
+    "split": "tuning"
+  },
+  {
+    "prompt": "albums-by-artist-q151892",
+    "family": "albums-by-artist",
+    "kind": "same kind, not an answer",
+    "guess": "Miracle",
+    "answer": null,
+    "split": "tuning"
+  },
+  {
+    "prompt": "albums-by-artist-q151892",
+    "family": "albums-by-artist",
+    "kind": "same kind, not an answer",
+    "guess": "Soul '69",
+    "answer": null,
+    "split": "tuning"
+  },
+  {
+    "prompt": "albums-by-artist-q151892",
+    "family": "albums-by-artist",
+    "kind": "held-back alias",
+    "guess": "Thank u next",
+    "answer": "q58192616",
+    "split": "tuning"
+  },
+  {
+    "prompt": "albums-by-artist-q15862",
+    "family": "albums-by-artist",
+    "kind": "same kind, not an answer",
+    "guess": "A Swingin' Affair!",
+    "answer": null,
+    "split": "tuning"
+  },
+  {
+    "prompt": "albums-by-artist-q15862",
+    "family": "albums-by-artist",
+    "kind": "held-back alias",
+    "guess": "EMC 3061",
+    "answer": "q219747",
+    "split": "tuning"
+  },
+  {
+    "prompt": "albums-by-artist-q15862",
+    "family": "albums-by-artist",
+    "kind": "same kind, not an answer",
+    "guess": "Slow Train Coming",
+    "answer": null,
+    "split": "tuning"
+  },
+  {
+    "prompt": "albums-by-artist-q15920",
+    "family": "albums-by-artist",
+    "kind": "held-back alias",
+    "guess": "Black",
+    "answer": "q213516",
+    "split": "tuning"
+  },
+  {
+    "prompt": "albums-by-artist-q15920",
+    "family": "albums-by-artist",
+    "kind": "same kind, not an answer",
+    "guess": "Dolly",
+    "answer": null,
+    "split": "tuning"
+  },
+  {
+    "prompt": "albums-by-artist-q15920",
+    "family": "albums-by-artist",
+    "kind": "same kind, not an answer",
+    "guess": "John Lennon/Plastic Ono Band",
+    "answer": null,
+    "split": "tuning"
+  },
+  {
+    "prompt": "albums-by-artist-q1744",
+    "family": "albums-by-artist",
+    "kind": "held-back alias",
+    "guess": "Bedtime Story",
+    "answer": "q478311",
+    "split": "tuning"
+  },
+  {
+    "prompt": "albums-by-artist-q1744",
+    "family": "albums-by-artist",
+    "kind": "same kind, not an answer",
+    "guess": "David Bowie",
+    "answer": null,
+    "split": "tuning"
+  },
+  {
+    "prompt": "albums-by-artist-q1744",
+    "family": "albums-by-artist",
+    "kind": "same kind, not an answer",
+    "guess": "Off the Ground",
+    "answer": null,
+    "split": "held-out"
+  },
+  {
+    "prompt": "albums-by-artist-q180453",
+    "family": "albums-by-artist",
+    "kind": "same kind, not an answer",
+    "guess": "Double Fantasy",
+    "answer": null,
+    "split": "held-out"
+  },
+  {
+    "prompt": "albums-by-artist-q180453",
+    "family": "albums-by-artist",
+    "kind": "same kind, not an answer",
+    "guess": "Fearless",
+    "answer": null,
+    "split": "tuning"
+  },
+  {
+    "prompt": "albums-by-artist-q180453",
+    "family": "albums-by-artist",
+    "kind": "held-back alias",
+    "guess": "Trio Two",
+    "answer": "q4992111",
+    "split": "tuning"
+  },
+  {
+    "prompt": "albums-by-artist-q18233",
+    "family": "albums-by-artist",
+    "kind": "held-back alias",
+    "guess": "ABBA: The",
+    "answer": "q832259",
+    "split": "tuning"
+  },
+  {
+    "prompt": "albums-by-artist-q18233",
+    "family": "albums-by-artist",
+    "kind": "same kind, not an answer",
+    "guess": "Madonna",
+    "answer": null,
+    "split": "tuning"
+  },
+  {
+    "prompt": "albums-by-artist-q18233",
+    "family": "albums-by-artist",
+    "kind": "same kind, not an answer",
+    "guess": "To Beast or Not to Beast",
+    "answer": null,
+    "split": "tuning"
+  },
+  {
+    "prompt": "albums-by-artist-q19697",
+    "family": "albums-by-artist",
+    "kind": "same kind, not an answer",
+    "guess": "On the Happy Side",
+    "answer": null,
+    "split": "tuning"
+  },
+  {
+    "prompt": "albums-by-artist-q19697",
+    "family": "albums-by-artist",
+    "kind": "same kind, not an answer",
+    "guess": "The Bible Story of Christmas",
+    "answer": null,
+    "split": "tuning"
+  },
+  {
+    "prompt": "albums-by-artist-q19697",
+    "family": "albums-by-artist",
+    "kind": "held-back alias",
+    "guess": "The World Is Yours",
+    "answer": "q947820",
+    "split": "held-out"
+  },
+  {
+    "prompt": "albums-by-artist-q19848",
+    "family": "albums-by-artist",
+    "kind": "same kind, not an answer",
+    "guess": "Christina Aguilera",
+    "answer": null,
+    "split": "tuning"
+  },
+  {
+    "prompt": "albums-by-artist-q19848",
+    "family": "albums-by-artist",
+    "kind": "held-back alias",
+    "guess": "Starstruck",
+    "answer": "q131182",
+    "split": "tuning"
+  },
+  {
+    "prompt": "albums-by-artist-q19848",
+    "family": "albums-by-artist",
+    "kind": "same kind, not an answer",
+    "guess": "The Joshua Tree",
+    "answer": null,
+    "split": "tuning"
+  },
+  {
+    "prompt": "albums-by-artist-q221310",
+    "family": "albums-by-artist",
+    "kind": "held-back alias",
+    "guess": "Echos",
+    "answer": "q3577498",
+    "split": "held-out"
+  },
+  {
+    "prompt": "albums-by-artist-q221310",
+    "family": "albums-by-artist",
+    "kind": "same kind, not an answer",
+    "guess": "Led Zeppelin IV",
+    "answer": null,
+    "split": "held-out"
+  },
+  {
+    "prompt": "albums-by-artist-q221310",
+    "family": "albums-by-artist",
+    "kind": "same kind, not an answer",
+    "guess": "Living in the Material World",
+    "answer": null,
+    "split": "tuning"
+  },
+  {
+    "prompt": "albums-by-artist-q223495",
+    "family": "albums-by-artist",
+    "kind": "same kind, not an answer",
+    "guess": "Blood on the Tracks",
+    "answer": null,
+    "split": "tuning"
+  },
+  {
+    "prompt": "albums-by-artist-q223495",
+    "family": "albums-by-artist",
+    "kind": "same kind, not an answer",
+    "guess": "Chér",
+    "answer": null,
+    "split": "tuning"
+  },
+  {
+    "prompt": "albums-by-artist-q223495",
+    "family": "albums-by-artist",
+    "kind": "held-back alias",
+    "guess": "Tan",
+    "answer": "q1754629",
+    "split": "tuning"
+  },
+  {
+    "prompt": "albums-by-artist-q2306",
+    "family": "albums-by-artist",
+    "kind": "same kind, not an answer",
+    "guess": "Girl Crazy",
+    "answer": null,
+    "split": "tuning"
+  },
+  {
+    "prompt": "albums-by-artist-q2306",
+    "family": "albums-by-artist",
+    "kind": "same kind, not an answer",
+    "guess": "Kylie Minogue",
+    "answer": null,
+    "split": "tuning"
+  },
+  {
+    "prompt": "albums-by-artist-q2306",
+    "family": "albums-by-artist",
+    "kind": "held-back alias",
+    "guess": "The Big Spliff",
+    "answer": "q17319538",
+    "split": "tuning"
+  },
+  {
+    "prompt": "albums-by-artist-q2331",
+    "family": "albums-by-artist",
+    "kind": "same kind, not an answer",
+    "guess": "Greatest!",
+    "answer": null,
+    "split": "tuning"
+  },
+  {
+    "prompt": "albums-by-artist-q2331",
+    "family": "albums-by-artist",
+    "kind": "same kind, not an answer",
+    "guess": "Just Because I'm a Woman",
+    "answer": null,
+    "split": "tuning"
+  },
+  {
+    "prompt": "albums-by-artist-q2331",
+    "family": "albums-by-artist",
+    "kind": "held-back alias",
+    "guess": "Untitled",
+    "answer": "q201940",
+    "split": "held-out"
+  },
+  {
+    "prompt": "albums-by-artist-q23471",
+    "family": "albums-by-artist",
+    "kind": "same kind, not an answer",
+    "guess": "Chaos and Creation in the Backyard",
+    "answer": null,
+    "split": "held-out"
+  },
+  {
+    "prompt": "albums-by-artist-q23471",
+    "family": "albums-by-artist",
+    "kind": "same kind, not an answer",
+    "guess": "Got to Be There",
+    "answer": null,
+    "split": "held-out"
+  },
+  {
+    "prompt": "albums-by-artist-q23471",
+    "family": "albums-by-artist",
+    "kind": "held-back alias",
+    "guess": "The Monsterican Drea",
+    "answer": "q487626",
+    "split": "held-out"
+  },
+  {
+    "prompt": "albums-by-artist-q2599",
+    "family": "albums-by-artist",
+    "kind": "same kind, not an answer",
+    "guess": "Bad",
+    "answer": null,
+    "split": "tuning"
+  },
+  {
+    "prompt": "albums-by-artist-q2599",
+    "family": "albums-by-artist",
+    "kind": "held-back alias",
+    "guess": "Hosanna",
+    "answer": "q14754876",
+    "split": "tuning"
+  },
+  {
+    "prompt": "albums-by-artist-q2599",
+    "family": "albums-by-artist",
+    "kind": "same kind, not an answer",
+    "guess": "Music of the Sun",
+    "answer": null,
+    "split": "tuning"
+  },
+  {
+    "prompt": "albums-by-artist-q261",
+    "family": "albums-by-artist",
+    "kind": "same kind, not an answer",
+    "guess": "Lana Del Ray a.k.a. Lizzy Grant",
+    "answer": null,
+    "split": "tuning"
+  },
+  {
+    "prompt": "albums-by-artist-q261",
+    "family": "albums-by-artist",
+    "kind": "same kind, not an answer",
+    "guess": "Old Ideas",
+    "answer": null,
+    "split": "tuning"
+  },
+  {
+    "prompt": "albums-by-artist-q2632",
+    "family": "albums-by-artist",
+    "kind": "same kind, not an answer",
+    "guess": "Christmas Songs by Sinatra",
+    "answer": null,
+    "split": "tuning"
+  },
+  {
+    "prompt": "albums-by-artist-q2632",
+    "family": "albums-by-artist",
+    "kind": "held-back alias",
+    "guess": "Fading In And Fading Out",
+    "answer": "q662264",
+    "split": "held-out"
+  },
+  {
+    "prompt": "albums-by-artist-q2632",
+    "family": "albums-by-artist",
+    "kind": "same kind, not an answer",
+    "guess": "One Heart",
+    "answer": null,
+    "split": "tuning"
+  },
+  {
+    "prompt": "albums-by-artist-q2643",
+    "family": "albums-by-artist",
+    "kind": "held-back alias",
+    "guess": "George Harrison: All Things Must Pass",
+    "answer": "q654204",
+    "split": "held-out"
+  },
+  {
+    "prompt": "albums-by-artist-q2643",
+    "family": "albums-by-artist",
+    "kind": "same kind, not an answer",
+    "guess": "Overkill",
+    "answer": null,
+    "split": "held-out"
+  },
+  {
+    "prompt": "albums-by-artist-q2643",
+    "family": "albums-by-artist",
+    "kind": "same kind, not an answer",
+    "guess": "True Blue",
+    "answer": null,
+    "split": "held-out"
+  },
+  {
+    "prompt": "albums-by-artist-q26876",
+    "family": "albums-by-artist",
+    "kind": "same kind, not an answer",
+    "guess": "Jump Up!",
+    "answer": null,
+    "split": "tuning"
+  },
+  {
+    "prompt": "albums-by-artist-q26876",
+    "family": "albums-by-artist",
+    "kind": "same kind, not an answer",
+    "guess": "The Monsterican Dream",
+    "answer": null,
+    "split": "tuning"
+  },
+  {
+    "prompt": "albums-by-artist-q26876",
+    "family": "albums-by-artist",
+    "kind": "held-back alias",
+    "guess": "Tortured Poets",
+    "answer": "q124426354",
+    "split": "tuning"
+  },
+  {
+    "prompt": "albums-by-artist-q2808",
+    "family": "albums-by-artist",
+    "kind": "held-back alias",
+    "guess": "Blues for Baby and Me",
+    "answer": "q1753137",
+    "split": "tuning"
+  },
+  {
+    "prompt": "albums-by-artist-q2808",
+    "family": "albums-by-artist",
+    "kind": "same kind, not an answer",
+    "guess": "Let's Dance",
+    "answer": null,
+    "split": "tuning"
+  },
+  {
+    "prompt": "albums-by-artist-q2808",
+    "family": "albums-by-artist",
+    "kind": "same kind, not an answer",
+    "guess": "Thirty Three & 1/3",
+    "answer": null,
+    "split": "held-out"
+  },
+  {
+    "prompt": "albums-by-artist-q2831",
+    "family": "albums-by-artist",
+    "kind": "same kind, not an answer",
+    "guess": "Dangerous Woman",
+    "answer": null,
+    "split": "tuning"
+  },
+  {
+    "prompt": "albums-by-artist-q2831",
+    "family": "albums-by-artist",
+    "kind": "same kind, not an answer",
+    "guess": "Let It Be",
+    "answer": null,
+    "split": "tuning"
+  },
+  {
+    "prompt": "albums-by-artist-q2831",
+    "family": "albums-by-artist",
+    "kind": "held-back alias",
+    "guess": "Michael Jackson's Thriller",
+    "answer": "q44320",
+    "split": "held-out"
+  },
+  {
+    "prompt": "albums-by-artist-q303",
+    "family": "albums-by-artist",
+    "kind": "same kind, not an answer",
+    "guess": "Daydream",
+    "answer": null,
+    "split": "held-out"
+  },
+  {
+    "prompt": "albums-by-artist-q303",
+    "family": "albums-by-artist",
+    "kind": "held-back alias",
+    "guess": "Elvis Is Back",
+    "answer": "q259868",
+    "split": "tuning"
+  },
+  {
+    "prompt": "albums-by-artist-q303",
+    "family": "albums-by-artist",
+    "kind": "same kind, not an answer",
+    "guess": "Where Are You?",
+    "answer": null,
+    "split": "tuning"
+  },
+  {
+    "prompt": "albums-by-artist-q34086",
+    "family": "albums-by-artist",
+    "kind": "same kind, not an answer",
+    "guess": "From Elvis Presley Boulevard, Memphis, Tennessee",
+    "answer": null,
+    "split": "held-out"
+  },
+  {
+    "prompt": "albums-by-artist-q34086",
+    "family": "albums-by-artist",
+    "kind": "same kind, not an answer",
+    "guess": "Now & Then",
+    "answer": null,
+    "split": "held-out"
+  },
+  {
+    "prompt": "albums-by-artist-q34086",
+    "family": "albums-by-artist",
+    "kind": "held-back alias",
+    "guess": "Swag 2",
+    "answer": "q136094633",
+    "split": "held-out"
+  },
+  {
+    "prompt": "albums-by-artist-q34424",
+    "family": "albums-by-artist",
+    "kind": "same kind, not an answer",
+    "guess": "Empty Sky",
+    "answer": null,
+    "split": "held-out"
+  },
+  {
+    "prompt": "albums-by-artist-q34424",
+    "family": "albums-by-artist",
+    "kind": "held-back alias",
+    "guess": "Obtener Un Si",
+    "answer": "q828282",
+    "split": "held-out"
+  },
+  {
+    "prompt": "albums-by-artist-q34424",
+    "family": "albums-by-artist",
+    "kind": "same kind, not an answer",
+    "guess": "The Joshua Tree",
+    "answer": null,
+    "split": "tuning"
+  },
+  {
+    "prompt": "albums-by-artist-q36153",
+    "family": "albums-by-artist",
+    "kind": "held-back alias",
+    "guess": "Act II: Cowboy Carter",
+    "answer": "q124504661",
+    "split": "tuning"
+  },
+  {
+    "prompt": "albums-by-artist-q36153",
+    "family": "albums-by-artist",
+    "kind": "same kind, not an answer",
+    "guess": "Hello, I'm Dolly",
+    "answer": null,
+    "split": "tuning"
+  },
+  {
+    "prompt": "albums-by-artist-q36153",
+    "family": "albums-by-artist",
+    "kind": "same kind, not an answer",
+    "guess": "The Emperor Waltz",
+    "answer": null,
+    "split": "tuning"
+  },
+  {
+    "prompt": "albums-by-artist-q36844",
+    "family": "albums-by-artist",
+    "kind": "same kind, not an answer",
+    "guess": "Closer to the Truth",
+    "answer": null,
+    "split": "tuning"
+  },
+  {
+    "prompt": "albums-by-artist-q36844",
+    "family": "albums-by-artist",
+    "kind": "same kind, not an answer",
+    "guess": "Halos & Horns",
+    "answer": null,
+    "split": "held-out"
+  },
+  {
+    "prompt": "albums-by-artist-q36844",
+    "family": "albums-by-artist",
+    "kind": "held-back alias",
+    "guess": "R8",
+    "answer": "q21084500",
+    "split": "tuning"
+  },
+  {
+    "prompt": "albums-by-artist-q37150",
+    "family": "albums-by-artist",
+    "kind": "same kind, not an answer",
+    "guess": "My Blue Ridge Mountain Boy",
+    "answer": null,
+    "split": "tuning"
+  },
+  {
+    "prompt": "albums-by-artist-q37150",
+    "family": "albums-by-artist",
+    "kind": "same kind, not an answer",
+    "guess": "Selections from Road to Rio",
+    "answer": null,
+    "split": "held-out"
+  },
+  {
+    "prompt": "albums-by-artist-q37150",
+    "family": "albums-by-artist",
+    "kind": "held-back alias",
+    "guess": "White Hot Forever",
+    "answer": "q80126984",
+    "split": "tuning"
+  },
+  {
+    "prompt": "albums-by-artist-q392",
+    "family": "albums-by-artist",
+    "kind": "held-back alias",
+    "guess": "“Love and Theft”",
+    "answer": "q425909",
+    "split": "held-out"
+  },
+  {
+    "prompt": "albums-by-artist-q392",
+    "family": "albums-by-artist",
+    "kind": "same kind, not an answer",
+    "guess": "Cloud Nine",
+    "answer": null,
+    "split": "held-out"
+  },
+  {
+    "prompt": "albums-by-artist-q392",
+    "family": "albums-by-artist",
+    "kind": "same kind, not an answer",
+    "guess": "Sinatra's Swingin' Session!!!",
+    "answer": null,
+    "split": "tuning"
+  },
+  {
+    "prompt": "albums-by-artist-q396",
+    "family": "albums-by-artist",
+    "kind": "same kind, not an answer",
+    "guess": "Goats Head Soup",
+    "answer": null,
+    "split": "tuning"
+  },
+  {
+    "prompt": "albums-by-artist-q396",
+    "family": "albums-by-artist",
+    "kind": "same kind, not an answer",
+    "guess": "Mariah Carey",
+    "answer": null,
+    "split": "tuning"
+  },
+  {
+    "prompt": "albums-by-artist-q396",
+    "family": "albums-by-artist",
+    "kind": "held-back alias",
+    "guess": "U2: Rattle and Hum",
+    "answer": "q478327",
+    "split": "held-out"
+  },
+  {
+    "prompt": "albums-by-artist-q40715",
+    "family": "albums-by-artist",
+    "kind": "same kind, not an answer",
+    "guess": "Inferno",
+    "answer": null,
+    "split": "tuning"
+  },
+  {
+    "prompt": "albums-by-artist-q40715",
+    "family": "albums-by-artist",
+    "kind": "same kind, not an answer",
+    "guess": "The Man Without a Country",
+    "answer": null,
+    "split": "held-out"
+  },
+  {
+    "prompt": "albums-by-artist-q40715",
+    "family": "albums-by-artist",
+    "kind": "held-back alias",
+    "guess": "This Is Me Then",
+    "answer": "q831846",
+    "split": "tuning"
+  },
+  {
+    "prompt": "albums-by-artist-q40912",
+    "family": "albums-by-artist",
+    "kind": "same kind, not an answer",
+    "guess": "All That You Can't Leave Behind",
+    "answer": null,
+    "split": "tuning"
+  },
+  {
+    "prompt": "albums-by-artist-q40912",
+    "family": "albums-by-artist",
+    "kind": "same kind, not an answer",
+    "guess": "Don't Forget",
+    "answer": null,
+    "split": "held-out"
+  },
+  {
+    "prompt": "albums-by-artist-q40912",
+    "family": "albums-by-artist",
+    "kind": "held-back alias",
+    "guess": "Songs by Sinatra, Volume 1",
+    "answer": "q1408648",
+    "split": "tuning"
+  },
+  {
+    "prompt": "albums-by-artist-q41076",
+    "family": "albums-by-artist",
+    "kind": "same kind, not an answer",
+    "guess": "Choose Love",
+    "answer": null,
+    "split": "held-out"
+  },
+  {
+    "prompt": "albums-by-artist-q41076",
+    "family": "albums-by-artist",
+    "kind": "held-back alias",
+    "guess": "CK 64222",
+    "answer": "q913561",
+    "split": "tuning"
+  },
+  {
+    "prompt": "albums-by-artist-q41076",
+    "family": "albums-by-artist",
+    "kind": "same kind, not an answer",
+    "guess": "My Way",
+    "answer": null,
+    "split": "tuning"
+  },
+  {
+    "prompt": "albums-by-artist-q41173",
+    "family": "albums-by-artist",
+    "kind": "same kind, not an answer",
+    "guess": "Selections from Road to Rio",
+    "answer": null,
+    "split": "held-out"
+  },
+  {
+    "prompt": "albums-by-artist-q41173",
+    "family": "albums-by-artist",
+    "kind": "held-back alias",
+    "guess": "Smoke + Mirrors",
+    "answer": "q37822706",
+    "split": "tuning"
+  },
+  {
+    "prompt": "albums-by-artist-q41173",
+    "family": "albums-by-artist",
+    "kind": "same kind, not an answer",
+    "guess": "Some Girls",
+    "answer": null,
+    "split": "tuning"
+  },
+  {
+    "prompt": "albums-by-artist-q41594",
+    "family": "albums-by-artist",
+    "kind": "same kind, not an answer",
+    "guess": "A Holly Dolly Christmas",
+    "answer": null,
+    "split": "tuning"
+  },
+  {
+    "prompt": "albums-by-artist-q41594",
+    "family": "albums-by-artist",
+    "kind": "same kind, not an answer",
+    "guess": "Never Be Afraid – A Musical Adaptation of The Emperor's New Clothes",
+    "answer": null,
+    "split": "tuning"
+  },
+  {
+    "prompt": "albums-by-artist-q4235",
+    "family": "albums-by-artist",
+    "kind": "same kind, not an answer",
+    "guess": "Egypt Station",
+    "answer": null,
+    "split": "tuning"
+  },
+  {
+    "prompt": "albums-by-artist-q4235",
+    "family": "albums-by-artist",
+    "kind": "same kind, not an answer",
+    "guess": "Master of Puppets",
+    "answer": null,
+    "split": "tuning"
+  },
+  {
+    "prompt": "albums-by-artist-q4235",
+    "family": "albums-by-artist",
+    "kind": "held-back alias",
+    "guess": "Miley Cyrus and Her Dead Petz",
+    "answer": "q20892812",
+    "split": "tuning"
+  },
+  {
+    "prompt": "albums-by-artist-q42775",
+    "family": "albums-by-artist",
+    "kind": "held-back alias",
+    "guess": "Bitter Tears",
+    "answer": "q518249",
+    "split": "tuning"
+  },
+  {
+    "prompt": "albums-by-artist-q42775",
+    "family": "albums-by-artist",
+    "kind": "same kind, not an answer",
+    "guess": "Joshua",
+    "answer": null,
+    "split": "tuning"
+  },
+  {
+    "prompt": "albums-by-artist-q42775",
+    "family": "albums-by-artist",
+    "kind": "same kind, not an answer",
+    "guess": "The Voice of Frank Sinatra",
+    "answer": null,
+    "split": "tuning"
+  },
+  {
+    "prompt": "albums-by-artist-q45354",
+    "family": "albums-by-artist",
+    "kind": "held-back alias",
+    "guess": "LA Woman",
+    "answer": "q212846",
+    "split": "tuning"
+  },
+  {
+    "prompt": "albums-by-artist-q45354",
+    "family": "albums-by-artist",
+    "kind": "same kind, not an answer",
+    "guess": "Mi Reflejo",
+    "answer": null,
+    "split": "tuning"
+  },
+  {
+    "prompt": "albums-by-artist-q45354",
+    "family": "albums-by-artist",
+    "kind": "same kind, not an answer",
+    "guess": "Talk That Talk",
+    "answer": null,
+    "split": "tuning"
+  },
+  {
+    "prompt": "albums-by-artist-q5105",
+    "family": "albums-by-artist",
+    "kind": "held-back alias",
+    "guess": "1 Heart",
+    "answer": "q302391",
+    "split": "held-out"
+  },
+  {
+    "prompt": "albums-by-artist-q5105",
+    "family": "albums-by-artist",
+    "kind": "same kind, not an answer",
+    "guess": "Class of '55",
+    "answer": null,
+    "split": "tuning"
+  },
+  {
+    "prompt": "albums-by-artist-q5105",
+    "family": "albums-by-artist",
+    "kind": "same kind, not an answer",
+    "guess": "That's Life",
+    "answer": null,
+    "split": "tuning"
+  },
+  {
+    "prompt": "albums-by-artist-q5383",
+    "family": "albums-by-artist",
+    "kind": "same kind, not an answer",
+    "guess": "Kylie",
+    "answer": null,
+    "split": "tuning"
+  },
+  {
+    "prompt": "albums-by-artist-q5383",
+    "family": "albums-by-artist",
+    "kind": "same kind, not an answer",
+    "guess": "Thirty Three & 1/3",
+    "answer": null,
+    "split": "tuning"
+  },
+  {
+    "prompt": "albums-by-artist-q5383",
+    "family": "albums-by-artist",
+    "kind": "held-back alias",
+    "guess": "Ziggy Stardust and the Spiders from Mars: The Motion Picture",
+    "answer": "q682846",
+    "split": "held-out"
+  },
+  {
+    "prompt": "albums-by-artist-q5608",
+    "family": "albums-by-artist",
+    "kind": "same kind, not an answer",
+    "guess": "Laundry Service",
+    "answer": null,
+    "split": "tuning"
+  },
+  {
+    "prompt": "albums-by-artist-q5608",
+    "family": "albums-by-artist",
+    "kind": "same kind, not an answer",
+    "guess": "New Morning",
+    "answer": null,
+    "split": "tuning"
+  },
+  {
+    "prompt": "albums-by-artist-q5608",
+    "family": "albums-by-artist",
+    "kind": "held-back alias",
+    "guess": "Tony Moreno",
+    "answer": "q383459",
+    "split": "held-out"
+  },
+  {
+    "prompt": "albums-by-artist-q6107",
+    "family": "albums-by-artist",
+    "kind": "same kind, not an answer",
+    "guess": "Bitter Tears: Ballads of the American Indian",
+    "answer": null,
+    "split": "tuning"
+  },
+  {
+    "prompt": "albums-by-artist-q6107",
+    "family": "albums-by-artist",
+    "kind": "same kind, not an answer",
+    "guess": "Le Bing: Song Hits of Paris",
+    "answer": null,
+    "split": "held-out"
+  },
+  {
+    "prompt": "albums-by-artist-q6107",
+    "family": "albums-by-artist",
+    "kind": "held-back alias",
+    "guess": "Strictly 4 My N.I.G.G.A.Z...",
+    "answer": "q262226",
+    "split": "tuning"
+  },
+  {
+    "prompt": "albums-by-artist-q72984",
+    "family": "albums-by-artist",
+    "kind": "same kind, not an answer",
+    "guess": "Achtung Baby",
+    "answer": null,
+    "split": "tuning"
+  },
+  {
+    "prompt": "albums-by-artist-q72984",
+    "family": "albums-by-artist",
+    "kind": "same kind, not an answer",
+    "guess": "Christmas Songs by Sinatra",
+    "answer": null,
+    "split": "tuning"
+  },
+  {
+    "prompt": "albums-by-artist-q72984",
+    "family": "albums-by-artist",
+    "kind": "held-back alias",
+    "guess": "Join Bing and Sing Along",
+    "answer": "q24076715",
+    "split": "held-out"
+  }
+]

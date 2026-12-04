@@ -1,0 +1,205 @@
+{
+  "families": {
+    "novels-by-author": {
+      "asOf": "2026-12-01",
+      "endpoint": "https://qlever.cs.uni-freiburg.de/api/wikidata",
+      "candidates": 481,
+      "kept": 50,
+      "rejected": [
+        {
+          "subject": "Q6691",
+          "label": "Homer",
+          "reason": "10 of 19 answers have no English name"
+        },
+        {
+          "subject": "Q7241",
+          "label": "Rabindranath Tagore",
+          "reason": "5 of 14 answers have no English name"
+        },
+        {
+          "subject": "Q5673",
+          "label": "Hans Christian Andersen",
+          "reason": "7 answers, outside 8-100"
+        },
+        {
+          "subject": "Q25973",
+          "label": "Hermann Hesse",
+          "reason": "7 answers, outside 8-100"
+        },
+        {
+          "subject": "Q42443",
+          "label": "Anatole France",
+          "reason": "6 of 18 answers have no English name"
+        },
+        {
+          "subject": "Q23441",
+          "label": "Octave Mirbeau",
+          "reason": "7 answers, outside 8-100"
+        },
+        {
+          "subject": "Q34474",
+          "label": "Aleksandr Solzhenitsyn",
+          "reason": "7 answers, outside 8-100"
+        },
+        {
+          "subject": "Q43444",
+          "label": "Gustave Flaubert",
+          "reason": "5 of 13 answers have no English name"
+        },
+        {
+          "subject": "Q47484",
+          "label": "André Gide",
+          "reason": "4 of 10 answers have no English name"
+        },
+        {
+          "subject": "Q3816",
+          "label": "George Sand",
+          "reason": "14 of 39 answers have no English name"
+        },
+        {
+          "subject": "Q1403",
+          "label": "Luigi Pirandello",
+          "reason": "12 of 17 answers have no English name"
+        }
+      ],
+      "notes": [
+        {
+          "prompt": "novels-by-author-q991",
+          "merged": [],
+          "droppedAliases": 0,
+          "unnamed": 3
+        },
+        {
+          "prompt": "novels-by-author-q5686",
+          "merged": [],
+          "droppedAliases": 0,
+          "unnamed": 5
+        },
+        {
+          "prompt": "novels-by-author-q36322",
+          "merged": [
+            "Q141039672 into Q223880"
+          ],
+          "droppedAliases": 0,
+          "unnamed": 0
+        },
+        {
+          "prompt": "novels-by-author-q35064",
+          "merged": [],
+          "droppedAliases": 0,
+          "unnamed": 2
+        },
+        {
+          "prompt": "novels-by-author-q33977",
+          "merged": [],
+          "droppedAliases": 0,
+          "unnamed": 11
+        },
+        {
+          "prompt": "novels-by-author-q9711",
+          "merged": [],
+          "droppedAliases": 0,
+          "unnamed": 16
+        },
+        {
+          "prompt": "novels-by-author-q38337",
+          "merged": [],
+          "droppedAliases": 0,
+          "unnamed": 13
+        },
+        {
+          "prompt": "novels-by-author-q7176",
+          "merged": [],
+          "droppedAliases": 0,
+          "unnamed": 8
+        },
+        {
+          "prompt": "novels-by-author-q37030",
+          "merged": [
+            "Q124721196 into Q326909"
+          ],
+          "droppedAliases": 0,
+          "unnamed": 0
+        },
+        {
+          "prompt": "novels-by-author-q504",
+          "merged": [],
+          "droppedAliases": 0,
+          "unnamed": 1
+        },
+        {
+          "prompt": "novels-by-author-q34981",
+          "merged": [],
+          "droppedAliases": 0,
+          "unnamed": 3
+        },
+        {
+          "prompt": "novels-by-author-q1512",
+          "merged": [],
+          "droppedAliases": 0,
+          "unnamed": 1
+        },
+        {
+          "prompt": "novels-by-author-q45765",
+          "merged": [],
+          "droppedAliases": 0,
+          "unnamed": 1
+        },
+        {
+          "prompt": "novels-by-author-q80900",
+          "merged": [],
+          "droppedAliases": 0,
+          "unnamed": 1
+        },
+        {
+          "prompt": "novels-by-author-q41502",
+          "merged": [],
+          "droppedAliases": 0,
+          "unnamed": 1
+        },
+        {
+          "prompt": "novels-by-author-q241248",
+          "merged": [],
+          "droppedAliases": 0,
+          "unnamed": 1
+        },
+        {
+          "prompt": "novels-by-author-q37060",
+          "merged": [],
+          "droppedAliases": 0,
+          "unnamed": 1
+        },
+        {
+          "prompt": "novels-by-author-q502",
+          "merged": [],
+          "droppedAliases": 0,
+          "unnamed": 1
+        },
+        {
+          "prompt": "novels-by-author-q40826",
+          "merged": [],
+          "droppedAliases": 0,
+          "unnamed": 5
+        },
+        {
+          "prompt": "novels-by-author-q12881",
+          "merged": [],
+          "droppedAliases": 0,
+          "unnamed": 1
+        },
+        {
+          "prompt": "novels-by-author-q82925",
+          "merged": [],
+          "droppedAliases": 0,
+          "unnamed": 1
+        },
+        {
+          "prompt": "novels-by-author-q4985",
+          "merged": [],
+          "droppedAliases": 0,
+          "unnamed": 1
+        }
+      ]
+    }
+  }
+}

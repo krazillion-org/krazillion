@@ -47,6 +47,10 @@ export function prepareRounds(prompts) {
     return Object.freeze({
       id: prompt.id,
       text: prompt.text,
+      // Generated packs say which family and topic a prompt came from, so a
+      // shuffled draw can vary them (server/draw.js).
+      family: prompt.family,
+      topic: prompt.topic,
       answers: Object.freeze({ get: (key) => index.get(key) }),
       suggestSpelling: prepareSpelling(index),
     })
