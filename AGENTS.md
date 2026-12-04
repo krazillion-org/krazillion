@@ -33,6 +33,7 @@ Read the newest handoff in `docs/handoffs/` when work changes hands between part
 
 ## Tooling and context
 
+- For collecting or auditing playable trivia answers, use the [answer-bank curation skill](.agents/skills/curate-answer-bank/SKILL.md).
 - **Agents may improve project-local setup, scripts, tests, tooling and these instructions** when a concrete development problem warrants it.
   - Make the smallest relevant change, document any changed commands or prerequisites in the README, and run the affected workflow.
   - Record why it helped and the result in the evidence file for that workstream.
