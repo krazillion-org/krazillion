@@ -110,3 +110,30 @@ Milan and Claude, on `bank-and-jev`, following [the plan](../plans/bank-and-jev.
   - `npm run test:multiplayer` passed 9 tests, and `npm run test:classroom` passed with 30 players and 7 of 7 rounds.
 - **Not yet measured:** Jev itself on the topic labels (`--jev-tuning`, then `--jev-held-out`): correct and wrong suggestions, and cost per 1,000 guesses. That needs `TYPESAFE_API_KEY`, which isn't in this shell. Until then the topics stay spelling-only in `render.yaml`.
 - **Turned on for topics.** Milan tested Jev on the generated topics locally with his key, and it worked. `render.yaml` now starts with `--jev-topics`. The eval measurement above (wrong suggestions and cost per 1,000 guesses) is still to run.
+
+## 2026-12-06 · Committed size and memory measurement
+
+Milan and Claude. The sizes and memory figures from 2026-12-04 were read by hand with `ls` and `ps`. The course rubric asks for the script behind every cited number, so [`scripts/measure-memory.js`](../../scripts/measure-memory.js) (`npm run measure:memory`) now produces them.
+- **Command:** `npm ci`, `npm run prepare:suggestions -- --all`, then `npm run measure:memory`, on Milan's laptop with Node 22.
+- **Size on disk:**
+
+  | Pack | Answers | JSON (MiB) | Vectors (MiB) |
+  |---|---|---|---|
+  | books | 1,042 | 0.27 | 1.65 |
+  | games | 990 | 0.32 | 1.57 |
+  | geography | 296 | 0.13 | 0.47 |
+  | movies | 1,122 | 0.30 | 1.78 |
+  | music | 927 | 0.23 | 1.47 |
+  | professor-demo | 892 | 0.09 | 1.41 |
+  | **Total** | **5,269** | **1.35** | **8.35** |
+
+- **Memory (RSS, MiB),** starting the server as `npm run start:all` does and sampling 3 s after it's ready:
+
+  | Server configuration | Run 1 | Run 2 |
+  |---|---|---|
+  | Spelling only (no key) | 84 | 84 |
+  | Jev for Demo | 250 | 240 |
+  | Jev for Demo and every topic | 284 | 281 |
+
+  The two Jev configurations vary by about 10 MiB between runs; the second run matches the 2026-12-04 figures. Render's free plan allows 512 MB.
+- **Not measured:** the same numbers on Render itself.

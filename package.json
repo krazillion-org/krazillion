@@ -20,6 +20,7 @@
     "test:classroom": "node scripts/classroom-rehearsal.js",
     "prepare:suggestions": "node scripts/prepare-suggestions.js",
     "eval:suggestions": "node scripts/eval-suggestions.js",
+    "measure:memory": "node scripts/measure-memory.js",
     "bank:generate": "node pipeline/generate.js",
     "start:bank": "node server/index.js --content"
   },
